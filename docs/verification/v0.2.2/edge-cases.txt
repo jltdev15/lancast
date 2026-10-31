@@ -111,4 +111,3 @@ RESOURCE COUNTS fd/thread before=(33, 11) after=(33, 11)
 ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 104.09s
-

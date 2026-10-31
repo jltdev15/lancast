@@ -1,4 +1,4 @@
-lo               DOWN           
+lo               DOWN
 Ign:1 file:/mnt/lancast-offline ./ InRelease
 Ign:2 file:/mnt/lancast-offline ./ Release
 Get:3 file:/mnt/lancast-offline ./ Packages
@@ -110,7 +110,28 @@ The following packages will be upgraded:
 2 upgraded, 179 newly installed, 0 to remove and 29 not upgraded.
 After this operation, 199 MB of additional disk space will be used.
 Selecting previously unselected package libsystemd-shared:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7722 files and directories currently installed.)
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 7722 files and directories currently installed.)
 Preparing to unpack .../libsystemd-shared_259.9-0ubuntu0.1_amd64.deb ...
 Unpacking libsystemd-shared:amd64 (259.9-0ubuntu0.1) ...
 Preparing to unpack .../libsystemd0_259.9-0ubuntu0.1_amd64.deb ...
@@ -118,7 +139,28 @@ Unpacking libsystemd0:amd64 (259.9-0ubuntu0.1) over (259.5-0ubuntu3.4) ...
 Setting up libsystemd0:amd64 (259.9-0ubuntu0.1) ...
 Setting up libsystemd-shared:amd64 (259.9-0ubuntu0.1) ...
 Selecting previously unselected package systemd.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7730 files and directories currently installed.)
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 7730 files and directories currently installed.)
 Preparing to unpack .../systemd_259.9-0ubuntu0.1_amd64.deb ...
 Unpacking systemd (259.9-0ubuntu0.1) ...
 Setting up systemd (259.9-0ubuntu0.1) ...
@@ -130,7 +172,28 @@ Creating group 'systemd-journal' with GID 999.
 Creating group 'systemd-network' with GID 998.
 Creating user 'systemd-network' (systemd Network Management) with UID 998 and GID 998.
 Selecting previously unselected package systemd-sysv.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8711 files and directories currently installed.)
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8711 files and directories currently installed.)
 Preparing to unpack .../systemd-sysv_259.9-0ubuntu0.1_amd64.deb ...
 Unpacking systemd-sysv (259.9-0ubuntu0.1) ...
 Selecting previously unselected package libexpat1:amd64.
@@ -140,12 +203,54 @@ Selecting previously unselected package adduser.
 Preparing to unpack .../adduser_3.153ubuntu1_all.deb ...
 Unpacking adduser (3.153ubuntu1) ...
 Setting up adduser (3.153ubuntu1) ...
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8818 files and directories currently installed.)
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8818 files and directories currently installed.)
 Preparing to unpack .../libudev1_259.9-0ubuntu0.1_amd64.deb ...
 Unpacking libudev1:amd64 (259.9-0ubuntu0.1) over (259.5-0ubuntu3.4) ...
 Setting up libudev1:amd64 (259.9-0ubuntu0.1) ...
 Selecting previously unselected package libcap2:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8818 files and directories currently installed.)
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8818 files and directories currently installed.)
 Preparing to unpack .../000-libcap2_1%3a2.75-10ubuntu2_amd64.deb ...
 Unpacking libcap2:amd64 (1:2.75-10ubuntu2) ...
 Selecting previously unselected package libcap2-bin.
@@ -903,7 +1008,28 @@ The following NEW packages will be installed:
 0 upgraded, 1 newly installed, 0 to remove and 29 not upgraded.
 After this operation, 0 B of additional disk space will be used.
 Selecting previously unselected package lancast-viewer.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 12830 files and directories currently installed.)
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 12830 files and directories currently installed.)
 Preparing to unpack .../lancast-viewer_0.2.1~dev1_amd64.deb ...
 Unpacking lancast-viewer (0.2.1~dev1) ...
 Setting up lancast-viewer (0.2.1~dev1) ...

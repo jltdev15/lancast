@@ -91,4 +91,3 @@ test ui::tests::x11_resource_ids_accept_standard_hex_and_decimal_but_never_root_
 test backend::tests::service_enforces_admin_profile_and_password_change ... ok
 
 test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.15s
-
