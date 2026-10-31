@@ -941,6 +941,14 @@ impl App {
         if let Some(error) = &self.state.peer_error {
             c = c.push(text(format!("Latest peer transport error: {error}")));
         }
+        if let Some(error) = self
+            .state
+            .viewer
+            .as_ref()
+            .and_then(|v| v.last_error.as_ref())
+        {
+            c = c.push(text(format!("Latest viewer transport error: {error}")));
+        }
         if let (Some(fps), Some(mbps)) = (self.state.encoded_fps, self.state.encoded_mbps) {
             c=c.push(text(format!("Observed media: {fps:.1} encoded frames/s · {mbps:.2} Mbps at this process (not end-to-end latency)")));
         }

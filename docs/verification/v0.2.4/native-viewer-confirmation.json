@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-31",
+  "timezone": "Asia/Kuala_Lumpur",
+  "source": "User confirmation in this chat after receiving the replacement installer",
+  "statement": "The windows viewer is now working perfectly.",
+  "host": "Ubuntu 0.2.3",
+  "viewer": "Windows x64 viewer-only 0.2.4",
+  "installer_sha256": "856f83a7c51722a7719798c221e8790c63697995ae7cfcc7144352c80e4e0f37",
+  "result": "User-confirmed functional screen playback from Ubuntu to a separate Windows laptop",
+  "limits": "No precise duration, latency/quality measurement, sustained capacity result, traffic capture, ACL audit, Windows-host capture or full release matrix is inferred."
+}

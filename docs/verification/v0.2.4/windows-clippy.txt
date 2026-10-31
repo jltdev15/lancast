@@ -1,0 +1,19 @@
+   Compiling glib-sys v0.22.9
+   Compiling gobject-sys v0.22.9
+   Compiling gstreamer-sys v0.25.4
+   Compiling gio-sys v0.22.9
+   Compiling gstreamer-base-sys v0.25.4
+    Checking lancast-core v0.2.4 (/home/jltdev/Desktop/web-apps/lancast/crates/core)
+   Compiling gstreamer-app-sys v0.25.4
+   Compiling gstreamer-video-sys v0.25.4
+    Checking lancast-storage v0.2.4 (/home/jltdev/Desktop/web-apps/lancast/crates/storage)
+    Checking lancast-protocol v0.2.4 (/home/jltdev/Desktop/web-apps/lancast/crates/protocol)
+    Checking glib v0.22.10
+    Checking lancast-network v0.2.4 (/home/jltdev/Desktop/web-apps/lancast/crates/network)
+    Checking gstreamer v0.25.4
+    Checking gstreamer-base v0.25.4
+    Checking gstreamer-video v0.25.4
+    Checking gstreamer-app v0.25.2
+    Checking lancast-media v0.2.4 (/home/jltdev/Desktop/web-apps/lancast/crates/media)
+    Checking lancast v0.2.4 (/home/jltdev/Desktop/web-apps/lancast/apps/desktop)
+    Finished `dev` profile [unoptimized] target(s) in 11.88s

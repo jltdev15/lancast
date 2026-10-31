@@ -1,0 +1,11 @@
+    Blocking waiting for file lock on build directory
+   Compiling lancast-network v0.2.4 (/home/jltdev/Desktop/web-apps/lancast/crates/network)
+    Finished `test` profile [unoptimized] target(s) in 28.05s
+     Running tests/secure_session.rs (target/debug/deps/secure_session-3e0950f4c34b56a2)
+
+running 3 tests
+test scoped_mdns_advertisement_and_unregister ... ok
+test tls_pairing_admission_revocation_and_stale_frame_clearing ... ok
+test fresh_media_generations_release_udp_and_clear_late_frames ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.40s

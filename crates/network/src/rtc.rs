@@ -45,6 +45,13 @@ use webrtc::{
 };
 pub const MEDIA_PORT_MIN: u16 = 49152;
 pub const MEDIA_PORT_MAX: u16 = 49215;
+
+fn ice_interface_filter(
+    selected_name: String,
+    allow_unnamed: bool,
+) -> webrtc::ice::agent::agent_config::InterfaceFilterFn {
+    Box::new(move |reported| reported == selected_name || (allow_unnamed && reported.is_empty()))
+}
 #[derive(Clone, Copy)]
 pub struct Format {
     pub generation: u64,
@@ -269,8 +276,13 @@ impl Peer {
         settings.set_include_loopback_candidate(false);
         let addr = scope.address;
         settings.set_ip_filter(Box::new(move |ip| ip == IpAddr::V4(addr)));
-        let name = scope.name.clone();
-        settings.set_interface_filter(Box::new(move |n| n == name));
+        // webrtc-util 0.17.2 reports an empty interface name on Windows,
+        // unlike if-addrs' friendly name (e.g. Wi-Fi). Keep exact IP filtering
+        // and the OS interface-bound UDP socket; permit that unnamed metadata.
+        settings.set_interface_filter(ice_interface_filter(
+            scope.name.clone(),
+            cfg!(target_os = "windows"),
+        ));
         settings.set_ice_timeouts(
             Some(Duration::from_secs(3)),
             Some(Duration::from_secs(6)),
@@ -612,6 +624,59 @@ mod tests {
             "255.255.255.0".parse().unwrap(),
         )
         .unwrap()
+    }
+    #[tokio::test]
+    async fn windows_unnamed_interfaces_keep_only_the_selected_ipv4_candidate() {
+        use webrtc::util::vnet::{interface::Interface, net::Net};
+        let scope = scope();
+        // This is the real WebRTC enumerator with the Windows adapter metadata
+        // shape: all addresses have an empty name. Include unrelated NIC/IPs.
+        let net = Arc::new(Net::Ifs(vec![
+            Interface::new(
+                String::new(),
+                vec![
+                    "192.168.1.10/24".parse().unwrap(),
+                    "192.168.1.11/24".parse().unwrap(),
+                    "10.5.0.2/24".parse().unwrap(),
+                    "8.8.8.8/32".parse().unwrap(),
+                    "127.0.0.1/8".parse().unwrap(),
+                    "fe80::1/64".parse().unwrap(),
+                ],
+            ),
+            Interface::new(
+                "another-adapter".into(),
+                vec!["192.168.1.10/24".parse().unwrap()],
+            ),
+        ]));
+        let selected = scope.address;
+        let ip_filter: Option<webrtc::ice::agent::agent_config::IpFilterFn> =
+            Some(Box::new(move |ip| ip == IpAddr::V4(selected)));
+        let old = webrtc::ice::util::local_interfaces(
+            &net,
+            &Some(ice_interface_filter(scope.name.clone(), false)),
+            &ip_filter,
+            &[NetworkType::Udp4],
+            false,
+        )
+        .await;
+        assert!(
+            old.is_empty(),
+            "The previous name check loses every Windows candidate"
+        );
+        let fixed = webrtc::ice::util::local_interfaces(
+            &net,
+            &Some(ice_interface_filter(scope.name.clone(), true)),
+            &ip_filter,
+            &[NetworkType::Udp4],
+            false,
+        )
+        .await;
+        assert_eq!(
+            fixed,
+            [IpAddr::V4(scope.address)]
+                .into_iter()
+                .collect::<std::collections::HashSet<_>>()
+        );
     }
     fn sdp() -> String {
         format!(

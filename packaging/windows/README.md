@@ -1,5 +1,7 @@
 # Windows x64 offline packages
 
+The 0.2.4 viewer-only installer fixes the Windows ICE adapter-name mismatch found by the first physical viewer test. See [the reconnect fix report](../../docs/WINDOWS_VIEWER_FIX.md). It is protocol-2 compatible with the installed Ubuntu 0.2.3 host. The older host-and-viewer Windows installer remains 0.2.0; the user confirmed playback with the replacement viewer on a separate Windows laptop. This is a functional playback check; broader native Windows acceptance remains pending.
+
 The native application uses MSVC, GStreamer MSVC x64 and Windows Graphics Capture
 through `d3d11screencapturesrc`. Monitor capture is exposed; application-window
 capture remains disabled pending native verification. Use a supported Windows

@@ -1,0 +1,23 @@
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:12 OPEN_MAX:524288, ASM
+
+Scanning the drive for archives:
+1 file, 35536688 bytes (34 MiB)
+
+Testing archive: dist/LANCast-0.2.4-Windows-x64-viewer-only-Setup.exe
+--
+Path = dist/LANCast-0.2.4-Windows-x64-viewer-only-Setup.exe
+Type = Nsis
+Physical Size = 35536688
+Method = LZMA:23
+Solid = +
+Headers Size = 115356
+Embedded Stub Size = 134144
+SubType = NSIS-3 Unicode BadCmd=13
+
+Everything is Ok
+
+Files: 1294
+Size:       72169969
+Compressed: 35536688

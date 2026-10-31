@@ -25,6 +25,7 @@ pub struct ClientStatus {
     pub media_received: bool,
     pub finished: bool,
     pub summary: Option<SessionSummary>,
+    pub last_error: Option<String>,
 }
 impl Default for ClientStatus {
     fn default() -> Self {
@@ -36,6 +37,7 @@ impl Default for ClientStatus {
             media_received: false,
             finished: false,
             summary: None,
+            last_error: None,
         }
     }
 }
@@ -100,6 +102,9 @@ impl ClientHandle {
                 match result {
                     Ok(()) => break,
                     Err(e) => {
+                        status_tx.send_modify(|s| {
+                            s.last_error = Some(e.to_string().chars().take(300).collect());
+                        });
                         if healthy_connection(&status_tx.borrow(), connection_started.elapsed()) {
                             lost_at = Some(Instant::now());
                             backoff = 1;
