@@ -1,0 +1,53 @@
+{
+  "case": "revocation",
+  "user_action": "Ubuntu Stop Screen Sharing during live broadcast",
+  "fixture": "production Engine/portal/WebRTC/decoder; temporary host+viewer profiles in one test process",
+  "ready": {
+    "case": "revocation",
+    "event": "action-ready",
+    "state": {
+      "capture": true,
+      "capture_pending": false,
+      "encoded": true,
+      "host_image": true,
+      "host_state": "Sharing",
+      "notice": "Source ready. Check the preview, then start broadcasting. Sharing this app can create a mirror effect.",
+      "preview": false,
+      "utc": "2026-10-31T14:10:13.653673621+00:00",
+      "viewer_image": true
+    }
+  },
+  "armed": null,
+  "portal_closed_unix_times": [
+    1793455978.024833
+  ],
+  "result": {
+    "case": "revocation",
+    "event": "passed",
+    "final_state": {
+      "capture": false,
+      "capture_pending": false,
+      "encoded": false,
+      "host_image": false,
+      "host_state": "Lobby",
+      "notice": "Screen source unavailable: all buffers have been removed (../src/gst/gstpipewiresrc.c(672): on_remove_buffer (): /GstPipeline:pipeline0/GstPipeWireSrc:pipewiresrc0:\nPipeWire link to remote node was destroyed)",
+      "preview": false,
+      "utc": "2026-10-31T14:13:06.115570805+00:00",
+      "viewer_image": false
+    },
+    "max_wall_gap_ms": 64,
+    "no_automatic_resume_seconds": 8,
+    "stopped_notice": "Screen source unavailable: all buffers have been removed (../src/gst/gstpipewiresrc.c(672): on_remove_buffer (): /GstPipeline:pipeline0/GstPipeWireSrc:pipewiresrc0:\nPipeWire link to remote node was destroyed)",
+    "stopped_state": {
+      "capture": false,
+      "capture_pending": false,
+      "encoded": false,
+      "host_image": false,
+      "host_state": "Lobby",
+      "notice": "Screen source unavailable: all buffers have been removed (../src/gst/gstpipewiresrc.c(672): on_remove_buffer (): /GstPipeline:pipeline0/GstPipeWireSrc:pipewiresrc0:\nPipeWire link to remote node was destroyed)",
+      "preview": false,
+      "utc": "2026-10-31T14:12:58.113096049+00:00",
+      "viewer_image": false
+    }
+  }
+}

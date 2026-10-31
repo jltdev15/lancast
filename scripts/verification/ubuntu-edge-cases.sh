@@ -62,6 +62,6 @@ cat > "$out/private-dbus.conf" <<'XML'
 </busconfig>
 XML
 dbus-run-session --config-file="$out/private-dbus.conf" -- strace -f -e trace=connect,sendto,sendmsg -o "$out/edge-cases.trace" \
-  "$binary" --ignored "${LANCAST_TEST_FILTER:-backend::ubuntu_tests::}" --skip physical_wayland_denial_and_source_close --test-threads=1 --nocapture > "$out/edge-cases.log" 2>&1
+  "$binary" --ignored "${LANCAST_TEST_FILTER:-backend::ubuntu_tests::}" --skip physical_wayland_denial_and_source_close --skip backend::ubuntu_tests::physical:: --test-threads=1 --nocapture > "$out/edge-cases.log" 2>&1
 nft list ruleset > "$out/final-firewall.txt"
 printf 'Ubuntu isolated offline workflow and edge cases passed. Evidence: %s\n' "$out"

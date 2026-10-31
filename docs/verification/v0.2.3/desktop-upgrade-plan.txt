@@ -1,0 +1,23 @@
+Ign:1 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-p2t538_h ./ InRelease
+Ign:2 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-p2t538_h ./ Release
+Get:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-p2t538_h ./ Packages
+Error connecting: Could not connect: Operation not permitted
+Reading package lists...
+NOTE: This is only a simulation!
+      apt-get needs root privileges for real execution.
+      Keep also in mind that locking is deactivated,
+      so don't depend on the relevance to the real current situation!
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following package was automatically installed and is no longer required:
+  grub-pc-bin
+Use 'apt autoremove' to remove it.
+The following packages will be upgraded:
+  lancast
+1 upgraded, 0 newly installed, 0 to remove and 8 not upgraded.
+Inst lancast [0.2.2~dev1] (0.2.3~dev1 localhost, local-deb [amd64])
+Conf lancast (0.2.3~dev1 localhost, local-deb [amd64])
+
+Simulation complete. No installed packages were changed.

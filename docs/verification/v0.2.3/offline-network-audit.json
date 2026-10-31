@@ -1,0 +1,95 @@
+{
+  "method": "strace -f connect/sendto/sendmsg of test executable and children; excludes build tools and unrelated OS traffic",
+  "wan": "absent",
+  "routes": [
+    {
+      "dst": "10.77.0.0/24",
+      "dev": "enp0s31f6",
+      "protocol": "kernel",
+      "scope": "link",
+      "prefsrc": "10.77.0.1",
+      "flags": []
+    }
+  ],
+  "selected_lan_address": "10.77.0.1",
+  "ipv4_destination_references": 1255,
+  "destinations": [
+    {
+      "address": "10.77.0.1",
+      "port": 44531,
+      "references": 3
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 47100,
+      "references": 20
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 49152,
+      "references": 386
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 49153,
+      "references": 551
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 34765,
+      "references": 11
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 35442,
+      "references": 48
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 35636,
+      "references": 6
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 39926,
+      "references": 10
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 45960,
+      "references": 6
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 57155,
+      "references": 6
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 58018,
+      "references": 11
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 58026,
+      "references": 6
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 58041,
+      "references": 15
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 60903,
+      "references": 6
+    },
+    {
+      "address": "224.0.0.251",
+      "port": 5353,
+      "references": 170
+    }
+  ],
+  "violations": [],
+  "limits": "Same-machine service/decoder workflow; private veth for WAN-absent mode. A default route is evidence of WAN availability, not a public connectivity probe. No physical two-device or Wayland traffic audit is inferred."
+}

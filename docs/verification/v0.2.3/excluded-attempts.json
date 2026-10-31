@@ -1,0 +1,19 @@
+[
+  {
+    "run": "lock-023-01",
+    "outcome": "inconclusive; not a lock acceptance result",
+    "reason": "Portal Closed before operator was asked to lock; user reports only selecting the temporary window. Source and images stopped safely. No GNOME ActiveChanged lock signal recorded.",
+    "cleanup": "owned runner interrupted after capture stopped; next attempt requires fresh source and explicit action marker"
+  },
+  {
+    "run": "lock-023-02",
+    "outcome": "no physical lock established; not an app lock acceptance result",
+    "reason": "User reported shortcut lock/unlock, but no GNOME ActiveChanged signal or state transition was observed. Capture stayed active until fixture teardown. A direct real GNOME Lock method will be used in the next run.",
+    "test_result": "failed stop assertion; physical trigger was not established"
+  },
+  {
+    "run": "lock-023-03",
+    "outcome": "inconclusive; early external portal Closed before lock action",
+    "evidence": "Closed signal was recorded before the application Close method, so not initiated by application cleanup. No actual lock action was issued. Capture safely stopped."
+  }
+]

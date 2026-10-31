@@ -1,4 +1,7 @@
 //! Real service/media faults, restricted to the runner's private network/X server.
+// Physical checks are separately opted in and excluded by the isolated runner.
+#[path = "physical_ubuntu_tests.rs"]
+mod physical;
 use super::*;
 use std::{
     io::Write,

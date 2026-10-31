@@ -1,4 +1,6 @@
 use anyhow::{Context, Result, bail};
+#[cfg(target_os = "linux")]
+use futures_util::StreamExt;
 use gst::prelude::*;
 use gstreamer as gst;
 use gstreamer_app::{AppSink, AppSinkCallbacks, AppSrc};
@@ -79,11 +81,50 @@ pub fn diagnostics() -> Diagnostics {
     }
 }
 #[cfg(target_os = "linux")]
-struct PortalLease(Option<ashpd::desktop::Session<ashpd::desktop::screencast::Screencast>>);
+struct PortalLease {
+    session: Option<Arc<ashpd::desktop::Session<ashpd::desktop::screencast::Screencast>>>,
+    revoked: Arc<std::sync::atomic::AtomicBool>,
+    monitor: tokio::task::JoinHandle<()>,
+}
 #[cfg(target_os = "linux")]
 impl PortalLease {
+    async fn new(
+        session: ashpd::desktop::Session<ashpd::desktop::screencast::Screencast>,
+    ) -> Result<Self> {
+        let session = Arc::new(session);
+        let monitored = session.clone();
+        let revoked = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let flag = revoked.clone();
+        let (ready, subscribed) = tokio::sync::oneshot::channel::<Result<()>>();
+        let monitor = tokio::spawn(async move {
+            match monitored.receive_closed().await {
+                Ok(stream) => {
+                    // Subscribe before selection/start so an immediate revocation
+                    // cannot fall between acquiring permission and monitoring it.
+                    let mut stream = Box::pin(stream);
+                    let _ = ready.send(Ok(()));
+                    let _ = stream.next().await;
+                    // A closed signal or lost signal connection fails closed,
+                    // independently of whether either pipeline is running.
+                    flag.store(true, Ordering::Release);
+                }
+                Err(error) => {
+                    flag.store(true, Ordering::Release);
+                    let _ = ready.send(Err(error.into()));
+                }
+            }
+        });
+        let lease = Self {
+            session: Some(session),
+            revoked,
+            monitor,
+        };
+        subscribed.await??;
+        Ok(lease)
+    }
     async fn close(mut self) {
-        if let Some(s) = self.0.take() {
+        self.monitor.abort();
+        if let Some(s) = self.session.take() {
             let _ = s.close().await;
         }
     }
@@ -91,7 +132,8 @@ impl PortalLease {
 #[cfg(target_os = "linux")]
 impl Drop for PortalLease {
     fn drop(&mut self) {
-        if let Some(s) = self.0.take()
+        self.monitor.abort();
+        if let Some(s) = self.session.take()
             && let Ok(runtime) = tokio::runtime::Handle::try_current()
         {
             runtime.spawn(async move {
@@ -141,8 +183,12 @@ impl Capture {
                 let proxy = Screencast::new()
                     .await
                     .context("The ScreenCast desktop portal is unavailable.")?;
-                let lease = PortalLease(Some(proxy.create_session(Default::default()).await?));
-                let s = lease.0.as_ref().context("The portal session closed.")?;
+                let lease =
+                    PortalLease::new(proxy.create_session(Default::default()).await?).await?;
+                let s = lease
+                    .session
+                    .as_ref()
+                    .context("The portal session closed.")?;
                 let types = proxy.available_source_types().await?;
                 let requested = match source {
                     Source::Desktop => SourceType::Monitor,
@@ -368,6 +414,14 @@ impl Capture {
         Ok(())
     }
     pub fn resume(&self, generation: u64) -> Result<()> {
+        #[cfg(target_os = "linux")]
+        if self
+            .portal
+            .as_ref()
+            .is_some_and(|p| p.revoked.load(Ordering::Acquire))
+        {
+            bail!("Screen-sharing permission ended. Select a source explicitly to share again.");
+        }
         self.raw_pipeline.set_state(gst::State::Null)?;
         self.pipeline.set_state(gst::State::Null)?;
         self.generation.store(generation, Ordering::Release);
@@ -376,6 +430,17 @@ impl Capture {
         Ok(())
     }
     pub fn error(&self) -> Option<String> {
+        #[cfg(target_os = "linux")]
+        if self
+            .portal
+            .as_ref()
+            .is_some_and(|p| p.revoked.load(Ordering::Acquire))
+        {
+            return Some(
+                "Screen-sharing permission ended. Select a source explicitly to share again."
+                    .into(),
+            );
+        }
         [&self.raw_pipeline, &self.pipeline]
             .iter()
             .find_map(|p| {

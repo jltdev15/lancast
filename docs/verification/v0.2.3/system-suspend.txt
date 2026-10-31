@@ -1,0 +1,7 @@
+Oct 31 14:27:44 ubuntu-test-host systemd[1]: Starting systemd-suspend.service - System Suspend...
+Oct 31 14:27:44 ubuntu-test-host systemd-sleep[1222124]: Successfully froze unit 'user.slice'.
+Oct 31 14:27:44 ubuntu-test-host systemd-sleep[1222124]: Performing sleep operation 'suspend'...
+Oct 31 14:27:48 ubuntu-test-host systemd-sleep[1222124]: System returned from sleep operation 'suspend'.
+Oct 31 14:27:49 ubuntu-test-host systemd-sleep[1222124]: Successfully thawed unit 'user.slice'.
+Oct 31 14:27:49 ubuntu-test-host systemd[1]: systemd-suspend.service: Deactivated successfully.
+Oct 31 14:27:49 ubuntu-test-host systemd[1]: Finished systemd-suspend.service - System Suspend.

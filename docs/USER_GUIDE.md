@@ -41,3 +41,5 @@ When the host pauses/stops, the picture is cleared and a neutral message appears
 Settings & diagnostics shows the local version/profile, adapter/subnet, capture backend, missing elements, TLS signaling and WebRTC UDP 49152–49215 policy, the latest peer transport error, and actually observed media throughput when available. No latency or connection-quality values are invented.
 
 History timestamps use this computer's local timezone, including its offset. CSV timestamps remain UTC for consistent records across devices. Narrow windows wrap sharing/viewer actions so Stop, Leave and confirmation controls remain reachable.
+
+On Ubuntu Wayland, using the system's **Stop Screen Sharing** control ends that source permission, including while LANCast is paused. Select and preview a source again before broadcasting. Unlocking or waking Ubuntu also requires an explicit new source selection; sharing does not resume automatically.

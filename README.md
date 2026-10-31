@@ -2,7 +2,7 @@
 
 A native Rust + iced application for view-only screen sharing on a selected private LAN. Hosts authenticate locally, open a lobby, approve named viewers, preview a source, and explicitly start broadcasting. The app has no internet account, remote input, microphone, camera, recording, file transfer, telemetry or update service.
 
-**Status: working development build, not a completed cross-platform MVP.** Ubuntu 0.2.2 is installed on the development desktop; installed-app GUI and physical Wayland sharing checks passed. Real X11 and physical Wayland window capture → VP8 → LAN-only WebRTC DTLS-SRTP → decode → iced have run in separate processes. Offline installation/upgrade/repair passed in a disconnected Ubuntu Base filesystem. A historical 30-minute two-local-viewer WebRTC run passed. Native Windows/mixed-OS acceptance and physical lab capacity remain pending. Read the [Ubuntu 0.2.2 walkthrough](docs/GUI_WALKTHROUGH.md), [Ubuntu 0.2.1 verification](docs/UBUNTU_VERIFICATION.md), [earlier verification](docs/VERIFICATION.md) and [limitations](docs/LIMITATIONS.md) before deployment.
+**Status: working development build, not a completed cross-platform MVP.** Ubuntu 0.2.3 is installed on the development desktop and fixes paused permission-revocation cleanup. See the [physical Ubuntu resilience results and limits](docs/UBUNTU_RESILIENCE.md). The earlier installed-app GUI walkthrough, real X11/Wayland → VP8 → LAN-only WebRTC → iced runs, and disconnected installation/upgrade/repair checks are recorded in the [Ubuntu walkthrough](docs/GUI_WALKTHROUGH.md) and [verification reports](docs/UBUNTU_VERIFICATION.md). Native Windows/mixed-OS acceptance, physical lab capacity and the other [release gates](docs/LIMITATIONS.md) remain pending.
 
 ![Native welcome window from development version 0.2.0](docs/verification/welcome.png)
 
@@ -19,7 +19,7 @@ For a source build, `cargo run --release --locked -p lancast` selects and runs t
 
 Use `--data-dir /absolute/path` only for an intentionally separate installation/test profile. Two processes cannot use the same data directory. A second viewer process must have its own directory.
 
-The complete Ubuntu 26.04 amd64 offline bundle is in `dist/LANCast-0.2.2-Ubuntu26.04-amd64-offline.tar.gz`. Extract it on a compatible Ubuntu GNOME desktop, then run:
+The complete Ubuntu 26.04 amd64 offline bundle is in `dist/LANCast-0.2.3-Ubuntu26.04-amd64-offline.tar.gz`. Extract it on a compatible Ubuntu GNOME desktop, then run:
 
 ```bash
 sudo ./install.sh host
@@ -29,7 +29,7 @@ sudo ./install.sh viewer
 
 The bundle supplies both app profiles and 472 matching, SHA-256-verified Ubuntu packages. Its installer uses a temporary, file-only APT index and `--no-download --no-remove`, installing only the app and missing dependencies while retaining compatible OS packages. Preview changes with `./install.sh host --simulate`. It preserves user records and changes no firewall rules. The `.deb` files alone still require their declared OS dependencies. See the [offline build/test procedure](packaging/ubuntu/README.md).
 
-Ubuntu 0.2.2 adds desktop-friendly offline dependency selection, hexadecimal X11 IDs, responsive controls, complete image clearing and local history timestamps. Ubuntu 0.2.1 fixed X11 window-close crashes and join-denial message timing. It adds disconnected workflow, reconnect/firewall, source-loss, lock-signal and cleanup checks. The Windows 0.2.0 artifacts remain unchanged and native Windows testing is pending.
+Ubuntu 0.2.3 fixes permission revocation while sharing is paused and adds physical Ubuntu revocation, system-lock and suspend/resume checks. See the [resilience report and its limits](docs/UBUNTU_RESILIENCE.md). Ubuntu 0.2.2 added desktop-friendly offline dependency selection, hexadecimal X11 IDs, responsive controls, complete image clearing and local history timestamps. Ubuntu 0.2.1 fixed X11 window-close crashes and join-denial message timing. The Windows 0.2.0 artifacts remain unchanged and native Windows testing is pending.
 
 Windows packaging produces separate host/viewer NSIS installers with private GStreamer/CRT libraries and deterministic plugin paths. Native Windows installation, capture and interoperability must be tested before deployment. All project installers are **unsigned**.
 

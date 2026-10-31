@@ -1,0 +1,13 @@
+   Compiling lancast-core v0.2.3 (/home/jltdev/Desktop/web-apps/lancast/crates/core)
+   Compiling lancast-protocol v0.2.3 (/home/jltdev/Desktop/web-apps/lancast/crates/protocol)
+   Compiling lancast-storage v0.2.3 (/home/jltdev/Desktop/web-apps/lancast/crates/storage)
+   Compiling lancast-network v0.2.3 (/home/jltdev/Desktop/web-apps/lancast/crates/network)
+    Finished `test` profile [unoptimized] target(s) in 3.71s
+     Running tests/secure_session.rs (target/debug/deps/secure_session-4743218b3f1d7930)
+
+running 3 tests
+test scoped_mdns_advertisement_and_unregister ... ok
+test tls_pairing_admission_revocation_and_stale_frame_clearing ... ok
+test fresh_media_generations_release_udp_and_clear_late_frames ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.30s

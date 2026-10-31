@@ -1,0 +1,7 @@
+Oct 31 14:27:44 ubuntu-test-host kernel: PM: suspend entry (s2idle)
+Oct 31 14:27:48 ubuntu-test-host kernel: Freezing user space processes
+Oct 31 14:27:48 ubuntu-test-host kernel: Freezing user space processes completed (elapsed 0.001 seconds)
+Oct 31 14:27:48 ubuntu-test-host kernel: Freezing remaining freezable tasks
+Oct 31 14:27:48 ubuntu-test-host kernel: Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+Oct 31 14:27:48 ubuntu-test-host kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+Oct 31 14:27:48 ubuntu-test-host kernel: PM: suspend exit

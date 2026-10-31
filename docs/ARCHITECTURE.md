@@ -40,6 +40,8 @@ Optimized one-viewer X11 playback displayed 230 of 230 decoded frames in a 20-se
 
 Pause gates encoder output and tears the running pipeline down to NULL, clearing transport/decoded imagery. Resume rebuilds the pipeline state with a new media generation and does not replay a queue. Stop closes the source/portal and returns to the same lobby. End invalidates every credential, closes peer tasks and removes discovery. Source EOS/error stops sharing. Linux ScreenSaver D-Bus state is checked when available; detected desktop locking, suspension/time jumps stop sharing and require explicit source selection. Windows queries the input desktop and stops on a secure/inaccessible desktop; suspension/time jumps also stop sharing. These Win32 paths compile but need native lock/UAC/sleep tests.
 
+On Linux, portal Session `Closed` is monitored independently of pipeline errors. The subscription is established before source selection/start; revocation also releases a paused capture whose NULL pipeline cannot report PipeWire loss. Resume rejects a revoked lease. The listener belongs to the portal lease and is aborted on stop, cancellation or drop. This fixes the paused-state cleanup failure found by the physical Ubuntu revocation test in 0.2.2.
+
 ## Offline identity
 
 A locally generated ECDSA certificate/private key is stored under protected per-user data. A first-time **inspection-only** TLS connection validates proof of private-key possession and returns the certificate fingerprint, then closes without sending application data. This inspection is unauthenticated and cannot establish trust itself.
