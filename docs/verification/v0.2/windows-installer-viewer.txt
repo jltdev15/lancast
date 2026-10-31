@@ -1,22 +1,22 @@
-Command line defined: "PAYLOAD=/home/jltdev/Desktop/web-apps/lancast/.build/windows-viewer-final"
-Command line defined: "OUTPUT=/home/jltdev/Desktop/web-apps/lancast/dist/LANCast-0.2.0-Windows-x64-viewer-only-Setup.exe"
+Command line defined: "PAYLOAD=<workspace>/.build/windows-shipping-viewer"
+Command line defined: "OUTPUT=<workspace>/dist/LANCast-0.2.0-Windows-x64-viewer-only-Setup.exe"
 Command line defined: "ROLE=viewer only"
 Processing script file: "packaging/windows/lancast.nsi" (UTF8)
 
 Processed 1 file, writing output (x86-unicode):
 
-Output: "/home/jltdev/Desktop/web-apps/lancast/dist/LANCast-0.2.0-Windows-x64-viewer-only-Setup.exe"
-Install: 2 pages (128 bytes), 1 section (1 required) (4120 bytes), 1919 instructions (53732 bytes), 860 strings (52848 bytes), 1 language table (262 bytes).
+Output: "<workspace>/dist/LANCast-0.2.0-Windows-x64-viewer-only-Setup.exe"
+Install: 2 pages (128 bytes), 1 section (1 required) (4120 bytes), 1937 instructions (54236 bytes), 877 strings (53672 bytes), 1 language table (262 bytes).
 Uninstall: 2 pages (192 bytes), 1 section (4120 bytes), 59 instructions (1652 bytes), 103 strings (2738 bytes), 1 language table (250 bytes).
-Datablock optimizer saved 4619 KiB (~6.7%).
+Datablock optimizer saved 4620 KiB (~6.6%).
 
 Using lzma (compress whole) compression.
 
 EXE header size:              134144 / 121344 bytes
-Install code:                          (109506 bytes)
-Install data:                          (64949047 bytes)
+Install code:                          (110834 bytes)
+Install data:                          (66149858 bytes)
 Uninstall code+data:                   (21268 bytes)
-Compressed data:            34619050 / 65079821 bytes
-CRC (0x113D8744):                  4 / 4 bytes
+Compressed data:            34983133 / 66281960 bytes
+CRC (0xCDD9D005):                  4 / 4 bytes
 
-Total size:                 34753198 / 65201169 bytes (53.3%)
+Total size:                 35117281 / 66403308 bytes (52.8%)

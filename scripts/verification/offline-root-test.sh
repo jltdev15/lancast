@@ -23,10 +23,13 @@ chroot "$root" /usr/bin/lancast --version
 chroot "$root" /usr/bin/lancast --diagnose
 chroot "$root" dpkg --audit
 # Confirm offline reinstallation works, then explicitly test switching profiles.
+expected_app_hash="$(chroot "$root" sha256sum /usr/bin/lancast)"
+chroot "$root" rm /usr/bin/lancast
 chroot "$root" /bin/bash /mnt/lancast-offline/install.sh host
+test "$(chroot "$root" sha256sum /usr/bin/lancast)" = "$expected_app_hash"
 chroot "$root" dpkg --remove lancast
 chroot "$root" /bin/bash /mnt/lancast-offline/install.sh viewer
 chroot "$root" /usr/bin/lancast --version
 chroot "$root" /usr/bin/lancast --diagnose
 chroot "$root" dpkg --audit
-printf '\nOFFLINE ROOT TEST PASSED: host, reinstall, explicit viewer profile switch; network namespace had no interfaces/routes.\n'
+printf '\nOFFLINE ROOT TEST PASSED: host, missing-binary repair reinstall, explicit viewer profile switch; network namespace had no interfaces/routes.\n'

@@ -12,7 +12,7 @@ use lancast_core::scope::LanScope;
 pub fn adapters() -> Result<Vec<LanScope>> {
     let mut result = Vec::new();
     for i in if_addrs::get_if_addrs()? {
-        if i.is_loopback() {
+        if i.is_loopback() || !i.is_oper_up() {
             continue;
         }
         let name = i.name.clone();

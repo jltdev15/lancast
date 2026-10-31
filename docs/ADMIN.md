@@ -26,7 +26,7 @@ Inspection alone does not save trust and sends no application messages. Explicit
 
 Select the Ethernet/Wi-Fi interface explicitly. The app shows its IPv4 address and subnet. Linux permits only physical interfaces with a device backing entry and excludes virtual/VPN naming patterns. Windows source queries hardware/type flags; that path is pending native tests. Public addresses, IPv6, broadcast/network destinations, DNS hostnames and other subnets are rejected.
 
-The app binds TCP 47100 to that selected IPv4 address and confines Linux sockets to the selected device. Windows requires strong-host mode and sets the outgoing interface index. Adapter removal or address change ends the session. Recreate it after selecting the correct adapter; there is no silent interface migration.
+The app binds TCP 47100 to that selected IPv4 address and confines Linux sockets to the selected device. Windows requires strong-host mode and sets the outgoing interface index. Adapter removal, operational link loss or address change ends the session within the liveness polling window. Recreate it after selecting the correct adapter; there is no silent interface migration.
 
 For the selected private interface/subnet only, permit:
 
@@ -41,7 +41,7 @@ Guest Wi-Fi isolation or VLAN separation can prevent both discovery and the dire
 
 ## Offline packaging and deployment status
 
-Use the complete `LANCast-0.2.0-Ubuntu26.04-amd64-offline.tar.gz`, not just a `.deb`, on a matching Ubuntu GNOME desktop. Extract, verify the supplied checksums, then run `sudo ./install.sh host` or `sudo ./install.sh viewer`. All 472 matching runtime/portal/PipeWire dependencies are supplied. The installer verifies SHA-256, disables repository/index paths and uses APT `--no-download --no-remove`. A package conflict requires deliberately removing the other app profile first; reinstalling the same profile is supported. Local app data is retained.
+Use the complete `LANCast-0.2.0-Ubuntu26.04-amd64-offline.tar.gz`, not just a `.deb`, on a matching Ubuntu GNOME desktop. Extract, verify the supplied checksums, then run `sudo ./install.sh host` or `sudo ./install.sh viewer`. All 472 matching runtime/portal/PipeWire dependencies are supplied. The installer verifies SHA-256, disables repository/index paths and uses APT `--no-download --no-remove`. A package conflict requires deliberately removing the other app profile first; reinstalling the same profile repairs its application files after checking dependencies. Local app data is retained.
 
 A clean official Ubuntu Base 26.04.1 filesystem successfully installed host, reinstalled host, switched explicitly to viewer-only, and reported no missing runtime elements in an isolated network namespace. This proves dependency closure and disconnected installation, not a physical GNOME desktop installation or OS provisioning. A compatible running desktop, PipeWire and ScreenCast portal/backend remain OS services. See [Ubuntu packaging](../packaging/ubuntu/README.md).
 

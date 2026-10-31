@@ -2,17 +2,20 @@
 
 A native Rust + iced application for view-only screen sharing on a selected private LAN. Hosts authenticate locally, open a lobby, approve named viewers, preview a source, and explicitly start broadcasting. The app has no internet account, remote input, microphone, camera, recording, file transfer, telemetry or update service.
 
-**Status: working development build, not a completed cross-platform MVP.** Real X11 and physical Wayland window capture → VP8 → LAN-only WebRTC DTLS-SRTP → decode → iced have run in separate processes. The Ubuntu offline dependency bundle passed installation in a clean Ubuntu Base filesystem with networking disabled. Native Windows/mixed-OS acceptance and physical lab capacity remain pending. Read [verification](docs/VERIFICATION.md) and [limitations](docs/LIMITATIONS.md) before deployment.
+**Status: working development build, not a completed cross-platform MVP.** Real X11 and physical Wayland window capture → VP8 → LAN-only WebRTC DTLS-SRTP → decode → iced have run in separate processes. The Ubuntu offline dependency bundle passed installation in a clean Ubuntu Base filesystem with networking disabled. A 30-minute two-local-viewer WebRTC run passed. Native Windows/mixed-OS acceptance and physical lab capacity remain pending. Read [verification](docs/VERIFICATION.md) and [limitations](docs/LIMITATIONS.md) before deployment.
 
 ![Native welcome window](docs/verification/welcome.png)
 
 ## Run the built development version
 
-On the Ubuntu 26.04 amd64 development machine:
+After installing the Ubuntu offline package, use the LANCast desktop shortcut or run `lancast`. The prepared development workspace also has separate optimized binaries:
 
 ```bash
-./target/debug/lancast
+./.build/release-profiles/lancast-host
+./.build/release-profiles/lancast-viewer
 ```
+
+For a source build, `cargo run --release --locked -p lancast` selects and runs the host-enabled profile. Building with `--features viewer-only` selects the restricted profile.
 
 Use `--data-dir /absolute/path` only for an intentionally separate installation/test profile. Two processes cannot use the same data directory. A second viewer process must have its own directory.
 

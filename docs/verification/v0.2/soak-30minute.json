@@ -1,0 +1,26 @@
+{
+  "kind": "virtual X11, separate host/viewer processes, same physical LAN address",
+  "viewers": 2,
+  "duration_seconds": 1800,
+  "actual_runner_seconds": 1808.8261230459902,
+  "peak_rss_kib": {
+    "917886": 71800,
+    "917910": 87972,
+    "917911": 87612
+  },
+  "returncodes": [
+    0,
+    0,
+    0
+  ],
+  "cpu_percent_mean": {
+    "917886": 23.758648999606713,
+    "917910": 22.94384967330557,
+    "917911": 23.21104505427083
+  },
+  "cpu_percent_peak": {
+    "917886": 91.6951276366559,
+    "917910": 55.69790547490475,
+    "917911": 55.29746233039625
+  }
+}

@@ -1000,12 +1000,21 @@ mod live_tests {
             })
             .await
             .unwrap();
-        settle(&mut host, |h| !h.state.participants.is_empty()).await;
-        assert_eq!(
-            host.state.participants[0].status,
-            ParticipantStatus::Pending
-        );
-        let id = host.state.participants[0].id;
+        settle(&mut host, |h| {
+            h.state.participants.iter().any(|p| {
+                p.name == "Workflow viewer"
+                    && p.ip == scope.address
+                    && p.status == ParticipantStatus::Pending
+            })
+        })
+        .await;
+        let id = host
+            .state
+            .participants
+            .iter()
+            .find(|p| p.name == "Workflow viewer" && p.ip == scope.address)
+            .unwrap()
+            .id;
         host.command(Command::Approve(id)).await.unwrap();
         host.command(Command::Preview(Source::Desktop, true))
             .await
@@ -1054,6 +1063,17 @@ mod live_tests {
         );
         host.command(Command::DeleteHistory).await.unwrap();
         assert!(host.state.history.is_empty());
+        // A new class must open immediately on the same configured port.
+        host.command(Command::Create {
+            config: SessionConfig {
+                title: "Immediate restart fixture".into(),
+                ..Default::default()
+            },
+            code: false,
+        })
+        .await
+        .unwrap();
+        host.command(Command::End).await.unwrap();
         host.command(Command::Logout).await.unwrap();
         viewer.command(Command::Leave).await.unwrap();
         drop(viewer);
@@ -1061,7 +1081,10 @@ mod live_tests {
         std::fs::remove_dir_all(root).unwrap();
     }
     async fn settle(engine: &mut Engine, condition: impl Fn(&Engine) -> bool) {
-        let deadline = Instant::now() + Duration::from_secs(10);
+        let permission_pending =
+            std::env::var_os("WAYLAND_DISPLAY").is_some() && engine.capture_task.is_some();
+        let deadline =
+            Instant::now() + Duration::from_secs(if permission_pending { 120 } else { 10 });
         while !condition(engine) {
             assert!(
                 Instant::now() < deadline,
@@ -1072,12 +1095,8 @@ mod live_tests {
         }
     }
     #[tokio::test]
-    #[ignore = "requires a real private LAN interface and explicitly selected isolated X11 DISPLAY"]
+    #[ignore = "requires a real private LAN and isolated X11 DISPLAY or interactive Wayland permission"]
     async fn real_capture_session_preview_pause_resume_stop_and_attendance() {
-        assert!(
-            std::env::var_os("WAYLAND_DISPLAY").is_none(),
-            "Run this explicit X11 test with WAYLAND_DISPLAY unset"
-        );
         if cfg!(feature = "viewer-only") {
             return;
         }
@@ -1120,12 +1139,28 @@ mod live_tests {
                 code: None,
             },
         );
-        settle(&mut e, |e| !e.state.participants.is_empty()).await;
-        let id = e.state.participants[0].id;
+        settle(&mut e, |e| {
+            e.state.participants.iter().any(|p| {
+                p.name == "Lifecycle fixture"
+                    && p.ip == scope.address
+                    && p.status == ParticipantStatus::Pending
+            })
+        })
+        .await;
+        let id = e
+            .state
+            .participants
+            .iter()
+            .find(|p| p.name == "Lifecycle fixture" && p.ip == scope.address)
+            .unwrap()
+            .id;
         e.command(Command::Approve(id)).await.unwrap();
-        e.command(Command::Preview(Source::Desktop, true))
-            .await
-            .unwrap();
+        let source = if std::env::var_os("WAYLAND_DISPLAY").is_some() {
+            Source::Window(0)
+        } else {
+            Source::Desktop
+        };
+        e.command(Command::Preview(source, true)).await.unwrap();
         settle(&mut e, |e| e.state.preview).await;
         assert!(
             viewer.frames.borrow().is_none(),
@@ -1156,6 +1191,11 @@ mod live_tests {
         .await
         .unwrap();
         assert!(viewer.frames.borrow().is_none());
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        assert!(
+            viewer.frames.borrow().is_none(),
+            "Late paused media must remain cleared"
+        );
         e.command(Command::Resume).await.unwrap();
         tokio::time::timeout(Duration::from_secs(10), async {
             loop {

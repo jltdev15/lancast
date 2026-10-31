@@ -1,0 +1,23 @@
+{
+  "gstreamer_official_msi_inputs": [
+    {
+      "file": "gstreamer-1.0-devel-msvc-x86_64-1.26.11.msi",
+      "url": "https://gstreamer.freedesktop.org/data/pkg/windows/1.26.11/msvc/gstreamer-1.0-devel-msvc-x86_64-1.26.11.msi",
+      "sha256": "af0a0720692052aaf5fb0cf2847ef34a87016ef0f914328d516f049e6c86f587"
+    },
+    {
+      "file": "gstreamer-1.0-msvc-x86_64-1.26.11.msi",
+      "url": "https://gstreamer.freedesktop.org/data/pkg/windows/1.26.11/msvc/gstreamer-1.0-msvc-x86_64-1.26.11.msi",
+      "sha256": "31cbc21fa0950b5c1e79c80959b2799805cb05a7a35953a13a9f790776137605"
+    }
+  ],
+  "microsoft_crt": {
+    "component": "Microsoft Visual C++ v14 x64 runtime",
+    "version": "14.51.36247",
+    "url": "https://aka.ms/vc14/vc_redist.x64.exe",
+    "download_sha256": "843068991daaa1f73ad9f6239bce4d0f6a07a51f18c37ea2a867e9beca71295c",
+    "dll_source": "embedded x64 minimum runtime cabinet a4, app-local redistribution",
+    "license_url": "https://aka.ms/VCRedistLicense"
+  },
+  "build_only": "Microsoft SDK/CRT import libraries obtained by cargo-xwin are not redistributed. Runtime sources and original distributor notices are included with installers."
+}

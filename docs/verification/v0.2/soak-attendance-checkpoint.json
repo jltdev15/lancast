@@ -1,0 +1,14 @@
+{
+  "utc": "2026-10-31T10:45:21.442389+00:00",
+  "method": "read-only query of the live fixture SQLite checkpoint",
+  "session_status": [
+    [
+      "Open"
+    ]
+  ],
+  "intervals": [
+    2,
+    262.999907045,
+    262.999907045
+  ]
+}

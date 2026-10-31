@@ -51,6 +51,17 @@ try:
                 last_cpu[process.pid]=(now,cpu)
             except FileNotFoundError:
                 pass
+        # Background media workers may fail while an iced window remains open.
+        # Detect that immediately instead of waiting for the GUI duration timer.
+        failure = any('MEDIA PROBE FAILED:' in (out/f'viewer-{i+1}.log').read_text()
+                      for i in range(viewers))
+        if failure:
+            for process in [host]+clients:
+                if process.poll() is None: process.terminate()
+            for process in [host]+clients:
+                try: process.wait(timeout=3)
+                except subprocess.TimeoutExpired: process.kill(); process.wait()
+            break
         time.sleep(.25)
     for log in logs: log.flush()
     results = {'kind':'virtual X11, separate host/viewer processes, same physical LAN address', 'viewers':viewers,'duration_seconds':seconds,'actual_runner_seconds':time.monotonic()-probe_started,'peak_rss_kib':peaks,'returncodes':[p.returncode for p in [host]+clients], 'cpu_percent_mean':{pid:sum(v)/len(v) for pid,v in cpus.items()}, 'cpu_percent_peak':{pid:max(v) for pid,v in cpus.items()}}

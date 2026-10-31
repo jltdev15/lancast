@@ -1,2 +1,3 @@
+    Checking lancast-network v0.2.0 (/home/jltdev/Desktop/web-apps/lancast/crates/network)
     Checking lancast v0.2.0 (/home/jltdev/Desktop/web-apps/lancast/apps/desktop)
-    Finished `dev` profile [unoptimized] target(s) in 0.58s
+    Finished `dev` profile [unoptimized] target(s) in 1.18s

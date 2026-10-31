@@ -9,7 +9,7 @@ The script checks OS/architecture and SHA-256, creates a private local APT cache
 disables external sources/indexes, and uses `--no-download --no-remove`.
 To switch profiles, explicitly remove `lancast`/`lancast-viewer` first. Reinstall
 and ordinary upgrades preserve the per-user database, credentials and host identity.
-No firewall changes are made. The app and archive are unsigned.
+No firewall changes are made. The app and archive are unsigned. A newer or incompatible installed package baseline may require a refreshed dependency bundle; the installer refuses automatic removals/downgrades.
 
 Build-time staging needs internet and a matching Ubuntu APT configuration:
 
@@ -44,7 +44,7 @@ unshare --user --map-auto --map-root-user --net --mount --pid --fork \
 ```
 
 The test runs in private user/mount/PID/network namespaces, installs host,
-reinstalls host, explicitly switches to viewer-only, checks `--version`,
+removes the app binary, verifies an offline repair reinstall restores its exact hash, explicitly switches to viewer-only, checks `--version`,
 `--diagnose` and `dpkg --audit`. No network interfaces/routes are provided.
 Subordinate UID/GID mappings are required for package service users. This is
 dependency/install verification; repeat on a clean physical GNOME desktop

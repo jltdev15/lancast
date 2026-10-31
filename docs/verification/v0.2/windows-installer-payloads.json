@@ -1,7 +1,7 @@
 [
   {
     "profile": "host",
-    "verified_payload_files": 1197,
+    "verified_payload_files": 1215,
     "bundled_dlls": [
       "ffi-7.dll",
       "glib-2.0-0.dll",
@@ -37,7 +37,7 @@
   },
   {
     "profile": "viewer",
-    "verified_payload_files": 1197,
+    "verified_payload_files": 1215,
     "bundled_dlls": [
       "ffi-7.dll",
       "glib-2.0-0.dll",

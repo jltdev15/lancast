@@ -67,6 +67,10 @@ impl HostHandle {
             bail!("The selected LAN adapter is unavailable.");
         }
         let socket = TcpSocket::new_v4()?;
+        // Unix listeners need address reuse for a fresh session while closed
+        // connections finish TIME_WAIT. Windows has different sharing semantics.
+        #[cfg(unix)]
+        socket.set_reuseaddr(true)?;
         crate::bind_interface(&socket, &scope)?;
         socket
             .bind(SocketAddrV4::new(scope.address, port).into())

@@ -42,6 +42,7 @@ fn main() -> Result<()> {
         Some("--viewer") => {
             let (frames, rx) = watch::channel(None);
             let (status, st) = watch::channel("Connecting".to_string());
+            let terminal_status = st.clone();
             let path = PathBuf::from(file);
             std::thread::spawn(move || {
                 let runtime = tokio::runtime::Runtime::new().expect("probe runtime");
@@ -59,6 +60,7 @@ fn main() -> Result<()> {
                     started: Instant::now(),
                     seconds,
                     decoded: 0,
+                    report_at: Instant::now(),
                     exiting: false,
                 },
                 Probe::update,
@@ -68,6 +70,9 @@ fn main() -> Result<()> {
             .window_size((1000.0, 700.0))
             .subscription(|_| iced::time::every(Duration::from_millis(30)).map(|_| Msg::Tick))
             .run()?;
+            if terminal_status.borrow().starts_with("FAILED:") {
+                bail!("{}", terminal_status.borrow().as_str());
+            }
             Ok(())
         }
         _ => bail!("Use --host or --viewer."),
@@ -80,6 +85,7 @@ async fn host(path: PathBuf, seconds: u64, window: bool) -> Result<()> {
         .context("No supported private LAN adapter")?;
     let dir = std::env::temp_dir().join(format!("lancast-probe-{}", uuid::Uuid::new_v4()));
     let identity = Identity::load(&dir)?;
+    let mut store = lancast_storage::Store::open(dir.clone())?;
     let password = random_secret();
     let hash = hash_password(&password)?;
     let mut gate = AuthGate::new(true);
@@ -99,6 +105,7 @@ async fn host(path: PathBuf, seconds: u64, window: bool) -> Result<()> {
     s.transition(&permit, MediaState::Lobby)?;
     s.transition(&permit, MediaState::Sharing)?;
     let generation = s.summary().generation;
+    store.sync_session(&s.summary(), &[])?;
     let (frames, mut rx) = watch::channel(None);
     let host = HostHandle::start(&permit, s, &identity, scope.clone(), 0, rx.clone()).await?;
     let capture = Capture::start(
@@ -122,12 +129,18 @@ async fn host(path: PathBuf, seconds: u64, window: bool) -> Result<()> {
     let start = Instant::now();
     let mut count = 0u64;
     let mut bytes = 0u64;
+    let mut report_at = Instant::now();
     while start.elapsed() < Duration::from_secs(seconds) {
-        {
+        let events = {
             let mut h = host
                 .state
                 .lock()
                 .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
+            if h.session.summary().state == MediaState::Ended {
+                bail!(
+                    "The verification session ended unexpectedly; inspect its transport/attendance state."
+                );
+            }
             let pending = h
                 .session
                 .participants()
@@ -143,12 +156,25 @@ async fn host(path: PathBuf, seconds: u64, window: bool) -> Result<()> {
                 let c = h.session.approve(&permit, id)?;
                 h.approved.insert(id, c);
             }
+            h.events.drain(..).collect::<Vec<_>>()
+        };
+        // HostHandle deliberately fails closed if attendance cannot be saved.
+        // A long-lived fixture must consume/persist events just like the app.
+        for event in events {
+            store.sync_session_at(&event.summary, &event.people, event.at, event.utc)?;
         }
         host.changed();
         if let Some(e) = capture.error() {
             bail!("{e}");
         }
         tokio::select! {_=tokio::time::sleep(Duration::from_millis(100))=>{},r=rx.changed()=>{r?;if let Some(f)=rx.borrow_and_update().clone(){if count==0 {println!("ENCODED FORMAT {}x{} at {} FPS",f.width,f.height,f.fps);}count+=1;bytes+=f.data.len() as u64;}}}
+        if report_at.elapsed() >= Duration::from_secs(30) {
+            println!(
+                "HOST PROGRESS encoded={count} elapsed={:.1}s",
+                start.elapsed().as_secs_f64()
+            );
+            report_at = Instant::now();
+        }
     }
     capture.stop().await;
     host.state
@@ -158,6 +184,13 @@ async fn host(path: PathBuf, seconds: u64, window: bool) -> Result<()> {
         .fail_closed();
     host.changed();
     tokio::time::sleep(Duration::from_millis(300)).await;
+    {
+        let h = host
+            .state
+            .lock()
+            .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
+        store.sync_session(&h.session.summary(), &h.session.participants())?;
+    }
     host.stop().await;
     let secs = start.elapsed().as_secs_f64();
     println!(
@@ -165,6 +198,7 @@ async fn host(path: PathBuf, seconds: u64, window: bool) -> Result<()> {
         count as f64 / secs,
         bytes as f64 * 8.0 / secs / 1e6
     );
+    drop(store);
     std::fs::remove_dir_all(dir)?;
     if count < 10 {
         bail!("Fewer than 10 real encoded screen frames.");
@@ -200,9 +234,17 @@ async fn viewer(
     let start = Instant::now();
     let mut count = 0;
     let mut last = None;
+    let mut report_at = Instant::now();
     while start.elapsed() < Duration::from_secs(seconds) {
         tokio::select! {_=tokio::time::sleep(Duration::from_millis(100))=>{},r=states.changed()=>{r?;let s=states.borrow().clone();status.send_replace(s.message.clone());if s.finished {bail!("The connection finished: {}",s.message);}
         if s.state!=MediaState::Sharing {decoder.clear()?;output.send_replace(None);}},r=frames.changed()=>{r?;if let Some(f)=frames.borrow_and_update().clone()&& last!=Some((f.generation,f.sequence)){decoder.push(&f)?;last=Some((f.generation,f.sequence));count+=1;}}}
+        if report_at.elapsed() >= Duration::from_secs(30) {
+            println!(
+                "VIEWER PROGRESS encoded_received={count} elapsed={:.1}s",
+                start.elapsed().as_secs_f64()
+            );
+            report_at = Instant::now();
+        }
     }
     client.leave().await;
     println!(
@@ -226,10 +268,14 @@ struct Probe {
     started: Instant,
     seconds: u64,
     decoded: u64,
+    report_at: Instant,
     exiting: bool,
 }
 impl Probe {
     fn update(&mut self, _: Msg) -> Task<Msg> {
+        if self.status.borrow().starts_with("FAILED:") {
+            return iced::exit();
+        }
         if let Some(f) = self.frames.borrow_and_update().clone()
             && self.last.as_ref().is_none_or(|l| !Arc::ptr_eq(l, &f))
         {
@@ -240,6 +286,15 @@ impl Probe {
             ));
             self.last = Some(f);
             self.decoded += 1;
+        }
+        if self.report_at.elapsed() >= Duration::from_secs(30) {
+            println!(
+                "ICED PROGRESS decoded_display_updates={} decoded_callbacks={} elapsed={:.1}s",
+                self.decoded,
+                self.last.as_ref().map_or(0, |f| f.decoded_number),
+                self.started.elapsed().as_secs_f64()
+            );
+            self.report_at = Instant::now();
         }
         if !self.exiting && self.started.elapsed() > Duration::from_secs(self.seconds + 1) {
             self.exiting = true;
@@ -254,7 +309,7 @@ impl Probe {
     }
     fn view(&self) -> Element<'_, Msg> {
         let mut c = column![
-            text("LANCast · Real screen → VP8 → scoped TLS → VP8 decode → iced").size(20),
+            text("LANCast · Real screen → VP8 → LAN WebRTC → VP8 decode → iced").size(20),
             text(self.status.borrow().clone()),
             text(format!("Decoded display updates: {}", self.decoded))
         ]

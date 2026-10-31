@@ -1,0 +1,59 @@
+   Compiling lancast v0.2.0 (/home/jltdev/Desktop/web-apps/lancast/apps/desktop)
+    Finished `test` profile [unoptimized] target(s) in 1.55s
+     Running unittests src/main.rs (target/debug/deps/lancast-49f1d40edcca4f9c)
+
+running 1 test
+0:00:09.113613310     931725     932084 WARN              video-info video-info.c:571:gst_video_info_from_caps: invalid matrix 0 for RGB format, using RGB
+0:00:09.114820435     931725     932085 WARN              video-info video-info.c:571:gst_video_info_from_caps: invalid matrix 0 for RGB format, using RGB
+0:00:09.114874308     931725     932085 WARN              video-info video-info.c:571:gst_video_info_from_caps: invalid matrix 0 for RGB format, using RGB
+0:00:09.118409171     931725     932085 WARN              video-info video-info.c:571:gst_video_info_from_caps: invalid matrix 0 for RGB format, using RGB
+0:00:09.118470400     931725     932085 WARN              video-info video-info.c:571:gst_video_info_from_caps: invalid matrix 0 for RGB format, using RGB
+0:00:09.199321506     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.231333616     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.248051111     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.259477520     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.264662393     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.281467780     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.298634791     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.323867579     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.334195593     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.352187971     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.369355853     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.388337038     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.405688807     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.426535108     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.452169560     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.465949028     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.484455525     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.501268086     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.518182112     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.535406480     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.552137136     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.579045444     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.586549381     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.603205659     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.620266449     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:09.642338949     931725     932085 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:10.280134429     931725     931726 WARN             pipewiresrc gstpipewiresrc.c:672:on_remove_buffer:<pipewiresrc0> error: all buffers have been removed
+0:00:10.280170804     931725     931726 WARN             pipewiresrc gstpipewiresrc.c:672:on_remove_buffer:<pipewiresrc0> error: PipeWire link to remote node was destroyed
+0:00:10.644480072     931725     932098 WARN              video-info video-info.c:571:gst_video_info_from_caps: invalid matrix 0 for RGB format, using RGB
+0:00:10.645483281     931725     932082 WARN              video-info video-info.c:571:gst_video_info_from_caps: invalid matrix 0 for RGB format, using RGB
+0:00:10.645527844     931725     932082 WARN              video-info video-info.c:571:gst_video_info_from_caps: invalid matrix 0 for RGB format, using RGB
+0:00:10.648390657     931725     932082 WARN              video-info video-info.c:571:gst_video_info_from_caps: invalid matrix 0 for RGB format, using RGB
+0:00:10.648440587     931725     932082 WARN              video-info video-info.c:571:gst_video_info_from_caps: invalid matrix 0 for RGB format, using RGB
+0:00:10.702175191     931725     932082 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:10.710165087     931725     932082 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:10.726940681     931725     932082 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:10.744312576     931725     932082 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:10.776367818     931725     932082 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:10.793386041     931725     932082 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:10.816919178     931725     932082 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:10.833529320     931725     932082 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:10.850212751     931725     932082 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:10.874419721     931725     932082 ERROR            pipewiresrc gstpipewiresrc.c:877:dequeue_buffer:<pipewiresrc0> Buffer is empty, dropping this
+0:00:10.902283204     931725     931726 WARN             pipewiresrc gstpipewiresrc.c:672:on_remove_buffer:<pipewiresrc0> error: all buffers have been removed
+0:00:10.902332158     931725     931726 WARN             pipewiresrc gstpipewiresrc.c:672:on_remove_buffer:<pipewiresrc0> error: PipeWire link to remote node was destroyed
+test backend::live_tests::real_capture_session_preview_pause_resume_stop_and_attendance ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 11.25s
+

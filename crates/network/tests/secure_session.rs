@@ -44,6 +44,29 @@ async fn tls_pairing_admission_revocation_and_stale_frame_clearing() {
         .await
         .unwrap();
     let address = std::net::SocketAddrV4::new(scope.address, host.port);
+    let mut collision = Session::create(
+        &permit,
+        SessionConfig {
+            title: "Port collision fixture".into(),
+            ..Default::default()
+        },
+        None,
+    )
+    .unwrap();
+    collision.transition(&permit, MediaState::Lobby).unwrap();
+    assert!(
+        HostHandle::start(
+            &permit,
+            collision,
+            &identity,
+            scope.clone(),
+            host.port,
+            frames.subscribe()
+        )
+        .await
+        .is_err(),
+        "Address reuse must not allow a second active listener on the same endpoint"
+    );
     assert_eq!(
         identity::inspect(&scope, address).await.unwrap(),
         identity.fingerprint

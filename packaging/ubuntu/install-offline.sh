@@ -11,6 +11,13 @@ if [ "${ID:-}" != ubuntu ] || [ "${VERSION_ID:-}" != 26.04 ] || [ "$(dpkg --prin
 fi
 cd "$bundle"
 sha256sum --check --quiet SHA256SUMS
+app_file="$bundle/apps/$role.deb"
+app_package="$(dpkg-deb -f "$app_file" Package)"
+app_version="$(dpkg-deb -f "$app_file" Version)"
+repair=false
+if [ "$(dpkg-query -W -f='${Status} ${Version}' "$app_package" 2>/dev/null || true)" = "install ok installed $app_version" ]; then
+  repair=true
+fi
 cache="$(mktemp -d /var/tmp/lancast-apt.XXXXXXXX)"
 trap 'rm -rf "$cache"' EXIT
 chmod 755 "$cache"
@@ -31,5 +38,8 @@ apt-get --yes --no-download --no-install-recommends --no-remove \
   -o Dir::State::lists="$bundle/empty-lists" -o Dir::Cache::pkgcache= -o Dir::Cache::srcpkgcache= \
   -o Acquire::Retries=0 -o APT::Get::List-Cleanup=0 -o Dir::Cache::archives="$cache/" \
   install "$bundle/apps/$role.deb" "$bundle"/packages/*.deb
+# APT treats an already installed identical version as a no-op. Explicitly
+# repair only the app package; its dependencies were checked above.
+if [ "$repair" = true ]; then dpkg --install "$app_file"; fi
 printf '\nInstalled LANCast (%s). Start it as your normal desktop user.\n' "$role"
 printf 'Existing per-user credentials, identity and attendance are retained.\n'

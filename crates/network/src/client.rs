@@ -52,6 +52,14 @@ pub struct ClientHandle {
     stop: watch::Sender<bool>,
     task: JoinHandle<()>,
 }
+// Waiting rooms and paused sessions can be healthy without video. A blocked
+// Sharing connection must receive real media before it resets the retry budget.
+fn healthy_connection(status: &ClientStatus, elapsed: Duration) -> bool {
+    status.media_received
+        || (status.admitted
+            && matches!(status.state, MediaState::Lobby | MediaState::Paused)
+            && elapsed >= Duration::from_secs(8))
+}
 impl ClientHandle {
     pub fn start(
         scope: LanScope,
@@ -75,6 +83,7 @@ impl ClientHandle {
                     s.media_received = false;
                     s.admitted = false;
                 });
+                let connection_started = Instant::now();
                 let result = run(
                     &scope,
                     address,
@@ -91,7 +100,7 @@ impl ClientHandle {
                 match result {
                     Ok(()) => break,
                     Err(e) => {
-                        if status_tx.borrow().media_received {
+                        if healthy_connection(&status_tx.borrow(), connection_started.elapsed()) {
                             lost_at = Some(Instant::now());
                             backoff = 1;
                         }
@@ -242,5 +251,23 @@ async fn run(
 impl Drop for ClientHandle {
     fn drop(&mut self) {
         let _ = self.stop.send(true);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn waiting_room_health_and_blocked_media_have_distinct_retry_rules() {
+        let mut status = ClientStatus {
+            admitted: true,
+            state: MediaState::Lobby,
+            ..Default::default()
+        };
+        assert!(healthy_connection(&status, Duration::from_secs(60)));
+        status.state = MediaState::Sharing;
+        assert!(!healthy_connection(&status, Duration::from_secs(3600)));
+        status.media_received = true;
+        assert!(healthy_connection(&status, Duration::from_secs(60)));
     }
 }

@@ -1,0 +1,18 @@
+{
+  "ubuntu-host": {
+    "sha256": "b6b90e612ebada710e64b2a0d97ea8b5c428e2326ad7597691896a4470abc8fe",
+    "bytes": 27428984
+  },
+  "ubuntu-viewer": {
+    "sha256": "33e56d09283cf961223ae1066441f4f4c2f4a6d9540ca1064997a7fbbe8a5c42",
+    "bytes": 27335288
+  },
+  "windows-host": {
+    "sha256": "1af447dc371e06c1f677608e54c179d164a55d7ad81b5d8b5b02723a885aed6d",
+    "bytes": 22070784
+  },
+  "windows-viewer": {
+    "sha256": "cf916f5c4e7d543af9e1403952d57cca10c41ef54baf1d536e4da44c9d3e36d8",
+    "bytes": 21974528
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "kind": "virtual X11, separate host/viewer processes, same physical LAN address",
+  "viewers": 2,
+  "duration_seconds": 1800,
+  "actual_runner_seconds": 1808.8261230459902,
+  "peak_rss_kib": {
+    "917886": 71800,
+    "917910": 87972,
+    "917911": 87612
+  },
+  "returncodes": [
+    0,
+    0,
+    0
+  ],
+  "cpu_percent_mean": {
+    "917886": 23.758648999606713,
+    "917910": 22.94384967330557,
+    "917911": 23.21104505427083
+  },
+  "cpu_percent_peak": {
+    "917886": 91.6951276366559,
+    "917910": 55.69790547490475,
+    "917911": 55.29746233039625
+  }
+}
+HOST READY /home/jltdev/Desktop/web-apps/lancast/.build/probe-2/connection.json on wlp0s20f3 · 192.168.100.68 · 192.168.100.0/24
+ENCODED FORMAT 1152x720 at 12 FPS
+HOST PROGRESS encoded=362 elapsed=30.1s
+HOST PROGRESS encoded=723 elapsed=60.2s
+HOST PROGRESS encoded=1084 elapsed=90.2s
+HOST PROGRESS encoded=1444 elapsed=120.2s
+HOST PROGRESS encoded=1804 elapsed=150.2s
+HOST PROGRESS encoded=2165 elapsed=180.3s
+HOST PROGRESS encoded=2525 elapsed=210.3s
+HOST PROGRESS encoded=2886 elapsed=240.4s
+HOST PROGRESS encoded=3247 elapsed=270.5s
+HOST PROGRESS encoded=3607 elapsed=300.5s
+HOST PROGRESS encoded=3968 elapsed=330.6s
+HOST PROGRESS encoded=4329 elapsed=360.6s
+HOST PROGRESS encoded=4690 elapsed=390.7s
+HOST PROGRESS encoded=5050 elapsed=420.7s
+HOST PROGRESS encoded=5410 elapsed=450.7s
+HOST PROGRESS encoded=5771 elapsed=480.8s
+HOST PROGRESS encoded=6132 elapsed=510.9s
+HOST PROGRESS encoded=6492 elapsed=540.9s
+HOST PROGRESS encoded=6852 elapsed=570.9s
+HOST PROGRESS encoded=7212 elapsed=601.0s
+HOST PROGRESS encoded=7573 elapsed=631.0s
+HOST PROGRESS encoded=7933 elapsed=661.0s
+HOST PROGRESS encoded=8293 elapsed=691.0s
+HOST PROGRESS encoded=8653 elapsed=721.0s
+HOST PROGRESS encoded=9014 elapsed=751.1s
+HOST PROGRESS encoded=9374 elapsed=781.1s
+HOST PROGRESS encoded=9735 elapsed=811.1s
+HOST PROGRESS encoded=10095 elapsed=841.1s
+HOST PROGRESS encoded=10456 elapsed=871.2s
+HOST PROGRESS encoded=10817 elapsed=901.3s
+HOST PROGRESS encoded=11177 elapsed=931.3s
+HOST PROGRESS encoded=11538 elapsed=961.4s
+HOST PROGRESS encoded=11898 elapsed=991.4s
+HOST PROGRESS encoded=12258 elapsed=1021.4s
+HOST PROGRESS encoded=12619 elapsed=1051.5s
+HOST PROGRESS encoded=12980 elapsed=1081.6s
+HOST PROGRESS encoded=13340 elapsed=1111.6s
+HOST PROGRESS encoded=13700 elapsed=1141.6s
+HOST PROGRESS encoded=14061 elapsed=1171.6s
+HOST PROGRESS encoded=14421 elapsed=1201.6s
+HOST PROGRESS encoded=14782 elapsed=1231.7s
+HOST PROGRESS encoded=15143 elapsed=1261.8s
+HOST PROGRESS encoded=15504 elapsed=1291.9s
+HOST PROGRESS encoded=15864 elapsed=1321.9s
+HOST PROGRESS encoded=16224 elapsed=1351.9s
+HOST PROGRESS encoded=16584 elapsed=1382.0s
+HOST PROGRESS encoded=16945 elapsed=1412.0s
+HOST PROGRESS encoded=17306 elapsed=1442.1s
+HOST PROGRESS encoded=17666 elapsed=1472.1s
+HOST PROGRESS encoded=18027 elapsed=1502.1s
+HOST PROGRESS encoded=18388 elapsed=1532.2s
+HOST PROGRESS encoded=18748 elapsed=1562.2s
+HOST PROGRESS encoded=19108 elapsed=1592.2s
+HOST PROGRESS encoded=19469 elapsed=1622.3s
+HOST PROGRESS encoded=19829 elapsed=1652.3s
+HOST PROGRESS encoded=20189 elapsed=1682.3s
+HOST PROGRESS encoded=20549 elapsed=1712.3s
+HOST PROGRESS encoded=20910 elapsed=1742.4s
+HOST PROGRESS encoded=21270 elapsed=1772.4s
+HOST PROGRESS encoded=21631 elapsed=1802.5s
+HOST RESULT encoded=21698 elapsed=1808.38s fps=12.00 payload_mbps=0.529
+
+ICED PROGRESS decoded_display_updates=350 decoded_callbacks=350 elapsed=30.0s
+VIEWER PROGRESS encoded_received=350 elapsed=30.0s
+VIEWER PROGRESS encoded_received=710 elapsed=60.0s
+ICED PROGRESS decoded_display_updates=711 decoded_callbacks=711 elapsed=60.0s
+VIEWER PROGRESS encoded_received=1071 elapsed=90.0s
+ICED PROGRESS decoded_display_updates=1071 decoded_callbacks=1071 elapsed=90.1s
+VIEWER PROGRESS encoded_received=1431 elapsed=120.0s
+ICED PROGRESS decoded_display_updates=1431 decoded_callbacks=1431 elapsed=120.1s
+VIEWER PROGRESS encoded_received=1791 elapsed=150.0s
+ICED PROGRESS decoded_display_updates=1792 decoded_callbacks=1792 elapsed=150.1s
+VIEWER PROGRESS encoded_received=2152 elapsed=180.1s
+ICED PROGRESS decoded_display_updates=2152 decoded_callbacks=2152 elapsed=180.2s
+VIEWER PROGRESS encoded_received=2512 elapsed=210.1s
+ICED PROGRESS decoded_display_updates=2511 decoded_callbacks=2512 elapsed=210.2s
+ICED PROGRESS decoded_display_updates=2870 decoded_callbacks=2872 elapsed=240.2s
+VIEWER PROGRESS encoded_received=2873 elapsed=240.2s
+ICED PROGRESS decoded_display_updates=3231 decoded_callbacks=3233 elapsed=270.2s
+VIEWER PROGRESS encoded_received=3234 elapsed=270.3s
+ICED PROGRESS decoded_display_updates=3591 decoded_callbacks=3593 elapsed=300.2s
+VIEWER PROGRESS encoded_received=3594 elapsed=300.3s
+ICED PROGRESS decoded_display_updates=3951 decoded_callbacks=3953 elapsed=330.2s
+VIEWER PROGRESS encoded_received=3954 elapsed=330.3s
+ICED PROGRESS decoded_display_updates=4312 decoded_callbacks=4314 elapsed=360.3s
+VIEWER PROGRESS encoded_received=4315 elapsed=360.4s
+ICED PROGRESS decoded_display_updates=4672 decoded_callbacks=4674 elapsed=390.3s
+VIEWER PROGRESS encoded_received=4675 elapsed=390.4s
+ICED PROGRESS decoded_display_updates=5032 decoded_callbacks=5034 elapsed=420.3s
+VIEWER PROGRESS encoded_received=5036 elapsed=420.4s
+ICED PROGRESS decoded_display_updates=5392 decoded_callbacks=5394 elapsed=450.3s
+VIEWER PROGRESS encoded_received=5397 elapsed=450.5s
+ICED PROGRESS decoded_display_updates=5753 decoded_callbacks=5755 elapsed=480.4s
+VIEWER PROGRESS encoded_received=5758 elapsed=480.6s
+ICED PROGRESS decoded_display_updates=6113 decoded_callbacks=6115 elapsed=510.4s
+VIEWER PROGRESS encoded_received=6119 elapsed=510.7s
+ICED PROGRESS decoded_display_updates=6473 decoded_callbacks=6475 elapsed=540.4s
+VIEWER PROGRESS encoded_received=6480 elapsed=540.8s
+ICED PROGRESS decoded_display_updates=6834 decoded_callbacks=6836 elapsed=570.5s
+VIEWER PROGRESS encoded_received=6840 elapsed=570.8s
+ICED PROGRESS decoded_display_updates=7193 decoded_callbacks=7196 elapsed=600.5s
+VIEWER PROGRESS encoded_received=7200 elapsed=600.9s
+ICED PROGRESS decoded_display_updates=7553 decoded_callbacks=7556 elapsed=630.5s
+VIEWER PROGRESS encoded_received=7561 elapsed=630.9s
+ICED PROGRESS decoded_display_updates=7913 decoded_callbacks=7916 elapsed=660.5s
+VIEWER PROGRESS encoded_received=7921 elapsed=660.9s
+ICED PROGRESS decoded_display_updates=8274 decoded_callbacks=8277 elapsed=690.5s
+VIEWER PROGRESS encoded_received=8281 elapsed=690.9s
+ICED PROGRESS decoded_display_updates=8634 decoded_callbacks=8637 elapsed=720.5s
+VIEWER PROGRESS encoded_received=8641 elapsed=720.9s
+ICED PROGRESS decoded_display_updates=8994 decoded_callbacks=8997 elapsed=750.5s
+VIEWER PROGRESS encoded_received=9002 elapsed=751.0s
+ICED PROGRESS decoded_display_updates=9354 decoded_callbacks=9357 elapsed=780.6s
+VIEWER PROGRESS encoded_received=9362 elapsed=781.0s
+ICED PROGRESS decoded_display_updates=9714 decoded_callbacks=9717 elapsed=810.6s
+VIEWER PROGRESS encoded_received=9723 elapsed=811.0s
+ICED PROGRESS decoded_display_updates=10074 decoded_callbacks=10077 elapsed=840.6s
+VIEWER PROGRESS encoded_received=10083 elapsed=841.0s
+ICED PROGRESS decoded_display_updates=10434 decoded_callbacks=10437 elapsed=870.6s
+VIEWER PROGRESS encoded_received=10444 elapsed=871.1s
+ICED PROGRESS decoded_display_updates=10794 decoded_callbacks=10797 elapsed=900.6s
+VIEWER PROGRESS encoded_received=10805 elapsed=901.2s
+ICED PROGRESS decoded_display_updates=11155 decoded_callbacks=11158 elapsed=930.6s
+VIEWER PROGRESS encoded_received=11165 elapsed=931.2s
+ICED PROGRESS decoded_display_updates=11515 decoded_callbacks=11518 elapsed=960.6s
+VIEWER PROGRESS encoded_received=11526 elapsed=961.3s
+ICED PROGRESS decoded_display_updates=11875 decoded_callbacks=11878 elapsed=990.7s
+VIEWER PROGRESS encoded_received=11887 elapsed=991.4s
+ICED PROGRESS decoded_display_updates=12235 decoded_callbacks=12238 elapsed=1020.7s
+VIEWER PROGRESS encoded_received=12247 elapsed=1021.4s
+ICED PROGRESS decoded_display_updates=12596 decoded_callbacks=12599 elapsed=1050.7s
+VIEWER PROGRESS encoded_received=12607 elapsed=1051.4s
+ICED PROGRESS decoded_display_updates=12956 decoded_callbacks=12959 elapsed=1080.7s
+VIEWER PROGRESS encoded_received=12968 elapsed=1081.4s
+ICED PROGRESS decoded_display_updates=13314 decoded_callbacks=13319 elapsed=1110.7s
+VIEWER PROGRESS encoded_received=13328 elapsed=1111.4s
+ICED PROGRESS decoded_display_updates=13674 decoded_callbacks=13679 elapsed=1140.7s
+VIEWER PROGRESS encoded_received=13688 elapsed=1141.5s
+ICED PROGRESS decoded_display_updates=14033 decoded_callbacks=14039 elapsed=1170.7s
+VIEWER PROGRESS encoded_received=14049 elapsed=1171.5s
+ICED PROGRESS decoded_display_updates=14393 decoded_callbacks=14399 elapsed=1200.7s
+VIEWER PROGRESS encoded_received=14409 elapsed=1201.5s
+ICED PROGRESS decoded_display_updates=14752 decoded_callbacks=14759 elapsed=1230.8s
+VIEWER PROGRESS encoded_received=14769 elapsed=1231.6s
+ICED PROGRESS decoded_display_updates=15113 decoded_callbacks=15120 elapsed=1260.8s
+VIEWER PROGRESS encoded_received=15131 elapsed=1261.7s
+ICED PROGRESS decoded_display_updates=15473 decoded_callbacks=15480 elapsed=1290.8s
+VIEWER PROGRESS encoded_received=15491 elapsed=1291.7s
+ICED PROGRESS decoded_display_updates=15832 decoded_callbacks=15840 elapsed=1320.8s
+VIEWER PROGRESS encoded_received=15852 elapsed=1321.8s
+ICED PROGRESS decoded_display_updates=16192 decoded_callbacks=16200 elapsed=1350.8s
+VIEWER PROGRESS encoded_received=16212 elapsed=1351.8s
+ICED PROGRESS decoded_display_updates=16552 decoded_callbacks=16560 elapsed=1380.8s
+VIEWER PROGRESS encoded_received=16572 elapsed=1381.9s
+ICED PROGRESS decoded_display_updates=16912 decoded_callbacks=16920 elapsed=1410.8s
+VIEWER PROGRESS encoded_received=16932 elapsed=1411.9s
+ICED PROGRESS decoded_display_updates=17272 decoded_callbacks=17280 elapsed=1440.8s
+VIEWER PROGRESS encoded_received=17294 elapsed=1442.0s
+ICED PROGRESS decoded_display_updates=17632 decoded_callbacks=17640 elapsed=1470.9s
+VIEWER PROGRESS encoded_received=17654 elapsed=1472.0s
+ICED PROGRESS decoded_display_updates=17993 decoded_callbacks=18001 elapsed=1500.9s
+VIEWER PROGRESS encoded_received=18014 elapsed=1502.0s
+ICED PROGRESS decoded_display_updates=18353 decoded_callbacks=18361 elapsed=1530.9s
+VIEWER PROGRESS encoded_received=18374 elapsed=1532.0s
+ICED PROGRESS decoded_display_updates=18713 decoded_callbacks=18721 elapsed=1560.9s
+VIEWER PROGRESS encoded_received=18734 elapsed=1562.0s
+ICED PROGRESS decoded_display_updates=19073 decoded_callbacks=19081 elapsed=1590.9s
+VIEWER PROGRESS encoded_received=19095 elapsed=1592.0s
+ICED PROGRESS decoded_display_updates=19433 decoded_callbacks=19441 elapsed=1620.9s
+VIEWER PROGRESS encoded_received=19456 elapsed=1622.1s
+ICED PROGRESS decoded_display_updates=19793 decoded_callbacks=19801 elapsed=1650.9s
+VIEWER PROGRESS encoded_received=19816 elapsed=1652.1s
+ICED PROGRESS decoded_display_updates=20153 decoded_callbacks=20161 elapsed=1680.9s
+VIEWER PROGRESS encoded_received=20176 elapsed=1682.1s
+ICED PROGRESS decoded_display_updates=20512 decoded_callbacks=20521 elapsed=1710.9s
+VIEWER PROGRESS encoded_received=20536 elapsed=1712.1s
+ICED PROGRESS decoded_display_updates=20872 decoded_callbacks=20881 elapsed=1740.9s
+VIEWER PROGRESS encoded_received=20897 elapsed=1742.2s
+ICED PROGRESS decoded_display_updates=21233 decoded_callbacks=21242 elapsed=1771.0s
+VIEWER PROGRESS encoded_received=21257 elapsed=1772.2s
+VIEWER RESULT encoded_received=21590 elapsed=1800.03s
+ICED PROGRESS decoded_display_updates=21580 decoded_callbacks=21590 elapsed=1801.0s
+ICED RESULT decoded_display_updates=21580 decoded_callbacks=21590
+
+ICED PROGRESS decoded_display_updates=350 decoded_callbacks=350 elapsed=30.0s
+VIEWER PROGRESS encoded_received=350 elapsed=30.0s
+VIEWER PROGRESS encoded_received=711 elapsed=60.0s
+ICED PROGRESS decoded_display_updates=710 decoded_callbacks=710 elapsed=60.0s
+ICED PROGRESS decoded_display_updates=1071 decoded_callbacks=1071 elapsed=90.0s
+VIEWER PROGRESS encoded_received=1072 elapsed=90.1s
+ICED PROGRESS decoded_display_updates=1431 decoded_callbacks=1431 elapsed=120.0s
+VIEWER PROGRESS encoded_received=1432 elapsed=120.1s
+ICED PROGRESS decoded_display_updates=1791 decoded_callbacks=1791 elapsed=150.1s
+VIEWER PROGRESS encoded_received=1792 elapsed=150.1s
+ICED PROGRESS decoded_display_updates=2151 decoded_callbacks=2151 elapsed=180.1s
+VIEWER PROGRESS encoded_received=2153 elapsed=180.2s
+ICED PROGRESS decoded_display_updates=2510 decoded_callbacks=2511 elapsed=210.1s
+VIEWER PROGRESS encoded_received=2513 elapsed=210.2s
+ICED PROGRESS decoded_display_updates=2870 decoded_callbacks=2872 elapsed=240.1s
+VIEWER PROGRESS encoded_received=2874 elapsed=240.3s
+ICED PROGRESS decoded_display_updates=3230 decoded_callbacks=3232 elapsed=270.2s
+VIEWER PROGRESS encoded_received=3235 elapsed=270.4s
+ICED PROGRESS decoded_display_updates=3590 decoded_callbacks=3592 elapsed=300.2s
+VIEWER PROGRESS encoded_received=3595 elapsed=300.4s
+ICED PROGRESS decoded_display_updates=3950 decoded_callbacks=3952 elapsed=330.2s
+VIEWER PROGRESS encoded_received=3956 elapsed=330.4s
+ICED PROGRESS decoded_display_updates=4311 decoded_callbacks=4313 elapsed=360.2s
+VIEWER PROGRESS encoded_received=4317 elapsed=360.5s
+ICED PROGRESS decoded_display_updates=4671 decoded_callbacks=4673 elapsed=390.2s
+VIEWER PROGRESS encoded_received=4678 elapsed=390.6s
+ICED PROGRESS decoded_display_updates=5032 decoded_callbacks=5034 elapsed=420.3s
+VIEWER PROGRESS encoded_received=5038 elapsed=420.6s
+ICED PROGRESS decoded_display_updates=5392 decoded_callbacks=5394 elapsed=450.3s
+VIEWER PROGRESS encoded_received=5398 elapsed=450.6s
+ICED PROGRESS decoded_display_updates=5752 decoded_callbacks=5754 elapsed=480.3s
+VIEWER PROGRESS encoded_received=5759 elapsed=480.7s
+ICED PROGRESS decoded_display_updates=6112 decoded_callbacks=6114 elapsed=510.3s
+VIEWER PROGRESS encoded_received=6119 elapsed=510.7s
+ICED PROGRESS decoded_display_updates=6472 decoded_callbacks=6474 elapsed=540.3s
+VIEWER PROGRESS encoded_received=6480 elapsed=540.8s
+ICED PROGRESS decoded_display_updates=6833 decoded_callbacks=6835 elapsed=570.4s
+VIEWER PROGRESS encoded_received=6840 elapsed=570.8s
+ICED PROGRESS decoded_display_updates=7192 decoded_callbacks=7195 elapsed=600.4s
+VIEWER PROGRESS encoded_received=7200 elapsed=600.9s
+ICED PROGRESS decoded_display_updates=7552 decoded_callbacks=7555 elapsed=630.4s
+VIEWER PROGRESS encoded_received=7561 elapsed=630.9s
+ICED PROGRESS decoded_display_updates=7913 decoded_callbacks=7916 elapsed=660.5s
+VIEWER PROGRESS encoded_received=7921 elapsed=660.9s
+ICED PROGRESS decoded_display_updates=8273 decoded_callbacks=8276 elapsed=690.5s
+VIEWER PROGRESS encoded_received=8281 elapsed=690.9s
+ICED PROGRESS decoded_display_updates=8633 decoded_callbacks=8636 elapsed=720.5s
+VIEWER PROGRESS encoded_received=8641 elapsed=720.9s
+ICED PROGRESS decoded_display_updates=8993 decoded_callbacks=8996 elapsed=750.5s
+VIEWER PROGRESS encoded_received=9002 elapsed=751.0s
+ICED PROGRESS decoded_display_updates=9354 decoded_callbacks=9357 elapsed=780.5s
+VIEWER PROGRESS encoded_received=9362 elapsed=781.0s
+ICED PROGRESS decoded_display_updates=9714 decoded_callbacks=9717 elapsed=810.5s
+VIEWER PROGRESS encoded_received=9723 elapsed=811.0s
+ICED PROGRESS decoded_display_updates=10074 decoded_callbacks=10077 elapsed=840.5s
+VIEWER PROGRESS encoded_received=10083 elapsed=841.0s
+ICED PROGRESS decoded_display_updates=10434 decoded_callbacks=10437 elapsed=870.5s
+VIEWER PROGRESS encoded_received=10444 elapsed=871.1s
+ICED PROGRESS decoded_display_updates=10794 decoded_callbacks=10797 elapsed=900.5s
+VIEWER PROGRESS encoded_received=10805 elapsed=901.2s
+ICED PROGRESS decoded_display_updates=11154 decoded_callbacks=11157 elapsed=930.6s
+VIEWER PROGRESS encoded_received=11165 elapsed=931.2s
+ICED PROGRESS decoded_display_updates=11514 decoded_callbacks=11517 elapsed=960.6s
+VIEWER PROGRESS encoded_received=11526 elapsed=961.3s
+ICED PROGRESS decoded_display_updates=11875 decoded_callbacks=11878 elapsed=990.6s
+VIEWER PROGRESS encoded_received=11887 elapsed=991.4s
+ICED PROGRESS decoded_display_updates=12235 decoded_callbacks=12238 elapsed=1020.6s
+VIEWER PROGRESS encoded_received=12247 elapsed=1021.4s
+ICED PROGRESS decoded_display_updates=12595 decoded_callbacks=12598 elapsed=1050.7s
+VIEWER PROGRESS encoded_received=12607 elapsed=1051.4s
+ICED PROGRESS decoded_display_updates=12956 decoded_callbacks=12959 elapsed=1080.7s
+VIEWER PROGRESS encoded_received=12968 elapsed=1081.4s
+ICED PROGRESS decoded_display_updates=13315 decoded_callbacks=13319 elapsed=1110.7s
+VIEWER PROGRESS encoded_received=13328 elapsed=1111.4s
+ICED PROGRESS decoded_display_updates=13675 decoded_callbacks=13679 elapsed=1140.8s
+VIEWER PROGRESS encoded_received=13688 elapsed=1141.5s
+ICED PROGRESS decoded_display_updates=14034 decoded_callbacks=14039 elapsed=1170.8s
+VIEWER PROGRESS encoded_received=14049 elapsed=1171.5s
+ICED PROGRESS decoded_display_updates=14395 decoded_callbacks=14400 elapsed=1200.8s
+VIEWER PROGRESS encoded_received=14409 elapsed=1201.5s
+ICED PROGRESS decoded_display_updates=14754 decoded_callbacks=14760 elapsed=1230.8s
+VIEWER PROGRESS encoded_received=14770 elapsed=1231.6s
+ICED PROGRESS decoded_display_updates=15114 decoded_callbacks=15120 elapsed=1260.8s
+VIEWER PROGRESS encoded_received=15131 elapsed=1261.7s
+ICED PROGRESS decoded_display_updates=15474 decoded_callbacks=15480 elapsed=1290.8s
+VIEWER PROGRESS encoded_received=15492 elapsed=1291.8s
+ICED PROGRESS decoded_display_updates=15833 decoded_callbacks=15840 elapsed=1320.9s
+VIEWER PROGRESS encoded_received=15852 elapsed=1321.8s
+ICED PROGRESS decoded_display_updates=16193 decoded_callbacks=16200 elapsed=1350.9s
+VIEWER PROGRESS encoded_received=16211 elapsed=1351.8s
+ICED PROGRESS decoded_display_updates=16554 decoded_callbacks=16561 elapsed=1380.9s
+VIEWER PROGRESS encoded_received=16572 elapsed=1381.9s
+ICED PROGRESS decoded_display_updates=16914 decoded_callbacks=16921 elapsed=1410.9s
+VIEWER PROGRESS encoded_received=16933 elapsed=1411.9s
+ICED PROGRESS decoded_display_updates=17275 decoded_callbacks=17282 elapsed=1441.0s
+VIEWER PROGRESS encoded_received=17294 elapsed=1442.0s
+ICED PROGRESS decoded_display_updates=17634 decoded_callbacks=17641 elapsed=1471.0s
+VIEWER PROGRESS encoded_received=17654 elapsed=1472.0s
+ICED PROGRESS decoded_display_updates=17995 decoded_callbacks=18002 elapsed=1501.0s
+VIEWER PROGRESS encoded_received=18014 elapsed=1502.0s
+ICED PROGRESS decoded_display_updates=18355 decoded_callbacks=18362 elapsed=1531.0s
+VIEWER PROGRESS encoded_received=18374 elapsed=1532.0s
+ICED PROGRESS decoded_display_updates=18716 decoded_callbacks=18723 elapsed=1561.1s
+VIEWER PROGRESS encoded_received=18734 elapsed=1562.0s
+ICED PROGRESS decoded_display_updates=19076 decoded_callbacks=19083 elapsed=1591.1s
+VIEWER PROGRESS encoded_received=19095 elapsed=1592.0s
+ICED PROGRESS decoded_display_updates=19436 decoded_callbacks=19443 elapsed=1621.1s
+VIEWER PROGRESS encoded_received=19456 elapsed=1622.1s
+ICED PROGRESS decoded_display_updates=19796 decoded_callbacks=19803 elapsed=1651.1s
+VIEWER PROGRESS encoded_received=19816 elapsed=1652.1s
+ICED PROGRESS decoded_display_updates=20157 decoded_callbacks=20164 elapsed=1681.1s
+VIEWER PROGRESS encoded_received=20176 elapsed=1682.1s
+ICED PROGRESS decoded_display_updates=20516 decoded_callbacks=20524 elapsed=1711.1s
+VIEWER PROGRESS encoded_received=20536 elapsed=1712.1s
+ICED PROGRESS decoded_display_updates=20876 decoded_callbacks=20884 elapsed=1741.2s
+VIEWER PROGRESS encoded_received=20897 elapsed=1742.2s
+ICED PROGRESS decoded_display_updates=21236 decoded_callbacks=21244 elapsed=1771.2s
+VIEWER PROGRESS encoded_received=21257 elapsed=1772.2s
+VIEWER RESULT encoded_received=21590 elapsed=1800.03s
+ICED RESULT decoded_display_updates=21582 decoded_callbacks=21590
+

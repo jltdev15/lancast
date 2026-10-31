@@ -1,5 +1,6 @@
+   Compiling lancast-network v0.2.0 (/home/jltdev/Desktop/web-apps/lancast/crates/network)
    Compiling lancast v0.2.0 (/home/jltdev/Desktop/web-apps/lancast/apps/desktop)
-    Finished `test` profile [unoptimized] target(s) in 1.42s
+    Finished `test` profile [unoptimized] target(s) in 3.95s
      Running unittests src/main.rs (target/debug/deps/lancast-49f1d40edcca4f9c)
 
 running 3 tests
@@ -7,19 +8,19 @@ test backend::live_tests::offline_service_pairing_discovery_join_share_and_expor
 test backend::live_tests::real_capture_session_preview_pause_resume_stop_and_attendance ... ignored, requires a real private LAN interface and explicitly selected isolated X11 DISPLAY
 test backend::tests::service_enforces_admin_profile_and_password_change ... ok
 
-test result: ok. 1 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 12.64s
+test result: ok. 1 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 11.68s
 
      Running unittests src/lib.rs (target/debug/deps/lancast_core-d54f49b11b7adf92)
 
 running 6 tests
 test scope::tests::numeric_lan_only_no_manual_bypass ... ok
 test session::tests::names_are_unicode_and_not_word_count_rules ... ok
+test session::expiry_tests::expired_reconnect_and_ended_credentials_are_rejected ... ok
 test session::tests::admission_revocation_lifecycle_and_locked_reconnect ... ok
 test session::tests::atomic_approval_cap_with_pending_requests ... ok
-test session::expiry_tests::expired_reconnect_and_ended_credentials_are_rejected ... ok
 test auth::tests::auth_and_rate_limit_and_viewer_boundary ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.28s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.19s
 
      Running unittests src/lib.rs (target/debug/deps/lancast_media-6519b6cf64b9862e)
 
@@ -30,12 +31,13 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
      Running unittests src/lib.rs (target/debug/deps/lancast_network-05735df60f3bff36)
 
-running 3 tests
+running 4 tests
+test client::tests::waiting_room_health_and_blocked_media_have_distinct_retry_rules ... ok
 test wire::tests::viewers_cannot_send_media_and_packets_are_bounded ... ok
 test rtc::tests::ice_policy_rejects_other_addresses_ports_directions_and_channels ... ok
 test rtc::tests::bounded_depacketization_drops_gaps_and_requires_fresh_keyframes ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
      Running tests/secure_session.rs (target/debug/deps/secure_session-e525d57440cb0ca7)
 
@@ -57,10 +59,10 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 3 tests
 test tests::formula_injection_is_neutralized ... ok
-test attendance_tests::transition_timestamps_preserve_reconnect_gaps_and_one_person ... ok
 test tests::schema_and_crash_recovery_and_trust ... ok
+test attendance_tests::transition_timestamps_preserve_reconnect_gaps_and_one_person ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
    Doc-tests lancast_core
 
