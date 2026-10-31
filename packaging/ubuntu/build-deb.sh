@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Package a previously built binary. No downloads, elevation, or firewall changes.
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+binary="${1:?Usage: build-deb.sh /absolute/path/to/binary host|viewer}"
+role="${2:?Specify host or viewer}"
+case "$role" in host) package=lancast; description='LANCast local screen sharing (host and viewer)';; viewer) package=lancast-viewer; description='LANCast local screen sharing (viewer-only build)';; *) exit 2;; esac
+version=0.1.0~dev1
+stage="$root/.build/package-$role"
+rm -rf "$stage"
+mkdir -p "$stage/DEBIAN" "$stage/usr/bin" "$stage/usr/share/applications" "$stage/usr/share/icons/hicolor/scalable/apps" "$stage/usr/share/doc/$package" "$root/dist"
+install -m755 "$binary" "$stage/usr/bin/lancast"
+install -m644 "$root/assets/lancast.svg" "$stage/usr/share/icons/hicolor/scalable/apps/org.lancast.LANCast.svg"
+install -m644 "$root/README.md" "$root/LICENSE" "$stage/usr/share/doc/$package/"
+cat > "$stage/DEBIAN/control" <<CONTROL
+Package: $package
+Version: $version
+Section: net
+Priority: optional
+Architecture: amd64
+Maintainer: LANCast project
+Depends: libc6 (>= 2.42), libglib2.0-0t64, libgstreamer1.0-0 (>= 1.28), libgstreamer-plugins-base1.0-0 (>= 1.28), gstreamer1.0-plugins-good, gstreamer1.0-plugins-base, gstreamer1.0-pipewire (>= 1.6), gstreamer1.0-x, xdg-desktop-portal, libxkbcommon0, libx11-6, libwayland-client0
+Conflicts: $([ "$role" = host ] && echo lancast-viewer || echo lancast)
+Description: $description
+ Native Rust and iced development build. Screen and control traffic uses
+ encrypted, interface-scoped LAN connections. Not a complete offline bundle.
+ Built and checked on Ubuntu 26.04 amd64; other distributions are unverified.
+CONTROL
+cat > "$stage/usr/share/applications/org.lancast.LANCast.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=LANCast
+Comment=Share a screen on your local network
+Exec=lancast
+Icon=org.lancast.LANCast
+Terminal=false
+Categories=Network;Education;
+StartupNotify=true
+DESKTOP
+cp -a "$root/docs" "$stage/usr/share/doc/$package/docs"
+find "$stage/usr/share" -type f -exec chmod 644 {} +
+find "$stage" -type d -exec chmod 755 {} +
+dpkg-deb --root-owner-group --build "$stage" "$root/dist/${package}_${version}_amd64.deb"

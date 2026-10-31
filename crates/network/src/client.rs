@@ -1,0 +1,232 @@
+use crate::{
+    identity,
+    wire::{self, Packet},
+};
+use anyhow::{Result, bail};
+use lancast_core::{scope::LanScope, *};
+use lancast_protocol::{ClientMessage, Envelope, ServerMessage};
+use std::{
+    net::SocketAddrV4,
+    sync::Arc,
+    time::{Duration, Instant},
+};
+use tokio::{
+    sync::watch,
+    task::JoinHandle,
+    time::{interval, sleep, timeout},
+};
+
+#[derive(Debug, Clone)]
+pub struct ClientStatus {
+    pub message: String,
+    pub state: MediaState,
+    pub generation: u64,
+    pub admitted: bool,
+    pub finished: bool,
+    pub summary: Option<SessionSummary>,
+}
+impl Default for ClientStatus {
+    fn default() -> Self {
+        Self {
+            message: "Connecting securely…".into(),
+            state: MediaState::Lobby,
+            generation: 0,
+            admitted: false,
+            finished: false,
+            summary: None,
+        }
+    }
+}
+#[derive(Clone)]
+pub struct JoinDetails {
+    pub name: String,
+    pub computer: String,
+    pub os: String,
+    pub code: Option<String>,
+}
+pub struct ClientHandle {
+    pub status: watch::Receiver<ClientStatus>,
+    pub frames: watch::Receiver<Option<Arc<EncodedFrame>>>,
+    stop: watch::Sender<bool>,
+    task: JoinHandle<()>,
+}
+impl ClientHandle {
+    pub fn start(
+        scope: LanScope,
+        address: SocketAddrV4,
+        pin: String,
+        details: JoinDetails,
+    ) -> Self {
+        let (status_tx, status) = watch::channel(ClientStatus::default());
+        let (frame_tx, frames) = watch::channel(None);
+        let (stop, mut cancel) = watch::channel(false);
+        let task = tokio::spawn(async move {
+            let mut credential = None;
+            let mut session = None;
+            let mut backoff = 1;
+            let mut lost_at = None;
+            loop {
+                if *cancel.borrow() {
+                    break;
+                }
+                let result = run(
+                    &scope,
+                    address,
+                    &pin,
+                    &details,
+                    &mut credential,
+                    &mut session,
+                    &status_tx,
+                    &frame_tx,
+                    &mut cancel,
+                )
+                .await;
+                frame_tx.send_replace(None);
+                match result {
+                    Ok(()) => break,
+                    Err(e) => {
+                        if status_tx.borrow().admitted {
+                            lost_at = Some(Instant::now());
+                            backoff = 1;
+                        }
+                        let elapsed = lost_at.get_or_insert_with(Instant::now).elapsed();
+                        if credential.is_none() || elapsed > Duration::from_secs(25) {
+                            status_tx.send_modify(|s| {
+                                s.message = format!("Connection ended: {e}");
+                                s.admitted = false;
+                                s.finished = true;
+                                s.state = MediaState::Ended;
+                            });
+                            break;
+                        }
+                        status_tx.send_modify(|s| {
+                            s.message =
+                                "Connection lost. Reconnecting to the same trusted host…".into();
+                            s.admitted = false;
+                            s.state = MediaState::Lobby;
+                        });
+                        tokio::select! {_=cancel.changed()=>break,_=sleep(Duration::from_secs(backoff))=>{}}
+                        backoff = (backoff * 2).min(8);
+                    }
+                }
+            }
+            frame_tx.send_replace(None);
+        });
+        Self {
+            status,
+            frames,
+            stop,
+            task,
+        }
+    }
+    pub async fn leave(mut self) {
+        let _ = self.stop.send(true);
+        let _ = (&mut self.task).await;
+    }
+}
+async fn send<W: tokio::io::AsyncWrite + Unpin>(
+    w: &mut W,
+    id: Option<SessionId>,
+    m: ClientMessage,
+) -> Result<()> {
+    timeout(
+        Duration::from_secs(3),
+        wire::control(w, &Envelope::new(id, m)),
+    )
+    .await??;
+    Ok(())
+}
+#[allow(clippy::too_many_arguments)]
+async fn run(
+    scope: &LanScope,
+    address: SocketAddrV4,
+    pin: &str,
+    details: &JoinDetails,
+    credential: &mut Option<Credential>,
+    session: &mut Option<SessionId>,
+    status: &watch::Sender<ClientStatus>,
+    frames: &watch::Sender<Option<Arc<EncodedFrame>>>,
+    cancel: &mut watch::Receiver<bool>,
+) -> Result<()> {
+    let stream = identity::connect(scope, address, pin.into()).await?;
+    let (r, mut w) = tokio::io::split(stream);
+    let mut reader = wire::Reader::new(r, true);
+    send(&mut w, None, ClientMessage::Summary {}).await?;
+    let packet = timeout(Duration::from_secs(5), reader.next()).await??;
+    let Packet::Control(bytes) = packet else {
+        bail!("Media was sent before admission.");
+    };
+    let e = lancast_protocol::decode::<ServerMessage>(&bytes)?;
+    let ServerMessage::Summary { summary } = e.payload else {
+        bail!("Invalid session summary.");
+    };
+    if session.is_some_and(|id| id != summary.id) {
+        bail!("The previous session ended. Join the new session explicitly.");
+    }
+    *session = Some(summary.id);
+    let sid = summary.id;
+    status.send_modify(|s| {
+        s.summary = Some(summary);
+        s.message = "Waiting for admission…".into();
+        s.state = MediaState::Lobby;
+        s.admitted = false;
+    });
+    if let Some(c) = credential.clone() {
+        send(
+            &mut w,
+            Some(sid),
+            ClientMessage::Reconnect { credential: c },
+        )
+        .await?;
+    } else {
+        send(
+            &mut w,
+            Some(sid),
+            ClientMessage::Join {
+                name: details.name.clone(),
+                computer: details.computer.clone(),
+                os: details.os.clone(),
+                code: details.code.clone(),
+            },
+        )
+        .await?;
+    }
+    let mut tick = interval(Duration::from_secs(2));
+    let mut seen = Instant::now();
+    let mut admitted = false;
+    let mut state = MediaState::Lobby;
+    let mut generation = 0;
+    loop {
+        tokio::select! {biased;
+                    _=cancel.changed()=>{let _=send(&mut w,Some(sid),ClientMessage::Leave {}).await;return Ok(());},
+                    _=tick.tick()=>{if seen.elapsed()>Duration::from_secs(8)||!crate::still_present(scope){bail!("Host heartbeat or selected LAN adapter was lost.");}send(&mut w,Some(sid),ClientMessage::Heartbeat {}).await?;},
+                    value=reader.next()=>{
+                        let packet=value?;seen=Instant::now();match packet {
+                            Packet::Control(b)=>{
+                                let e=lancast_protocol::decode::<ServerMessage>(&b)?;if e.session!=Some(sid){bail!("Wrong session.");}
+                                match e.payload {
+                                    ServerMessage::Pending {}=>{status.send_modify(|s|s.message="Approval pending. The host will admit or reject your request.".into());},
+                                    ServerMessage::Accepted{credential:c}=>{*credential=Some(c);admitted=true;status.send_modify(|s|{s.admitted=true;s.message="Admitted. Waiting for the host to share…".into();});},
+                                    ServerMessage::State{state:next,generation:gen_value,locked:_}=>{
+                                        state=next;generation=gen_value;if next!=MediaState::Sharing {frames.send_replace(None);}
+                                        status.send_modify(|s|{s.state=next;s.generation=gen_value;s.admitted=admitted;s.message=if !admitted {"Approval pending. Waiting for the host to admit you."} else {match next {MediaState::Sharing=>"Live screen · view only",MediaState::Paused=>"Sharing paused",MediaState::Lobby|MediaState::Created=>"Waiting for the host to share",MediaState::Ended=>"Session ended"}}.into();});
+                                    },
+                                    ServerMessage::Removed {}=>{*credential=None;frames.send_replace(None);status.send_modify(|s|{s.message="The host denied admission or removed you.".into();s.finished=true;s.admitted=false;s.state=MediaState::Ended;});return Ok(());},
+                                    ServerMessage::Ended {}=>{*credential=None;frames.send_replace(None);status.send_modify(|s|{s.message="The host ended this session.".into();s.finished=true;s.admitted=false;s.state=MediaState::Ended;});return Ok(());},
+                                    ServerMessage::Error{message,..}=>{*credential=None;frames.send_replace(None);status.send_modify(|s|{s.message=message;s.finished=true;s.admitted=false;s.state=MediaState::Ended;});return Ok(());},
+                                    _=>bail!("Unexpected host message.")
+                                }
+                            },
+                            Packet::Frame(f)=>{if !admitted {bail!("Media was received before admission.");}
+        if state==MediaState::Sharing&&f.generation==generation {frames.send_replace(Some(f));}}
+                        }
+                    }
+                }
+    }
+}
+
+impl Drop for ClientHandle {
+    fn drop(&mut self) {
+        let _ = self.stop.send(true);
+    }
+}

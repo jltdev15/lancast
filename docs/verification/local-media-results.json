@@ -1,0 +1,140 @@
+{
+  "1": {
+    "kind": "virtual X11, separate host/viewer processes, same physical LAN address",
+    "viewers": 1,
+    "duration_seconds": 10,
+    "peak_rss_kib": {
+      "664541": 68264,
+      "664568": 89660
+    },
+    "returncodes": [
+      0,
+      0
+    ],
+    "host_log": "HOST READY /home/jltdev/Desktop/web-apps/lancast/.build/probe-1/connection.json on wlp0s20f3 \u00b7 192.168.100.68 \u00b7 192.168.100.0/24\nENCODED FORMAT 1152x720 at 12 FPS\nHOST RESULT encoded=217 elapsed=18.32s fps=11.84 payload_mbps=0.241\n",
+    "viewer_results": [
+      [
+        "VIEWER RESULT encoded_received=122 elapsed=10.03s",
+        "ICED RESULT decoded_display_updates=28 decoded_callbacks=121"
+      ]
+    ]
+  },
+  "5": {
+    "kind": "virtual X11, separate host/viewer processes, same physical LAN address",
+    "viewers": 5,
+    "duration_seconds": 15,
+    "peak_rss_kib": {
+      "652830": 69592,
+      "653130": 89704,
+      "653131": 89788,
+      "653132": 89720,
+      "653133": 89768,
+      "653134": 89880
+    },
+    "returncodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "host_log": "HOST READY /home/jltdev/Desktop/web-apps/lancast/.build/probe-5/connection.json on wlp0s20f3 \u00b7 192.168.100.68 \u00b7 192.168.100.0/24\nHOST RESULT encoded=277 elapsed=23.32s fps=11.88 payload_mbps=0.229\n",
+    "viewer_results": [
+      [
+        "VIEWER RESULT encoded_received=171 elapsed=15.08s",
+        "ICED RESULT decoded_display_updates=24"
+      ],
+      [
+        "VIEWER RESULT encoded_received=171 elapsed=15.08s",
+        "ICED RESULT decoded_display_updates=21"
+      ],
+      [
+        "VIEWER RESULT encoded_received=171 elapsed=15.08s",
+        "ICED RESULT decoded_display_updates=24"
+      ],
+      [
+        "VIEWER RESULT encoded_received=171 elapsed=15.08s",
+        "ICED RESULT decoded_display_updates=22"
+      ],
+      [
+        "VIEWER RESULT encoded_received=171 elapsed=15.08s",
+        "ICED RESULT decoded_display_updates=23"
+      ]
+    ]
+  },
+  "10": {
+    "kind": "virtual X11, separate host/viewer processes, same physical LAN address",
+    "viewers": 10,
+    "duration_seconds": 15,
+    "peak_rss_kib": {
+      "655276": 73900,
+      "655302": 89668,
+      "655303": 89468,
+      "655304": 89444,
+      "655305": 89452,
+      "655306": 89752,
+      "655307": 89256,
+      "655308": 89524,
+      "655309": 89608,
+      "655310": 89616,
+      "655311": 89280
+    },
+    "returncodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "host_log": "HOST READY /home/jltdev/Desktop/web-apps/lancast/.build/probe-10/connection.json on wlp0s20f3 \u00b7 192.168.100.68 \u00b7 192.168.100.0/24\nHOST RESULT encoded=269 elapsed=23.31s fps=11.54 payload_mbps=0.213\n",
+    "viewer_results": [
+      [
+        "VIEWER RESULT encoded_received=161 elapsed=15.02s",
+        "ICED RESULT decoded_display_updates=16 decoded_callbacks=158"
+      ],
+      [
+        "VIEWER RESULT encoded_received=161 elapsed=15.01s",
+        "ICED RESULT decoded_display_updates=17 decoded_callbacks=157"
+      ],
+      [
+        "VIEWER RESULT encoded_received=162 elapsed=15.01s",
+        "ICED RESULT decoded_display_updates=16 decoded_callbacks=161"
+      ],
+      [
+        "VIEWER RESULT encoded_received=161 elapsed=15.01s",
+        "ICED RESULT decoded_display_updates=17 decoded_callbacks=157"
+      ],
+      [
+        "VIEWER RESULT encoded_received=162 elapsed=15.02s",
+        "ICED RESULT decoded_display_updates=17 decoded_callbacks=161"
+      ],
+      [
+        "VIEWER RESULT encoded_received=162 elapsed=15.02s",
+        "ICED RESULT decoded_display_updates=17 decoded_callbacks=161"
+      ],
+      [
+        "VIEWER RESULT encoded_received=161 elapsed=15.01s",
+        "ICED RESULT decoded_display_updates=16 decoded_callbacks=157"
+      ],
+      [
+        "VIEWER RESULT encoded_received=161 elapsed=15.01s",
+        "ICED RESULT decoded_display_updates=16 decoded_callbacks=157"
+      ],
+      [
+        "VIEWER RESULT encoded_received=162 elapsed=15.01s",
+        "ICED RESULT decoded_display_updates=16 decoded_callbacks=161"
+      ],
+      [
+        "VIEWER RESULT encoded_received=161 elapsed=15.02s",
+        "ICED RESULT decoded_display_updates=16 decoded_callbacks=157"
+      ]
+    ]
+  }
+}

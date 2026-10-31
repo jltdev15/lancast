@@ -1,0 +1,2 @@
+Short X11 media workflow, WAN present; connect/sendto trace filtered to IP socket endpoints. This is not the full offline acceptance test.
+664582 connect(11, {sa_family=AF_INET, sin_port=htons(42203), sin_addr=inet_addr("192.168.100.68")}, 16) = -1 EINPROGRESS (Operation now in progress)

@@ -1,0 +1,1042 @@
+use anyhow::{Context, Result, bail};
+use lancast_core::{
+    auth::{self, AuthGate},
+    scope::LanScope,
+    *,
+};
+use lancast_media::{Capture, Decoder, Diagnostics, RgbaFrame, Source};
+use lancast_network::{
+    self as net,
+    client::{ClientHandle, ClientStatus, JoinDetails},
+    discovery::{Discovery, FoundSession},
+    identity::Identity,
+    server::HostHandle,
+};
+use lancast_storage::{History, Store};
+use std::{
+    path::PathBuf,
+    sync::Arc,
+    time::{Duration, Instant},
+};
+use tokio::sync::{mpsc, watch};
+
+#[derive(Clone, Debug)]
+pub struct Pairing {
+    pub endpoint: String,
+    pub fingerprint: String,
+    pub previous: Option<String>,
+}
+#[derive(Clone)]
+pub struct Snapshot {
+    pub has_admin: bool,
+    pub authenticated: bool,
+    pub scopes: Vec<LanScope>,
+    pub selected: Option<LanScope>,
+    pub discovery_status: String,
+    pub sessions: Vec<FoundSession>,
+    pub host: Option<SessionSummary>,
+    pub participants: Vec<Participant>,
+    pub fingerprint: String,
+    pub code: Option<String>,
+    pub viewer: Option<ClientStatus>,
+    pub pairing: Option<Pairing>,
+    pub preview: bool,
+    pub notice: String,
+    pub busy: bool,
+    pub diagnostics: Diagnostics,
+    pub history: Vec<History>,
+    pub data_dir: String,
+    pub quit: bool,
+    pub retention_days: u32,
+    pub encoded_fps: Option<f64>,
+    pub encoded_mbps: Option<f64>,
+}
+impl Default for Snapshot {
+    fn default() -> Self {
+        Self {
+            has_admin: false,
+            authenticated: false,
+            scopes: vec![],
+            selected: None,
+            discovery_status: "Select a LAN adapter to browse.".into(),
+            sessions: vec![],
+            host: None,
+            participants: vec![],
+            fingerprint: String::new(),
+            code: None,
+            viewer: None,
+            pairing: None,
+            preview: false,
+            notice: "Loading local services…".into(),
+            busy: true,
+            diagnostics: Diagnostics::default(),
+            history: vec![],
+            data_dir: String::new(),
+            quit: false,
+            retention_days: 0,
+            encoded_fps: None,
+            encoded_mbps: None,
+        }
+    }
+}
+pub enum Command {
+    Setup {
+        username: String,
+        password: String,
+    },
+    Login {
+        username: String,
+        password: String,
+    },
+    Logout,
+    ChangePassword {
+        current: String,
+        new: String,
+    },
+    Select(LanScope),
+    Refresh,
+    Create {
+        config: SessionConfig,
+        code: bool,
+    },
+    Preview(Source, bool),
+    GoLive,
+    Pause,
+    Resume,
+    StopSharing,
+    End,
+    Lock(bool),
+    Approve(ParticipantId),
+    Reject(ParticipantId),
+    Remove(ParticipantId),
+    Inspect {
+        endpoint: String,
+    },
+    Trust,
+    Join {
+        endpoint: String,
+        name: String,
+        code: String,
+    },
+    Leave,
+    Export(PathBuf),
+    DeleteHistory,
+    Retention(u32),
+    Quit,
+}
+pub struct Backend {
+    pub commands: mpsc::Sender<Command>,
+    pub state: watch::Receiver<Snapshot>,
+    pub frames: watch::Receiver<Option<Arc<RgbaFrame>>>,
+}
+impl Backend {
+    pub fn launch(data_override: Option<PathBuf>) -> Self {
+        let (commands, rx) = mpsc::channel(32);
+        let (state_tx, state) = watch::channel(Snapshot::default());
+        let (frame_tx, frames) = watch::channel(None);
+        std::thread::spawn(move || {
+            let runtime = match tokio::runtime::Builder::new_multi_thread()
+                .worker_threads(3)
+                .enable_all()
+                .build()
+            {
+                Ok(r) => r,
+                Err(e) => {
+                    state_tx.send_modify(|s| {
+                        s.notice = e.to_string();
+                        s.busy = false;
+                    });
+                    return;
+                }
+            };
+            runtime.block_on(async move {
+                match Engine::new(state_tx.clone(), frame_tx, data_override) {
+                    Ok(e) => e.run(rx).await,
+                    Err(e) => {
+                        state_tx.send_modify(|s| {
+                            s.notice = format!("Cannot start LANCast: {e:#}");
+                            s.busy = false;
+                        });
+                    }
+                }
+            });
+        });
+        Self {
+            commands,
+            state,
+            frames,
+        }
+    }
+}
+struct Engine {
+    store: Store,
+    gate: AuthGate,
+    identity: Identity,
+    discovery: Option<Discovery>,
+    host: Option<HostHandle>,
+    client: Option<ClientHandle>,
+    capture: Option<Capture>,
+    capture_task: Option<tokio::task::JoinHandle<Result<Capture>>>,
+    decoder: Option<Decoder>,
+    encoded: watch::Sender<Option<Arc<EncodedFrame>>>,
+    encoded_rx: watch::Receiver<Option<Arc<EncodedFrame>>>,
+    output: watch::Sender<Option<Arc<RgbaFrame>>>,
+    state: Snapshot,
+    updates: watch::Sender<Snapshot>,
+    last_decode: Option<(u64, u64)>,
+    last_generation: u64,
+    last_state: Option<MediaState>,
+    save_at: Instant,
+    metrics_at: Instant,
+    metrics_frames: u64,
+    metrics_bytes: u64,
+    _lock: std::fs::File,
+    last_poll_wall: chrono::DateTime<chrono::Utc>,
+    lock_checked: Instant,
+}
+impl Engine {
+    fn new(
+        updates: watch::Sender<Snapshot>,
+        output: watch::Sender<Option<Arc<RgbaFrame>>>,
+        data_override: Option<PathBuf>,
+    ) -> Result<Self> {
+        let dir = data_override
+            .map(Ok)
+            .unwrap_or_else(lancast_storage::data_dir)?;
+        lancast_storage::protect_dir(&dir)?;
+        let lock = std::fs::OpenOptions::new()
+            .create(true)
+            .truncate(false)
+            .read(true)
+            .write(true)
+            .open(dir.join("instance.lock"))?;
+        lock.try_lock()
+            .context("This data directory is already open in another LANCast process.")?;
+        let mut store = Store::open(dir)?;
+        store.apply_retention()?;
+        store.event("application_started")?;
+        let identity = Identity::load(&store.dir)?;
+        let state = Snapshot {
+            has_admin: store.admin()?.is_some(),
+            scopes: net::adapters().unwrap_or_default(),
+            fingerprint: identity.fingerprint.clone(),
+            data_dir: store.dir.display().to_string(),
+            history: store.history()?,
+            retention_days: store.retention_days()?,
+            diagnostics: lancast_media::diagnostics(),
+            notice: String::new(),
+            busy: false,
+            ..Default::default()
+        };
+        let (encoded, encoded_rx) = watch::channel(None);
+        Ok(Self {
+            store,
+            gate: AuthGate::new(!cfg!(feature = "viewer-only")),
+            identity,
+            discovery: None,
+            host: None,
+            client: None,
+            capture: None,
+            capture_task: None,
+            decoder: None,
+            encoded,
+            encoded_rx,
+            output,
+            state,
+            updates,
+            last_decode: None,
+            last_generation: 0,
+            last_state: None,
+            save_at: Instant::now(),
+            metrics_at: Instant::now(),
+            metrics_frames: 0,
+            metrics_bytes: 0,
+            _lock: lock,
+            last_poll_wall: chrono::Utc::now(),
+            lock_checked: Instant::now(),
+        })
+    }
+    async fn run(mut self, mut commands: mpsc::Receiver<Command>) {
+        self.publish();
+        let mut tick = tokio::time::interval(Duration::from_millis(40));
+        loop {
+            tokio::select! {
+                            cmd=commands.recv()=>{let Some(cmd)=cmd else{break;};let quit=matches!(cmd,Command::Quit);self.state.notice.clear();if let Err(e)=self.command(cmd).await {let _=self.store.event("command_failed");self.state.notice=e.to_string();self.state.busy=false;}
+            if quit{break;}self.publish();},
+                            _=tick.tick()=>{if let Err(e)=self.poll().await {self.state.notice=e.to_string();}self.publish();}
+                        }
+        }
+        let _ = self.end().await;
+        if let Some(c) = self.client.take() {
+            c.leave().await;
+        }
+        self.output.send_replace(None);
+        self.state.quit = true;
+        self.publish();
+    }
+    fn publish(&self) {
+        self.updates.send_replace(self.state.clone());
+    }
+    fn scope(&self) -> Result<LanScope> {
+        self.state
+            .selected
+            .clone()
+            .context("Select a physical Ethernet or Wi-Fi adapter first.")
+    }
+    fn clear(&mut self) {
+        self.decoder = None;
+        self.output.send_replace(None);
+        self.last_decode = None;
+    }
+    async fn command(&mut self, cmd: Command) -> Result<()> {
+        self.store.event("local_command")?;
+        match cmd {
+            Command::Setup { username, password } => {
+                if !self.gate.hosting_enabled() {
+                    bail!("Hosting is disabled in this viewer-only build.");
+                }
+                let hash = auth::hash_password(&password)?;
+                self.store.setup_admin(&username, &hash)?;
+                self.state.has_admin = true;
+                self.gate
+                    .login(username.trim(), &password, username.trim(), &hash)?;
+                self.state.authenticated = true;
+            }
+            Command::Login { username, password } => {
+                let (name, hash) = self
+                    .store
+                    .admin()?
+                    .context("Create a local administrator first.")?;
+                self.gate.login(&username, &password, &name, &hash)?;
+                self.state.authenticated = true;
+            }
+            Command::Logout => {
+                if self.host.is_some() {
+                    bail!("End the active session before logging out.");
+                }
+                self.gate.logout();
+                self.state.authenticated = false;
+            }
+            Command::ChangePassword { current, new } => {
+                self.gate.permit()?;
+                let (_, hash) = self.store.admin()?.context("No administrator exists.")?;
+                auth::verify(&current, &hash)?;
+                self.store.change_password(&auth::hash_password(&new)?)?;
+                self.state.notice = "Password changed locally.".into();
+            }
+            Command::Refresh => {
+                self.state.scopes = net::adapters()?;
+                self.state.history = self.store.history()?;
+            }
+            Command::Select(scope) => {
+                if self.host.is_some() || self.client.is_some() {
+                    bail!("Leave or end the session before changing adapters.");
+                }
+                if !net::still_present(&scope) {
+                    bail!("The selected physical adapter is no longer available.");
+                }
+                self.state.selected = Some(scope.clone());
+                self.state.pairing = None;
+                match Discovery::new(scope) {
+                    Ok(d) => {
+                        self.discovery = Some(d);
+                        self.state.discovery_status = "Browsing this LAN using mDNS.".into();
+                    }
+                    Err(e) => {
+                        self.discovery = None;
+                        self.state.discovery_status = format!(
+                            "Discovery unavailable: {e}. Connect using IP address and port."
+                        );
+                    }
+                }
+            }
+            Command::Create { config, code } => {
+                let permit = self.gate.permit()?;
+                if self.host.is_some() || self.client.is_some() {
+                    bail!("Only one session can run in this application instance.");
+                }
+                let code = code.then(access_code);
+                let mut session = Session::create(&permit, config, code.as_deref())?;
+                session.transition(&permit, MediaState::Lobby)?;
+                let summary = session.summary();
+                let scope = self.scope()?;
+                let host = HostHandle::start(
+                    &permit,
+                    session,
+                    &self.identity,
+                    scope,
+                    SIGNALING_PORT,
+                    self.encoded_rx.clone(),
+                )
+                .await?;
+                self.store.sync_session(&summary, &[])?;
+                if let Some(d) = &mut self.discovery
+                    && let Err(e) = d.advertise(&summary, host.port)
+                {
+                    self.state.discovery_status =
+                        format!("Advertisement failed: {e}. Use the LAN address.");
+                }
+                self.host = Some(host);
+                self.state.host = Some(summary);
+                self.state.code = code;
+                self.state.notice =
+                    "Lobby open. Capture begins only when you select a source.".into();
+            }
+            Command::Preview(source, cursor) => {
+                self.gate.permit()?;
+                let summary = self.state.host.clone().context("Create a session first.")?;
+                if !matches!(summary.state, MediaState::Lobby) {
+                    bail!("Stop sharing before selecting a different source.");
+                }
+                if self.capture_task.is_some() {
+                    bail!("A source selection is already pending.");
+                }
+                if let Some(c) = self.capture.take() {
+                    c.stop().await;
+                }
+                self.clear();
+                self.state.preview = false;
+                self.state.busy = true;
+                let quality = summary.config.quality;
+                let generation = summary.generation + 1;
+                let output = self.encoded.clone();
+                self.capture_task = Some(tokio::spawn(async move {
+                    Capture::start_with_cursor(source, quality, generation, output, cursor).await
+                }));
+                self.state.notice="Select the screen or window in the operating system chooser. Preview stays local until you start broadcasting.".into();
+            }
+            Command::GoLive => {
+                let permit = self.gate.permit()?;
+                if self.capture.is_none() {
+                    bail!("Select and preview a source first.");
+                }
+                let h = self.host.as_ref().context("No session exists.")?;
+                {
+                    let mut h = h
+                        .state
+                        .lock()
+                        .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
+                    h.session.transition(&permit, MediaState::Sharing)?;
+                    h.record()?;
+                }
+                self.state.preview = false;
+                h.changed();
+            }
+            Command::Pause => {
+                let permit = self.gate.permit()?;
+                if let Some(c) = &self.capture {
+                    c.pause()?;
+                }
+                let h = self.host.as_ref().context("No active session.")?;
+                h.state
+                    .lock()
+                    .map_err(|_| anyhow::anyhow!("Session lock failed"))?
+                    .session
+                    .transition(&permit, MediaState::Paused)?;
+                h.changed();
+                self.encoded.send_replace(None);
+                self.clear();
+            }
+            Command::Resume => {
+                let permit = self.gate.permit()?;
+                let h = self.host.as_ref().context("No active session.")?;
+                let generation = {
+                    let mut h = h
+                        .state
+                        .lock()
+                        .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
+                    h.session.transition(&permit, MediaState::Sharing)?;
+                    h.record()?;
+                    h.session.summary().generation
+                };
+                let result = self
+                    .capture
+                    .as_ref()
+                    .context("Select a source again.")?
+                    .resume(generation);
+                h.changed();
+                result?;
+            }
+            Command::StopSharing => {
+                self.gate.permit()?;
+                self.stop_sharing().await?;
+            }
+            Command::End => {
+                self.gate.permit()?;
+                self.end().await?;
+            }
+            Command::Lock(locked) => {
+                let permit = self.gate.permit()?;
+                let h = self.host.as_ref().context("No session exists.")?;
+                h.state
+                    .lock()
+                    .map_err(|_| anyhow::anyhow!("Session lock failed"))?
+                    .session
+                    .set_locked(&permit, locked);
+                h.changed();
+            }
+            Command::Approve(id) => {
+                let permit = self.gate.permit()?;
+                let h = self.host.as_ref().context("No session exists.")?;
+                {
+                    let mut h = h
+                        .state
+                        .lock()
+                        .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
+                    let credential = h.session.approve(&permit, id)?;
+                    h.approved.insert(id, credential);
+                    h.record()?;
+                }
+                h.changed();
+            }
+            Command::Reject(id) | Command::Remove(id) => {
+                let permit = self.gate.permit()?;
+                let h = self.host.as_ref().context("No session exists.")?;
+                {
+                    let mut h = h
+                        .state
+                        .lock()
+                        .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
+                    if matches!(cmd, Command::Reject(_)) {
+                        h.session.reject(&permit, id);
+                    } else {
+                        h.session.remove(&permit, id);
+                    }
+                    h.approved.remove(&id);
+                    h.record()?;
+                }
+                h.changed();
+            }
+            Command::Inspect { endpoint } => {
+                if self.host.is_some() || self.client.is_some() {
+                    bail!("Leave or end the session before pairing.");
+                }
+                let scope = self.scope()?;
+                let address = scope.parse_endpoint(&endpoint)?;
+                let endpoint = address.to_string();
+                let observed = net::identity::inspect(&scope, address).await?;
+                let previous = self.store.trusted(&endpoint)?;
+                if previous.as_ref() == Some(&observed) {
+                    self.state.pairing = None;
+                    self.state.notice =
+                        "The host matches your previously approved fingerprint. You can join."
+                            .into();
+                } else {
+                    self.state.pairing = Some(Pairing {
+                        endpoint,
+                        fingerprint: observed,
+                        previous,
+                    });
+                }
+            }
+            Command::Trust => {
+                let p = self
+                    .state
+                    .pairing
+                    .take()
+                    .context("Inspect a host fingerprint first.")?;
+                self.store.remember(&p.endpoint, &p.fingerprint)?;
+                self.state.notice =
+                    "Host identity approved. You can now submit a join request.".into();
+            }
+            Command::Join {
+                endpoint,
+                name,
+                code,
+            } => {
+                if self.host.is_some() || self.client.is_some() {
+                    bail!("Only one session can run in this instance.");
+                }
+                let name = full_name(&name)?;
+                if code.len() > 128 {
+                    bail!("The access code is too long.");
+                }
+                let scope = self.scope()?;
+                let address = scope.parse_endpoint(&endpoint)?;
+                let pin = self
+                    .store
+                    .trusted(&address.to_string())?
+                    .context("Inspect this host and compare its fingerprint before joining.")?;
+                let computer = std::env::var("COMPUTERNAME")
+                    .or_else(|_| std::fs::read_to_string("/etc/hostname"))
+                    .unwrap_or_default()
+                    .trim()
+                    .to_string();
+                self.clear();
+                self.client = Some(ClientHandle::start(
+                    scope,
+                    address,
+                    pin,
+                    JoinDetails {
+                        name,
+                        computer,
+                        os: std::env::consts::OS.into(),
+                        code: (!code.is_empty()).then_some(code),
+                    },
+                ));
+                self.state.viewer = Some(ClientStatus::default());
+            }
+            Command::Leave => {
+                if let Some(c) = self.client.take() {
+                    c.leave().await;
+                }
+                self.state.viewer = None;
+                self.clear();
+            }
+            Command::Export(path) => {
+                self.store.export_csv(&path)?;
+                self.state.notice = format!("Attendance exported to {}", path.display());
+            }
+            Command::DeleteHistory => {
+                if self.host.is_some() {
+                    bail!("End the session before deleting history.");
+                }
+                self.store.delete_history()?;
+                self.state.history = self.store.history()?;
+                self.state.notice = "Local session and attendance history deleted.".into();
+            }
+            Command::Retention(days) => {
+                self.store.set_retention(days)?;
+                self.state.retention_days = days;
+                self.state.history = self.store.history()?;
+                self.state.notice = "Local attendance retention updated.".into();
+            }
+            Command::Quit => {}
+        }
+        Ok(())
+    }
+    async fn stop_sharing(&mut self) -> Result<()> {
+        if let Some(task) = self.capture_task.take() {
+            task.abort();
+        }
+        self.state.busy = false;
+        if let Some(c) = self.capture.take() {
+            c.stop().await;
+        }
+        self.encoded.send_replace(None);
+        self.clear();
+        self.state.preview = false;
+        if let Some(h) = &self.host {
+            let permit = self.gate.permit()?;
+            let mut inner = h
+                .state
+                .lock()
+                .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
+            if matches!(
+                inner.session.summary().state,
+                MediaState::Sharing | MediaState::Paused
+            ) {
+                inner.session.transition(&permit, MediaState::Lobby)?;
+            }
+            drop(inner);
+            h.changed();
+        }
+        Ok(())
+    }
+    async fn end(&mut self) -> Result<()> {
+        self.stop_sharing().await?;
+        if let Some(h) = self.host.take() {
+            let events = {
+                let mut inner = h
+                    .state
+                    .lock()
+                    .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
+                inner.events.drain(..).collect::<Vec<_>>()
+            };
+            for e in events {
+                self.store
+                    .sync_session_at(&e.summary, &e.people, e.at, e.utc)?;
+            }
+            let (summary, people) = {
+                let mut inner = h
+                    .state
+                    .lock()
+                    .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
+                inner.session.fail_closed();
+                (inner.session.summary(), inner.session.participants())
+            };
+            self.store.sync_session(&summary, &people)?;
+            h.changed();
+            tokio::time::sleep(Duration::from_millis(300)).await;
+            h.stop().await;
+        }
+        if let Some(d) = &mut self.discovery {
+            d.remove_advertisement();
+        }
+        self.state.host = None;
+        self.state.participants.clear();
+        self.state.code = None;
+        self.state.history = self.store.history()?;
+        Ok(())
+    }
+    async fn poll(&mut self) -> Result<()> {
+        let now = chrono::Utc::now();
+        let gap = (now - self.last_poll_wall).num_seconds().abs();
+        self.last_poll_wall = now;
+        if self.capture.is_some() && gap > 3 {
+            self.stop_sharing().await?;
+            self.state.notice="Sharing stopped after a clock jump or system suspension. Select a source explicitly to share again.".into();
+        }
+        if self.capture.is_some() && self.lock_checked.elapsed() > Duration::from_secs(1) {
+            self.lock_checked = Instant::now();
+            if tokio::time::timeout(Duration::from_millis(300), lancast_media::screen_locked())
+                .await
+                .ok()
+                .flatten()
+                == Some(true)
+            {
+                self.stop_sharing().await?;
+                self.state.notice="Sharing stopped because the desktop was locked. Select a source explicitly to share again.".into();
+            }
+        }
+
+        if self.capture_task.as_ref().is_some_and(|t| t.is_finished()) {
+            let task = self
+                .capture_task
+                .take()
+                .context("Capture task disappeared.")?;
+            self.state.busy = false;
+            match task.await? {
+                Ok(c) => {
+                    self.capture = Some(c);
+                    self.state.preview = true;
+                    self.state.notice="Source ready. Check the preview, then start broadcasting. Sharing this app can create a mirror effect.".into();
+                }
+                Err(e) => {
+                    self.state.preview = false;
+                    self.state.notice = format!("Capture unavailable: {e:#}");
+                }
+            }
+        }
+        if let Some(d) = &mut self.discovery {
+            d.poll();
+            self.state.sessions = d.found.values().cloned().collect();
+            self.state.sessions.sort_by(|a, b| a.title.cmp(&b.title));
+        }
+        if let Some(c) = &self.capture
+            && let Some(error) = c.error()
+        {
+            self.stop_sharing().await?;
+            self.state.notice = error;
+        }
+        if self
+            .state
+            .selected
+            .as_ref()
+            .is_some_and(|s| !net::still_present(s))
+        {
+            self.end().await?;
+            if let Some(c) = self.client.take() {
+                c.leave().await;
+            }
+            self.discovery = None;
+            self.state.selected = None;
+            self.state.viewer = None;
+            self.clear();
+            self.state.notice="The selected adapter was lost or its address changed. Select an adapter and create or join a new session.".into();
+        }
+        if let Some(h) = &self.host {
+            let (summary, people, events) = {
+                let mut inner = h
+                    .state
+                    .lock()
+                    .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
+                (
+                    inner.session.summary(),
+                    inner.session.participants(),
+                    inner.events.drain(..).collect::<Vec<_>>(),
+                )
+            };
+            for e in events {
+                self.store
+                    .sync_session_at(&e.summary, &e.people, e.at, e.utc)?;
+            }
+            if self.save_at.elapsed() > Duration::from_secs(1) {
+                self.store.sync_session(&summary, &people)?;
+                self.save_at = Instant::now();
+            }
+            let advertise = self
+                .state
+                .host
+                .as_ref()
+                .is_none_or(|s| s.locked != summary.locked || s.state != summary.state);
+            if advertise
+                && summary.state != MediaState::Ended
+                && let Some(d) = &mut self.discovery
+            {
+                d.advertise(&summary, h.port)?;
+            }
+            self.state.host = Some(summary);
+            self.state.participants = people;
+        }
+        if self
+            .state
+            .host
+            .as_ref()
+            .is_some_and(|s| s.state == MediaState::Ended)
+        {
+            self.end().await?;
+            self.state.notice =
+                "The session stopped safely. Create a new lobby to continue.".into();
+        }
+        let mut next = None;
+        if let Some(c) = &mut self.client {
+            let status = c.status.borrow().clone();
+            if self.last_generation != status.generation
+                || self.last_state != Some(status.state)
+                || !status.admitted
+            {
+                self.decoder = None;
+                self.output.send_replace(None);
+                self.last_decode = None;
+            }
+            self.last_generation = status.generation;
+            self.last_state = Some(status.state);
+            if status.admitted && status.state == MediaState::Sharing {
+                next = c.frames.borrow_and_update().clone();
+            }
+            self.state.viewer = Some(status);
+        } else if self.capture.is_some() {
+            next = self.encoded_rx.borrow_and_update().clone();
+        }
+        if let Some(f) = next {
+            let key = (f.generation, f.sequence);
+            if self.last_decode != Some(key) {
+                if self.decoder.is_none() {
+                    self.decoder = Some(Decoder::new(self.output.clone())?);
+                }
+                if let Some(d) = &mut self.decoder {
+                    d.push(&f)?;
+                }
+                self.last_decode = Some(key);
+                self.metrics_frames += 1;
+                self.metrics_bytes += f.data.len() as u64;
+            }
+        }
+        if self.client.is_some() && self.state.viewer.as_ref().is_some_and(|v| v.finished) {
+            if let Some(c) = self.client.take() {
+                c.leave().await;
+            }
+            self.state.notice = self
+                .state
+                .viewer
+                .as_ref()
+                .map_or_else(String::new, |v| v.message.clone());
+            self.clear();
+        }
+        if self.metrics_at.elapsed() >= Duration::from_secs(2) {
+            let secs = self.metrics_at.elapsed().as_secs_f64();
+            self.state.encoded_fps =
+                (self.metrics_frames > 0).then_some(self.metrics_frames as f64 / secs);
+            self.state.encoded_mbps = (self.metrics_frames > 0)
+                .then_some(self.metrics_bytes as f64 * 8.0 / secs / 1_000_000.0);
+            self.metrics_at = Instant::now();
+            self.metrics_frames = 0;
+            self.metrics_bytes = 0;
+        }
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[tokio::test]
+    async fn service_enforces_admin_profile_and_password_change() {
+        let dir = std::env::temp_dir().join(format!("lancast-engine-{}", uuid::Uuid::new_v4()));
+        let (updates, _) = watch::channel(Snapshot::default());
+        let (frames, _) = watch::channel(None);
+        let mut e = Engine::new(updates, frames, Some(dir.clone())).unwrap();
+        assert!(
+            e.command(Command::Create {
+                config: SessionConfig {
+                    title: "Forbidden".into(),
+                    ..Default::default()
+                },
+                code: false
+            })
+            .await
+            .is_err()
+        );
+        let setup = e
+            .command(Command::Setup {
+                username: "teacher".into(),
+                password: "initial offline password".into(),
+            })
+            .await;
+        if cfg!(feature = "viewer-only") {
+            assert!(setup.is_err());
+            assert!(!e.state.authenticated);
+        } else {
+            setup.unwrap();
+            assert!(e.state.authenticated);
+            assert!(
+                e.command(Command::ChangePassword {
+                    current: "incorrect".into(),
+                    new: "new offline password".into()
+                })
+                .await
+                .is_err()
+            );
+            e.command(Command::ChangePassword {
+                current: "initial offline password".into(),
+                new: "new offline password".into(),
+            })
+            .await
+            .unwrap();
+            e.command(Command::Logout).await.unwrap();
+            assert!(
+                e.command(Command::Login {
+                    username: "teacher".into(),
+                    password: "initial offline password".into()
+                })
+                .await
+                .is_err()
+            );
+            e.command(Command::Login {
+                username: "teacher".into(),
+                password: "new offline password".into(),
+            })
+            .await
+            .unwrap();
+        }
+        drop(e);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod live_tests {
+    use super::*;
+    async fn settle(engine: &mut Engine, condition: impl Fn(&Engine) -> bool) {
+        let deadline = Instant::now() + Duration::from_secs(10);
+        while !condition(engine) {
+            assert!(
+                Instant::now() < deadline,
+                "Timed out waiting for a real service transition"
+            );
+            engine.poll().await.unwrap();
+            tokio::time::sleep(Duration::from_millis(40)).await;
+        }
+    }
+    #[tokio::test]
+    #[ignore = "requires a real private LAN interface and explicitly selected isolated X11 DISPLAY"]
+    async fn real_capture_session_preview_pause_resume_stop_and_attendance() {
+        assert!(
+            std::env::var_os("WAYLAND_DISPLAY").is_none(),
+            "Run this explicit X11 test with WAYLAND_DISPLAY unset"
+        );
+        if cfg!(feature = "viewer-only") {
+            return;
+        }
+        let dir =
+            std::env::temp_dir().join(format!("lancast-live-engine-{}", uuid::Uuid::new_v4()));
+        let (updates, _) = watch::channel(Snapshot::default());
+        let (frames, _) = watch::channel(None);
+        let mut e = Engine::new(updates, frames, Some(dir.clone())).unwrap();
+        e.command(Command::Setup {
+            username: "fixture".into(),
+            password: "temporary live fixture password".into(),
+        })
+        .await
+        .unwrap();
+        let scope = e
+            .state
+            .scopes
+            .first()
+            .expect("private physical LAN")
+            .clone();
+        e.command(Command::Select(scope.clone())).await.unwrap();
+        e.command(Command::Create {
+            config: SessionConfig {
+                title: "Real lifecycle fixture".into(),
+                quality: Quality::Low,
+                ..Default::default()
+            },
+            code: false,
+        })
+        .await
+        .unwrap();
+        let mut viewer = ClientHandle::start(
+            scope.clone(),
+            std::net::SocketAddrV4::new(scope.address, SIGNALING_PORT),
+            e.identity.fingerprint.clone(),
+            JoinDetails {
+                name: "Lifecycle fixture".into(),
+                computer: "separate client task".into(),
+                os: "Linux".into(),
+                code: None,
+            },
+        );
+        settle(&mut e, |e| !e.state.participants.is_empty()).await;
+        let id = e.state.participants[0].id;
+        e.command(Command::Approve(id)).await.unwrap();
+        e.command(Command::Preview(Source::Desktop, true))
+            .await
+            .unwrap();
+        settle(&mut e, |e| e.state.preview).await;
+        assert!(
+            viewer.frames.borrow().is_none(),
+            "Local preview must not broadcast"
+        );
+        e.command(Command::GoLive).await.unwrap();
+        tokio::time::timeout(Duration::from_secs(10), async {
+            loop {
+                e.poll().await.unwrap();
+                if viewer.frames.borrow().is_some() {
+                    break;
+                }
+                tokio::time::sleep(Duration::from_millis(40)).await;
+            }
+        })
+        .await
+        .unwrap();
+        let generation = viewer.frames.borrow().as_ref().unwrap().generation;
+        e.command(Command::Pause).await.unwrap();
+        tokio::time::timeout(Duration::from_secs(5), async {
+            loop {
+                if viewer.status.borrow().state == MediaState::Paused {
+                    break;
+                }
+                viewer.status.changed().await.unwrap();
+            }
+        })
+        .await
+        .unwrap();
+        assert!(viewer.frames.borrow().is_none());
+        e.command(Command::Resume).await.unwrap();
+        tokio::time::timeout(Duration::from_secs(10), async {
+            loop {
+                e.poll().await.unwrap();
+                if viewer
+                    .frames
+                    .borrow()
+                    .as_ref()
+                    .is_some_and(|f| f.generation > generation)
+                {
+                    break;
+                }
+                tokio::time::sleep(Duration::from_millis(40)).await;
+            }
+        })
+        .await
+        .unwrap();
+        e.command(Command::StopSharing).await.unwrap();
+        e.poll().await.unwrap();
+        assert_eq!(e.state.host.as_ref().unwrap().state, MediaState::Lobby);
+        assert!(e.capture.is_none());
+        e.command(Command::End).await.unwrap();
+        assert!(e.host.is_none());
+        assert_eq!(e.store.history().unwrap()[0].status, "Ended");
+        let path = dir.join("attendance.csv");
+        e.store.export_csv(&path).unwrap();
+        assert!(
+            std::fs::read_to_string(path)
+                .unwrap()
+                .contains("Lifecycle fixture")
+        );
+        viewer.leave().await;
+        drop(e);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
