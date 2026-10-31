@@ -1,0 +1,13 @@
+{
+  "host": {
+    "binary_sha256": "cb432b3011b57189515acd075c25abc0ecb8b8f3c22035425797f527a4b31e32",
+    "deb_sha256": "548a54e4629275175153a39fbf12954c140c600c45062951554b30520d7000c9",
+    "version": "0.2.2~dev1"
+  },
+  "viewer": {
+    "binary_sha256": "0fe78e6eb3eead43204afcf4241385655fe735c971c481138bea710917ef01ad",
+    "deb_sha256": "b560343a5980d06ccb542f134d8d08436c67aa88b77b1c8289c5c58ac0e35fdb",
+    "version": "0.2.2~dev1"
+  },
+  "installed_host_matches_tested_deb": true
+}

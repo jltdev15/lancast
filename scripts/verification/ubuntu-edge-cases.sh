@@ -42,6 +42,7 @@ for attempt in $(seq 1 100); do
   kill -0 "$xserver"; sleep .1
 done
 unset WAYLAND_DISPLAY
+export XDG_SESSION_TYPE=x11
 export DBUS_SESSION_BUS_ADDRESS="unix:path=$out/no-desktop-bus"
 export GST_REGISTRY="$out/gst-registry.bin" LANCAST_ISOLATED_TEST=1
 strace -f -e trace=connect,sendto,sendmsg -o "$out/workflow.trace" \

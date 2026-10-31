@@ -114,6 +114,19 @@ pub struct App {
     closing: bool,
     local_notice: String,
 }
+fn x11_window_id(value: &str) -> Option<u64> {
+    let value = value.trim();
+    let id = if let Some(hex) = value
+        .strip_prefix("0x")
+        .or_else(|| value.strip_prefix("0X"))
+    {
+        u32::from_str_radix(hex, 16).ok()?
+    } else {
+        value.parse::<u32>().ok()?
+    };
+    (id != 0).then_some(u64::from(id))
+}
+
 impl App {
     pub fn new() -> Self {
         let mut args = std::env::args().skip(1);
@@ -265,12 +278,13 @@ impl App {
             },
             Message::PreviewDesktop => self.send(Command::Preview(Source::Desktop, self.cursor)),
             Message::PreviewWindow => {
-                if std::env::var_os("WAYLAND_DISPLAY").is_some() {
+                if lancast_media::uses_portal() {
                     self.send(Command::Preview(Source::Window(0), self.cursor));
-                } else if let Ok(id) = self.window_id.trim().parse::<u64>() {
+                } else if let Some(id) = x11_window_id(&self.window_id) {
                     self.send(Command::Preview(Source::Window(id), self.cursor));
                 } else {
-                    self.local_notice = "Enter a numeric X11 window ID.".into();
+                    self.local_notice =
+                        "Enter a valid X11 window ID (decimal or 0x hexadecimal).".into();
                 }
             }
             Message::GoLive => {
@@ -350,7 +364,10 @@ impl App {
                 }
             }
             Message::CloseRequested => {
-                if self.state.host.is_some() || self.state.viewer.is_some() || self.state.busy {
+                if self.state.host.is_some()
+                    || self.state.viewer.as_ref().is_some_and(|v| !v.finished)
+                    || self.state.busy
+                {
                     self.confirm = Some("quit");
                 } else {
                     self.closing = true;
@@ -366,11 +383,26 @@ impl App {
         Task::none()
     }
     pub fn view(&self) -> Element<'_, Message> {
-        if self.fullscreen && self.page == Page::Viewer {
+        // An opaque media canvas also invalidates the whole pane when imagery
+        // appears/disappears, clearing fractional image-edge damage on tiny-skia.
+        let show_content = self.confirm.is_none() && !self.closing;
+        let media_background = show_content
+            && self.image.is_some()
+            && matches!(self.page, Page::Viewer | Page::Source);
+        let background = if media_background {
+            Color::from_rgb8(14, 18, 28)
+        } else {
+            Color::from_rgb8(41, 42, 43)
+        };
+        if show_content && self.fullscreen && self.page == Page::Viewer {
             return container(self.viewer())
                 .padding(16)
                 .width(Length::Fill)
                 .height(Length::Fill)
+                .style(move |_| container::Style {
+                    background: Some(background.into()),
+                    ..Default::default()
+                })
                 .into();
         }
 
@@ -458,12 +490,12 @@ impl App {
                         } else {
                             "Host screen session is active"
                         }),
-                        space().width(Length::Fill),
                         button("Stop sharing / release source")
                             .style(button::danger)
                             .on_press(Message::Stop)
                     ]
-                    .spacing(12),
+                    .spacing(12)
+                    .wrap(),
                 )
                 .padding(10)
                 .style(container::rounded_box),
@@ -486,6 +518,10 @@ impl App {
                 .padding(30)
                 .width(Length::Fill)
                 .height(Length::Fill)
+                .style(move |_| container::Style {
+                    background: Some(background.into()),
+                    ..Default::default()
+                })
         ]
         .into()
     }
@@ -524,8 +560,7 @@ impl App {
         if let Some(s) = &self.state.host {
             let mut c = column![
                 row![
-                    text(&s.config.title).size(28),
-                    space().width(Length::Fill),
+                    text(&s.config.title).size(28).width(Length::Fill),
                     text(format!("{:?}", s.state)).size(18)
                 ]
                 .spacing(12),
@@ -587,7 +622,10 @@ impl App {
                         .style(button::danger)
                         .on_press(Message::EndPrompt),
                 );
-            c = c.push(controls).push(text("Participants").size(22)).push(
+            c = c
+                .push(controls.wrap())
+                .push(text("Participants").size(22))
+                .push(
                 text("Computer name and OS are reported by each viewer. Names are self-reported.")
                     .size(12),
             );
@@ -610,8 +648,8 @@ impl App {
                         )
                         .size(11)
                     ]
-                    .spacing(3),
-                    space().width(Length::Fill)
+                    .spacing(3)
+                    .width(Length::Fill)
                 ]
                 .spacing(8)
                 .align_y(alignment::Vertical::Center);
@@ -663,7 +701,8 @@ impl App {
                             pick_list(Quality::ALL, Some(self.quality), Message::Quality)
                         ]
                     ]
-                    .spacing(20),
+                    .spacing(20)
+                    .wrap(),
                     text("The limit is a safety cap, not a measured capacity rating.").size(12),
                     checkbox(self.approval)
                         .label("Require host approval")
@@ -753,14 +792,19 @@ impl App {
                     .into()
             }
         } else {
-            container(text(empty).size(22))
-                .center_x(Length::Fill)
-                .center_y(Length::Fill)
-                .style(|_| container::Style {
-                    background: Some(Color::from_rgb8(11, 15, 24).into()),
-                    ..Default::default()
-                })
-                .into()
+            container(
+                text(empty)
+                    .size(22)
+                    .width(Length::Fill)
+                    .align_x(alignment::Horizontal::Center),
+            )
+            .center_x(Length::Fill)
+            .center_y(Length::Fill)
+            .style(|_| container::Style {
+                background: Some(Color::from_rgb8(11, 15, 24).into()),
+                ..Default::default()
+            })
+            .into()
         }
     }
     fn viewer(&self) -> Element<'_, Message> {
@@ -783,12 +827,11 @@ impl App {
             &v.message
         };
         column![
-            row![
-                text(title).size(24),
-                space().width(Length::Fill),
-                text(&v.message).size(13)
+            column![
+                text(title).size(24).width(Length::Fill),
+                text(&v.message).size(13).width(Length::Fill)
             ]
-            .spacing(10),
+            .spacing(5),
             self.picture(empty),
             row![
                 button("Fit").on_press(Message::Fit),
@@ -800,13 +843,13 @@ impl App {
                     "Fullscreen"
                 })
                 .on_press(Message::Fullscreen),
-                space().width(Length::Fill),
                 button("Leave session")
                     .style(button::danger)
                     .on_press(Message::Leave)
             ]
             .spacing(12)
-            .align_y(alignment::Vertical::Center),
+            .align_y(alignment::Vertical::Center)
+            .wrap(),
             text("View only · No keyboard, mouse, clipboard or file access").size(12)
         ]
         .spacing(14)
@@ -832,15 +875,15 @@ impl App {
             text(
                 "The preview stays on this computer. Check for private content before broadcasting."
             ),
-            controls,
+            controls.wrap(),
             checkbox(self.cursor)
                 .label("Show pointer in shared content")
                 .on_toggle(Message::Cursor)
         ]
         .spacing(14);
-        if cfg!(target_os = "linux") && std::env::var_os("WAYLAND_DISPLAY").is_none() {
+        if cfg!(target_os = "linux") && !lancast_media::uses_portal() {
             c = c.push(self.input(
-                "X11 window ID for application capture",
+                "X11 window ID (decimal or 0x hexadecimal)",
                 &self.window_id,
                 Field::WindowId,
             ));
@@ -862,15 +905,22 @@ impl App {
                     .on_press(Message::GoLive),
             );
         }
-        c.push(actions).height(Length::Fill).into()
+        c.push(actions.wrap()).height(Length::Fill).into()
     }
     fn history(&self) -> Element<'_, Message> {
         let mut entries = column![].spacing(12);
         for h in &self.state.history {
+            let started = chrono::DateTime::parse_from_rfc3339(&h.started)
+                .map(|time| {
+                    time.with_timezone(&chrono::Local)
+                        .format("%d %b %Y %H:%M:%S %:z")
+                        .to_string()
+                })
+                .unwrap_or_else(|_| "Unrecognized saved timestamp".into());
             entries = entries.push(
                 column![
                     text(&h.title).size(18),
-                    text(format!("{} · {} · {}", h.started, h.status, h.id)).size(12)
+                    text(format!("{} · {} · {}", started, h.status, h.id)).size(12)
                 ]
                 .spacing(3),
             );
@@ -878,7 +928,7 @@ impl App {
         if self.state.history.is_empty() {
             entries = entries.push(text("No local session history."));
         }
-        column![text("History & attendance").size(30),text("Records stay on this computer. Connected durations exclude reconnect gaps; interrupted sessions retain only the last saved duration."),scrollable(entries).height(Length::Fill),self.input("CSV output path",&self.export_path,Field::ExportPath),row![button("Export attendance CSV").padding(10).on_press(Message::Export),button("Refresh").on_press(Message::Refresh),button("Delete local history…").style(button::danger).on_press(Message::DeletePrompt)].spacing(10)].spacing(16).into()
+        column![text("History & attendance").size(30),text("Records stay on this computer. Connected durations exclude reconnect gaps; interrupted sessions retain only the last saved duration."),scrollable(entries).height(Length::Fill),self.input("CSV output path",&self.export_path,Field::ExportPath),row![button("Export attendance CSV").padding(10).on_press(Message::Export),button("Refresh").on_press(Message::Refresh),button("Delete local history…").style(button::danger).on_press(Message::DeletePrompt)].spacing(10).wrap()].spacing(16).into()
     }
     fn settings(&self) -> Element<'_, Message> {
         let scope = self
@@ -989,4 +1039,16 @@ fn nav_button(label: &'static str, page: Page, active: Page) -> widget::Button<'
             button::text
         })
         .on_press(Message::Nav(page))
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn x11_resource_ids_accept_standard_hex_and_decimal_but_never_root_default() {
+        assert_eq!(super::x11_window_id(" 0xe00020 "), Some(14680096));
+        assert_eq!(super::x11_window_id("14680096"), Some(14680096));
+        for invalid in ["0", "0x0", "-1", "0x100000000", "not a window"] {
+            assert_eq!(super::x11_window_id(invalid), None);
+        }
+    }
 }

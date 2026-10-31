@@ -1,0 +1,52 @@
+Ign:1 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ InRelease
+Ign:2 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Release
+Get:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages
+Err:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages
+  Could not open file /home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp/./Packages - open (13: Permission denied)
+Get:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages
+Err:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages
+  Could not open file /home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp/./Packages - open (13: Permission denied)
+Get:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages
+Err:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages
+  Could not open file /home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp/./Packages - open (13: Permission denied)
+Get:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages
+Err:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages
+  Could not open file /home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp/./Packages - open (13: Permission denied)
+Get:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages
+Err:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages
+  Could not open file /home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp/./Packages - open (13: Permission denied)
+Get:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages
+Err:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages
+  Could not open file /home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp/./Packages - open (13: Permission denied)
+Get:3 file:/home/jltdev/Desktop/web-apps/lancast/.build/offline-release-ac7nydtp ./ Packages [511 kB]
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following package was automatically installed and is no longer required:
+  grub-pc-bin
+Use 'apt autoremove' to remove it.
+The following packages will be upgraded:
+  lancast
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+1 upgraded, 0 newly installed, 0 to remove and 8 not upgraded.
+After this operation, 0 B of additional disk space will be used.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 210475 files and directories currently installed.)
+Preparing to unpack .../lancast_0.2.2~dev1_amd64.deb ...
+Unpacking lancast (0.2.2~dev1) over (0.2.1~dev1) ...
+Setting up lancast (0.2.2~dev1) ...
+Processing triggers for hicolor-icon-theme (0.18-2build1) ...
+Processing triggers for gnome-menus (3.38.1-1ubuntu1) ...
+Processing triggers for desktop-file-utils (0.28-1build1) ...
+
+Installed LANCast (host). Start it as your normal desktop user.
+Existing per-user credentials, identity and attendance are retained.

@@ -1,0 +1,16 @@
+{
+  "installed_version": "0.2.2~dev1",
+  "capture": "physical GNOME Wayland portal/PipeWire; user selected animated temporary window",
+  "gui": "installed host and separate installed viewer processes, isolated Xvfb input/display; XDG_SESSION_TYPE=wayland and WAYLAND_DISPLAY unset",
+  "source_blue_pixels": {
+    "live": 1190,
+    "paused": 0,
+    "resumed-1": 1190,
+    "resumed-2": 1190
+  },
+  "fresh_frame_difference_after_resume": true,
+  "resume_observation_wait_seconds": 15,
+  "limits": "Same Ubuntu machine; not physical two-device, latency, full monitor or native compositor fullscreen acceptance. Earlier short resume snapshot was inconclusive.",
+  "stopped_viewer_probe_colors": 1,
+  "stop_returned_host_to_lobby": true
+}

@@ -7,7 +7,7 @@
 3. Enter a session title, optional description, participant limit and quality profile. Leave host approval on for classroom use. Optionally generate a separate session access code.
 4. Create the lobby. Share the numeric LAN address/port with viewers if discovery is blocked. Show the host fingerprint so viewers can compare it independently.
 5. Approve the expected people in the participant list. Their full names and computer/OS details are self-reported; a short participant identifier distinguishes matching names.
-6. Choose **Select source & preview**. On Wayland, use the OS screen/window chooser and grant permission. On X11, desktop capture is available; application capture requires its numeric X11 window ID. Windows currently offers the primary monitor path in source, with native acceptance still pending.
+6. Choose **Select source & preview**. On Wayland, use the OS screen/window chooser and grant permission. On X11, desktop capture is available; application capture requires its X11 window ID (decimal or standard `0x` hexadecimal). Windows currently offers the primary monitor path in source, with native acceptance still pending.
 7. Inspect the local preview for private content. If the shared area contains LANCast, a mirror effect can occur. Choose whether the pointer is shown where the backend supports it. Click **Start broadcasting** only when ready.
 8. **Pause** clears viewers and stops screen forwarding. **Resume** starts a fresh media generation. **Stop sharing** releases capture but keeps the lobby/participants. To change source, stop, select and preview again.
 9. Lock admission to prevent new joins. Valid admitted reconnects can still return within the grace period. Remove a participant to revoke their existing credential immediately.
@@ -39,3 +39,5 @@ When the host pauses/stops, the picture is cleared and a neutral message appears
 - **Poor playback:** try Low bandwidth and a wired LAN. Current virtual-desktop tests do not establish a physical performance rating.
 
 Settings & diagnostics shows the local version/profile, adapter/subnet, capture backend, missing elements, TLS signaling and WebRTC UDP 49152–49215 policy, the latest peer transport error, and actually observed media throughput when available. No latency or connection-quality values are invented.
+
+History timestamps use this computer's local timezone, including its offset. CSV timestamps remain UTC for consistent records across devices. Narrow windows wrap sharing/viewer actions so Stop, Leave and confirmation controls remain reachable.

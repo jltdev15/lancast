@@ -25,6 +25,19 @@ pub enum Source {
     Desktop,
     Window(u64),
 }
+/// Capture follows the desktop session even if the UI uses XWayland. An unset
+/// WAYLAND_DISPLAY alone must not silently select partial X11 desktop capture.
+pub fn uses_portal() -> bool {
+    cfg!(target_os = "linux")
+        && portal_session(
+            std::env::var_os("WAYLAND_DISPLAY").is_some_and(|s| !s.is_empty()),
+            std::env::var("XDG_SESSION_TYPE").ok().as_deref(),
+        )
+}
+fn portal_session(wayland_available: bool, session_type: Option<&str>) -> bool {
+    wayland_available || session_type.is_some_and(|s| s.eq_ignore_ascii_case("wayland"))
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct Diagnostics {
     pub backend: String,
@@ -49,7 +62,7 @@ pub fn diagnostics() -> Diagnostics {
     let backend = if cfg!(target_os = "windows") {
         elements.push("d3d11screencapturesrc");
         "Windows Graphics Capture (GStreamer D3D11)"
-    } else if std::env::var_os("WAYLAND_DISPLAY").is_some() {
+    } else if uses_portal() {
         elements.push("pipewiresrc");
         "XDG ScreenCast portal + PipeWire"
     } else {
@@ -120,7 +133,7 @@ impl Capture {
         let capture;
         #[cfg(target_os = "linux")]
         {
-            if std::env::var_os("WAYLAND_DISPLAY").is_some() {
+            if uses_portal() {
                 use ashpd::desktop::screencast::{
                     CursorMode, Screencast, SelectSourcesOptions, SourceType,
                 };
@@ -220,7 +233,7 @@ impl Capture {
             .downcast::<gst::Pipeline>()
             .map_err(|_| anyhow::anyhow!("Capture pipeline creation failed."))?;
         #[cfg(target_os = "linux")]
-        if std::env::var_os("WAYLAND_DISPLAY").is_none()
+        if !uses_portal()
             && let Source::Window(id) = source
         {
             x11::attach(&raw_pipeline, id, fps, cursor)?;
@@ -581,5 +594,16 @@ mod scaling_tests {
         assert_eq!(fit_dimensions(1280, 800, 1280, 720), (1152, 720));
         assert_eq!(fit_dimensions(1200, 2400, 1280, 720), (360, 720));
         assert_eq!(fit_dimensions(640, 480, 1280, 720), (640, 480));
+    }
+}
+
+#[cfg(test)]
+mod session_tests {
+    #[test]
+    fn xwayland_ui_does_not_force_x11_capture_in_a_wayland_session() {
+        assert!(super::portal_session(false, Some("wayland")));
+        assert!(super::portal_session(true, Some("x11")));
+        assert!(!super::portal_session(false, Some("x11")));
+        assert!(!super::portal_session(false, None));
     }
 }

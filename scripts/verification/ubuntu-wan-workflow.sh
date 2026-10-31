@@ -16,6 +16,7 @@ for attempt in $(seq 1 100); do
   kill -0 "$xserver"; sleep .1
 done
 unset WAYLAND_DISPLAY
+export XDG_SESSION_TYPE=x11
 export DBUS_SESSION_BUS_ADDRESS="unix:path=$out/no-desktop-bus"
 export GST_REGISTRY="$out/gst-registry.bin" LANCAST_WAN_TRACE=1
 ip -json route > "$out/routes.json"

@@ -13,6 +13,7 @@ info = out / 'connection.json'
 info.unlink(missing_ok=True)
 env = os.environ.copy()
 env.pop('WAYLAND_DISPLAY', None)
+env['XDG_SESSION_TYPE']='x11'
 env['GDK_BACKEND'] = 'x11'
 processes, logs = [], []
 probe_binary = os.environ.get('LANCAST_PROBE_BINARY',str(root/'target/debug/examples/media_probe'))

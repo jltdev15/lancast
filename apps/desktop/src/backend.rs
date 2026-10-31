@@ -920,7 +920,7 @@ mod live_tests {
     #[tokio::test]
     #[ignore = "real LAN/mDNS/X11 service workflow; run explicitly with an isolated DISPLAY"]
     async fn offline_service_pairing_discovery_join_share_and_export() {
-        assert!(std::env::var_os("WAYLAND_DISPLAY").is_none());
+        assert!(!lancast_media::uses_portal());
         let root = std::env::temp_dir().join(format!("lancast-workflow-{}", uuid::Uuid::new_v4()));
         let make_engine = |name| {
             let (updates, _) = watch::channel(Snapshot::default());
@@ -1081,8 +1081,7 @@ mod live_tests {
         std::fs::remove_dir_all(root).unwrap();
     }
     async fn settle(engine: &mut Engine, condition: impl Fn(&Engine) -> bool) {
-        let permission_pending =
-            std::env::var_os("WAYLAND_DISPLAY").is_some() && engine.capture_task.is_some();
+        let permission_pending = lancast_media::uses_portal() && engine.capture_task.is_some();
         let deadline =
             Instant::now() + Duration::from_secs(if permission_pending { 120 } else { 10 });
         while !condition(engine) {
@@ -1155,7 +1154,7 @@ mod live_tests {
             .unwrap()
             .id;
         e.command(Command::Approve(id)).await.unwrap();
-        let source = if std::env::var_os("WAYLAND_DISPLAY").is_some() {
+        let source = if lancast_media::uses_portal() {
             Source::Window(0)
         } else {
             Source::Desktop

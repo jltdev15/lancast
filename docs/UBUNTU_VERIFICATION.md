@@ -1,5 +1,7 @@
 # Ubuntu continuation — LANCast 0.2.1, 2026-10-31
 
+Historical report. The subsequent [0.2.2 installed-app walkthrough](GUI_WALKTHROUGH.md) records desktop installation, installer dependency-selection fixes and the latest GUI/Wayland checks.
+
 This development revision fixes two bugs found by Ubuntu fault tests and extends the offline workflow evidence. Protocol remains 2. The Windows 0.2.0 artifacts are unchanged; no new Windows build, native test or mixed-device acceptance is claimed. The [0.2.0 report](VERIFICATION.md) retains the earlier 30-minute two-local-viewer run and Windows archive checks.
 
 ## Changes found by real tests

@@ -1,0 +1,11 @@
+{
+  "installed_version": "0.2.2~dev1",
+  "display": "normal native GNOME Wayland desktop; system libraries; default profile",
+  "welcome_appearance": "user confirmed correct",
+  "first_title_bar_close": "user reported no close; Alt+F4 then closed, process exit 0",
+  "fresh_launch_title_bar_close": "user confirmed title-bar x closed it; process exit 0",
+  "default_administrator_count": 0,
+  "default_directory_mode": "0700",
+  "default_database_mode": "0600",
+  "limitation": "Initial close behavior did not recur under own-process Wayland diagnostics; root cause unestablished, retest if recurring."
+}

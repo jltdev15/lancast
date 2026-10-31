@@ -1,0 +1,8 @@
+{
+  "changed_packages": [
+    "lancast"
+  ],
+  "version": "0.2.2~dev1",
+  "manual_package_flags_unchanged": true,
+  "walkthrough_profiles_byte_identical_after_upgrade": true
+}
