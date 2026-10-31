@@ -34,6 +34,10 @@ pub enum ClientMessage {
     Reconnect {
         credential: Credential,
     },
+    WebRtcAnswer {
+        generation: u64,
+        sdp: String,
+    },
     Heartbeat {},
     Leave {},
 }
@@ -51,6 +55,13 @@ pub enum ServerMessage {
         state: MediaState,
         generation: u64,
         locked: bool,
+    },
+    WebRtcOffer {
+        generation: u64,
+        width: u32,
+        height: u32,
+        fps: u32,
+        sdp: String,
     },
     Removed {},
     Ended {},
@@ -103,14 +114,14 @@ mod tests {
         ));
         assert!(
             decode::<ClientMessage>(
-                br#"{"version":1,"session":null,"payload":{"type":"StartCapture"}}"#
+                br#"{"version":2,"session":null,"payload":{"type":"StartCapture"}}"#
             )
             .is_err()
         );
         assert!(decode::<ClientMessage>(&vec![b' '; MAX_CONTROL + 1]).is_err());
         assert!(
             decode::<ClientMessage>(
-                br#"{"version":1,"session":null,"payload":{"type":"Heartbeat","admin":true}}"#
+                br#"{"version":2,"session":null,"payload":{"type":"Heartbeat","admin":true}}"#
             )
             .is_err()
         );

@@ -50,6 +50,7 @@ pub struct Snapshot {
     pub retention_days: u32,
     pub encoded_fps: Option<f64>,
     pub encoded_mbps: Option<f64>,
+    pub peer_error: Option<String>,
 }
 impl Default for Snapshot {
     fn default() -> Self {
@@ -76,6 +77,7 @@ impl Default for Snapshot {
             retention_days: 0,
             encoded_fps: None,
             encoded_mbps: None,
+            peer_error: None,
         }
     }
 }
@@ -664,6 +666,7 @@ impl Engine {
             d.remove_advertisement();
         }
         self.state.host = None;
+        self.state.peer_error = None;
         self.state.participants.clear();
         self.state.code = None;
         self.state.history = self.store.history()?;
@@ -736,6 +739,11 @@ impl Engine {
             self.state.notice="The selected adapter was lost or its address changed. Select an adapter and create or join a new session.".into();
         }
         if let Some(h) = &self.host {
+            self.state.peer_error = h
+                .last_error
+                .borrow()
+                .as_ref()
+                .map(|s| s.chars().take(300).collect());
             let (summary, people, events) = {
                 let mut inner = h
                     .state
@@ -908,6 +916,150 @@ mod tests {
 #[cfg(test)]
 mod live_tests {
     use super::*;
+    #[cfg(not(feature = "viewer-only"))]
+    #[tokio::test]
+    #[ignore = "real LAN/mDNS/X11 service workflow; run explicitly with an isolated DISPLAY"]
+    async fn offline_service_pairing_discovery_join_share_and_export() {
+        assert!(std::env::var_os("WAYLAND_DISPLAY").is_none());
+        let root = std::env::temp_dir().join(format!("lancast-workflow-{}", uuid::Uuid::new_v4()));
+        let make_engine = |name| {
+            let (updates, _) = watch::channel(Snapshot::default());
+            let (frames, _) = watch::channel(None);
+            Engine::new(updates, frames, Some(root.join(name))).unwrap()
+        };
+        let mut host = make_engine("host");
+        let mut viewer = make_engine("viewer");
+        host.command(Command::Setup {
+            username: "fixture".into(),
+            password: "offline workflow password".into(),
+        })
+        .await
+        .unwrap();
+        host.command(Command::Logout).await.unwrap();
+        host.command(Command::Login {
+            username: "fixture".into(),
+            password: "offline workflow password".into(),
+        })
+        .await
+        .unwrap();
+        let scope = host
+            .state
+            .scopes
+            .first()
+            .expect("private physical LAN")
+            .clone();
+        host.command(Command::Select(scope.clone())).await.unwrap();
+        viewer
+            .command(Command::Select(scope.clone()))
+            .await
+            .unwrap();
+        let title = format!("Workflow {}", uuid::Uuid::new_v4());
+        host.command(Command::Create {
+            config: SessionConfig {
+                title: title.clone(),
+                quality: Quality::Low,
+                ..Default::default()
+            },
+            code: true,
+        })
+        .await
+        .unwrap();
+        settle(&mut viewer, |v| {
+            v.state.sessions.iter().any(|s| s.title == title)
+        })
+        .await;
+        let endpoint = format!("{}:{}", scope.address, SIGNALING_PORT);
+        let code = host.state.code.clone().unwrap();
+        assert!(
+            viewer
+                .command(Command::Join {
+                    endpoint: endpoint.clone(),
+                    name: "Workflow viewer".into(),
+                    code: code.clone()
+                })
+                .await
+                .is_err(),
+            "Joining requires an approved pin"
+        );
+        viewer
+            .command(Command::Inspect {
+                endpoint: endpoint.clone(),
+            })
+            .await
+            .unwrap();
+        assert_eq!(
+            viewer.state.pairing.as_ref().unwrap().fingerprint,
+            host.identity.fingerprint
+        );
+        viewer.command(Command::Trust).await.unwrap();
+        viewer
+            .command(Command::Join {
+                endpoint,
+                name: "Workflow viewer".into(),
+                code,
+            })
+            .await
+            .unwrap();
+        settle(&mut host, |h| !h.state.participants.is_empty()).await;
+        assert_eq!(
+            host.state.participants[0].status,
+            ParticipantStatus::Pending
+        );
+        let id = host.state.participants[0].id;
+        host.command(Command::Approve(id)).await.unwrap();
+        host.command(Command::Preview(Source::Desktop, true))
+            .await
+            .unwrap();
+        settle(&mut host, |h| h.state.preview).await;
+        viewer.poll().await.unwrap();
+        assert!(viewer.output.borrow().is_none(), "Preview is local only");
+        host.command(Command::GoLive).await.unwrap();
+        settle(&mut viewer, |v| v.output.borrow().is_some()).await;
+        let generation = viewer.state.viewer.as_ref().unwrap().generation;
+        host.command(Command::Pause).await.unwrap();
+        settle(&mut viewer, |v| {
+            v.state
+                .viewer
+                .as_ref()
+                .is_some_and(|s| s.state == MediaState::Paused)
+        })
+        .await;
+        assert!(viewer.output.borrow().is_none());
+        host.command(Command::Resume).await.unwrap();
+        settle(&mut viewer, |v| {
+            v.output.borrow().is_some()
+                && v.state
+                    .viewer
+                    .as_ref()
+                    .is_some_and(|s| s.generation > generation)
+        })
+        .await;
+        host.command(Command::StopSharing).await.unwrap();
+        settle(&mut viewer, |v| {
+            v.state
+                .viewer
+                .as_ref()
+                .is_some_and(|s| s.state == MediaState::Lobby)
+        })
+        .await;
+        assert!(viewer.output.borrow().is_none());
+        host.command(Command::End).await.unwrap();
+        settle(&mut viewer, |v| v.client.is_none()).await;
+        let csv = root.join("attendance.csv");
+        host.command(Command::Export(csv.clone())).await.unwrap();
+        assert!(
+            std::fs::read_to_string(csv)
+                .unwrap()
+                .contains("Workflow viewer")
+        );
+        host.command(Command::DeleteHistory).await.unwrap();
+        assert!(host.state.history.is_empty());
+        host.command(Command::Logout).await.unwrap();
+        viewer.command(Command::Leave).await.unwrap();
+        drop(viewer);
+        drop(host);
+        std::fs::remove_dir_all(root).unwrap();
+    }
     async fn settle(engine: &mut Engine, condition: impl Fn(&Engine) -> bool) {
         let deadline = Instant::now() + Duration::from_secs(10);
         while !condition(engine) {

@@ -1,110 +1,73 @@
-# Verification report — 2026-10-31
+# Verification report — 2026-10-31, protocol 2
 
-Status: **development build verified on this machine; MVP acceptance incomplete**. No physical mixed-OS or clean-machine offline results are claimed.
+LANCast 0.2.0 is a working development build. WebRTC, real Wayland/X11 media, and Ubuntu disconnected dependency installation have concrete evidence below. Native Windows and mixed-device release acceptance remain pending. Historical protocol-1 results are archived in [the previous report](verification/protocol-1-report.md) and do not validate protocol 2.
 
-## Environment
+## Environment and checks
 
-- Ubuntu 26.04.1 LTS amd64; physical desktop session is Wayland.
-- Intel Core i5-1245U; `/proc/meminfo` reported 15,524,012 KiB total RAM.
-- Rust/Cargo 1.99.1, locally provisioned under `.build`; rustfmt and Clippy installed locally.
-- GStreamer system runtime 1.28.2; VP8 software codec. Development headers/pkg-config were extracted into `.build/sysroot` because the original machine had no Rust or development headers.
-- Isolated Xvfb display `:94`, 1280×800×24, TCP X-server access disabled. A moving GStreamer test window was rendered into that X11 desktop, then the real X11 screen was captured by LANCast. This is not a screenshot slideshow or a substituted video source in the application.
-- Host/viewer TCP sockets used the physical Wi-Fi interface `wlp0s20f3`, 192.168.100.68/24. Both endpoints were on this same machine; traffic need not traverse a radio/switch. This is not a two-device LAN measurement.
-- iced used the tiny-skia software renderer. No GPU acceleration or latency measurement was claimed.
+Ubuntu 26.04.1 amd64, physical GNOME Wayland session, Intel i5-1245U, 15,524,012 KiB RAM, physical Wi-Fi adapter `wlp0s20f3`, 192.168.100.68/24. Linux runtime: GStreamer 1.28.2, software VP8; iced/tiny-skia software rendering. Rust 1.99.1. Development dependencies were provisioned under `.build`, without installing packages on the user's OS.
 
-## Automated checks
-
-The following commands completed successfully with the locally installed compiler (`cargo +stable` selects exactly Rust 1.99.1 here):
+Successful checks:
 
 ```bash
 source scripts/env.sh
 cargo +stable fmt --all --check
-cargo +stable clippy --workspace --all-targets --offline --locked -- -D warnings
 cargo +stable test --workspace --offline --locked
+cargo +stable clippy --workspace --all-targets --offline --locked -- -D warnings
 cargo +stable clippy -p lancast --features viewer-only --all-targets --offline --locked -- -D warnings
 cargo +stable test -p lancast --features viewer-only --offline --locked
-cargo +stable build -p lancast --offline --locked
-cargo +stable build -p lancast --features viewer-only --offline --locked
+cargo +stable build --release -p lancast --offline --locked
+cargo +stable build --release -p lancast --features viewer-only --offline --locked
+cargo +stable test -p lancast-network --test secure_session --offline --locked -- --ignored --test-threads=1
+env -u WAYLAND_DISPLAY DISPLAY=:94 cargo +stable test -p lancast --offline --locked \
+  real_capture_session_preview_pause_resume_stop_and_attendance -- --ignored --nocapture
 ```
 
-Default workspace tests cover the actual service's unauthenticated host denial, admin setup/current-password verification/password change; Argon2 verification and cooldown; viewer-only permit denial; Unicode name validation; name/code/lobby/lock/cap rules; connection-bound credentials; removed/expired/ended credential rejection; locked-session reconnect; subnet/manual-endpoint policy; strict protocol version/field/size rejection; forbidden viewer media; schema/trust/crash recovery; CSV injection protection; and monotonic attendance intervals excluding reconnect gaps.
+The regular workspace suite passed 15 tests; five live tests are intentionally excluded by default and were run explicitly. Coverage includes host/admin/viewer-only boundaries, password verification/cooldown, Unicode names, lifecycle/admission/cap/lock/revocation, expiry/reconnect, subnet/manual IP, strict version/field/size handling, SDP/candidate policy, VP8 loss/size bounds, aspect-ratio scaling, storage/recovery and safe CSV attendance.
 
-The regular suite intentionally skips three tests that require an explicitly allowed LAN/X11 environment. They were also run explicitly here:
+All three live network tests passed, including rejection of an unapproved paired peer attempting SDP negotiation, mDNS unregister, pinned TLS/approval/WebRTC/revocation, and eight fresh media generations that release UDP ports and reject late imagery. The real desktop service test passed preview without broadcast, approval, GoLive, pause/image clearing, resume/new generation, stop/capture release, end and attendance. The small transport fixtures in network tests are not decoder/render evidence; the real capture tests below supply that evidence.
+
+## Physical Wayland source test
+
+The user chose an actual application window in Ubuntu's ScreenCast permission dialog. The final native-source/scaling split fixed an observed PipeWire negotiation overflow. A real PipeWire source produced **1280×720 at 12 FPS**. Host: **776 encoded frames over 65.38 seconds, 11.87 FPS, 0.184 Mbps encoded payload**. A separate iced viewer ran 40.03 seconds: **447 encoded frames received, 433 decoder callbacks, 91 displayed updates**. This was an unoptimized debug build. PipeWire logged empty-buffer drops and teardown messages; the pipeline completed successfully. It is not a smoothness, permission-denial, window-closure, or physical second-device acceptance claim.
+
+Reproduce with `cargo build -p lancast --example media_probe`, then `media_probe --host /tmp/lancast-info.json 65 --window` in the Wayland session. Select a window, and run a separate `media_probe --viewer /tmp/lancast-info.json 40`. The test fixture creates random temporary admin credentials, supplies its test pin explicitly, and approves only its named same-address fixture viewers. It is separate from the installed application's normal setup/pairing/approval flow.
+
+## Optimized separate-process WebRTC probes
+
+An isolated Xvfb :94 desktop (1280×800×24, no TCP X server) displayed a moving test window; LANCast captured the actual screen through ximagesrc, encoded once, sent WebRTC, decoded and displayed in separate iced processes. Output **1152×720** preserves aspect ratio. The host uses an eight-second startup/teardown margin. Encoded bitrate is one shared elementary stream, excluding SRTP/network overhead and per-viewer fan-out. CPU percentages use one core as 100%; RSS is sampled every 250 ms. Background build/test work was concurrent, so these are diagnostic observations rather than controlled capacity ratings.
+
+| Local viewers | Duration per viewer | Host FPS / payload Mbps | Received per viewer | Decoded / displayed per viewer | Host mean CPU / peak RSS | Viewer mean CPU / peak RSS |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 20 s | 11.90 / 0.362 | 231 | 230 / 230 | 16.3% / 67,512 KiB | 16.0% / 82,924 KiB |
+| 5 | 20 s | 11.94 / 0.330 | 226–228 | 217–224 / 155–170 | 58.2% / 73,016 KiB | 18.4–19.6% / up to 88,032 KiB |
+| 10 | 20 s | 11.51 / 0.345 | 176–188 | 169–182 / 120–136 | 61.8% / 75,040 KiB | 15.2–16.7% / up to 88,040 KiB |
+
+All processes completed and every viewer received/decoded/displayed real media. The ten-viewer results demonstrate reduced displayed FPS under this same-machine load; they do not promise 10 physical clients at full profile FPS. A further optimized check of the repaired two-pipeline capture path received 230 frames, decoded 230 and displayed 229 in 20.03 seconds (host 11.91 FPS, 0.381 Mbps; host mean CPU 29.6%, peak RSS 69,136 KiB; viewer 19.0%, peak RSS 85,812 KiB). The optimized one-viewer run eliminated the large decode/display discrepancy seen in debug builds. No end-to-end latency or ≤500 ms claim is made.
 
 ```bash
-cargo +stable test -p lancast-network --test secure_session --offline --locked -- --ignored --nocapture
-env -u WAYLAND_DISPLAY DISPLAY=:94 cargo +stable test -p lancast \
-  --offline --locked real_capture_session_preview_pause_resume_stop_and_attendance \
-  -- --ignored --nocapture
+cargo +stable build --release -p lancast --examples --offline --locked
+DISPLAY=:94 LANCAST_PROBE_BINARY="$PWD/target/release/examples/media_probe" \
+  python3 scripts/run-media-probe.py 20 5
+# Repeat with 1 / 10; use 1800 and 2 for the local long run.
 ```
 
-Both network integration tests passed: scoped mDNS discovery/unregister, and TLS fingerprint inspection/mismatch denial, approval-gated media, pause clearing and removal. The actual desktop service integration passed explicit admin setup, lobby, viewer approval, real source preview without broadcasting, GoLive, pause/clearing, fresh-generation resume, source release, end, and attendance CSV. The source/lifecycle test runs a real X11 capture pipeline, not callback stubs. See the captured [network](verification/secure-session.txt) and [service](verification/live-lifecycle.txt) results.
+An initial 30-minute attempt was interrupted after roughly 24 minutes when the shared X server disappeared (XIO timeout); it is not counted as a pass. A dedicated-server two-viewer rerun is recorded separately when complete. The initial single-viewer measurement and interrupted soak used an earlier WebRTC binary. The 5/10-viewer probes, final single-viewer check and dedicated-server rerun used the repaired source pipeline; separate lifecycle tests exercised publication gating and UDP cleanup. Neither result substitutes for a physical multi-device soak.
 
-These checks are not exhaustive fuzzing, every malformed-packet permutation, Windows validation, or long-session race/resource certification. Protocol 1 deliberately has no client-originated host-command variants.
+## Offline runtime and packaging
 
-## Separate-process real media probes
+The WebRTC media workflow was traced with `strace -f -e trace=connect,sendto,sendmsg`. All **479 observed IPv4 destination references** were the selected numeric 192.168.100.68 address; no public IP, public DNS or public STUN/TURN/HTTP service destination appeared. UNIX/Netlink IPC is separate. The trace was made with WAN available, and does not cover every main-app setup/discovery/export/reconnect path. SDP/socket tests independently reject public, relay, hostname and alternate-interface candidates. A separate 8.49-second two-engine service workflow then passed setup/logout/login, scoped discovery, rejection of an unpaired join, inspection/comparison/approval of the known host pin, access-code join/approval, preview, actual WebRTC decoding, pause/resume/stop/end, CSV export/deletion and shutdown. Tracing the test executable directly (excluding build tools) observed 73 destination references to the selected address, 11 to mDNS 224.0.0.251:5353 and 14 loopback wakeups internal to mdns-sd. The latter send only small command notifications to the library's local polling socket; real commands use in-process channels. No public destination, port-53 DNS or IPv6 destination was observed. See [the endpoint summary](verification/v0.2/service-network-summary.json). Reconnect traffic, a complete physical WAN-disconnected workflow, native Windows and mixed-device audits remain pending.
 
-Reproduction with the locally extracted test tools:
+The Ubuntu offline archive supplies 472 matching verified dependency archives (186.9 MB before app/archive compression), both optimized app profiles, licenses/notices and checksums. A freshly extracted official Ubuntu Base 26.04.1 rootfs was installed in private user/mount/PID/network namespaces with no interfaces/routes. Host install, host reinstall, explicit removal/profile switch to viewer-only, version/protocol checks, runtime diagnostics (`missing_elements=[]`) and `dpkg --audit` passed. Installation used only the supplied files with `--no-download --no-remove` and no configured sources/indexes. No host OS packages/firewall rules were modified. This proves dependency closure, not a physical GNOME installation or a complete OS image.
 
-```bash
-source scripts/env.sh
-Xvfb :94 -screen 0 1280x800x24 -nolisten tcp -ac
-# In another terminal:
-cargo +stable build -p lancast --examples --offline --locked
-DISPLAY=:94 python3 scripts/run-media-probe.py 20 1
-DISPLAY=:94 python3 scripts/run-media-probe.py 15 5
-DISPLAY=:94 python3 scripts/run-media-probe.py 15 10
-```
+Windows networking/storage code was checked with real `x86_64-pc-windows-msvc` compilation using cargo-xwin, LLVM 22 and Microsoft CRT/SDK. This includes hardware-interface/strong-host checks, constrained TCP/UDP, WebRTC, SQLite and private DACL code. Both optimized desktop profiles cross-built successfully, and Windows Clippy passed with warnings denied. NSIS compiled both unsigned installers with `-WX` (warnings are errors). Each supplies six plugins and 21 runtime DLLs; 7-Zip checked their archive integrity, and all 1,197 embedded payload files in each matched the staged SHA-256 manifest. This is static archive verification, not execution of installation/uninstallation. The full desktop cross build and installer artifacts are documented in [Windows packaging](../packaging/windows/README.md). Native installation/capture/ACL/lock/upgrade tests cannot be established by cross-compilation. Project installers are unsigned.
 
-The runner creates a visible moving fixture on X11, a real capture/encode/TLS host process, and separate iced viewer processes. It checks process results and received/displayed media. Developer examples are separate from the installed application. The probe's random ephemeral admin/password and direct supplied test pin are fixture setup, not an app default account or production trust bypass.
+## Remaining acceptance
 
-| Run | Capture/encode observation | Viewer observation | Sampled peak RSS |
-| --- | --- | --- | --- |
-| 1 viewer, initial 20 s | 337 frames over 28.32 s including host startup/teardown margin; 11.90 FPS; 0.273 Mbps encoded payload | 242 received; 52 iced display updates | Host 68,960 KiB; viewer 89,840 KiB |
-| 5 viewers, 15 s | 277 frames over 23.32 s; 11.88 FPS; 0.229 Mbps encoded payload | All five processes completed; about 171 received/viewer; 23–24 display updates | Host 69,592 KiB; viewers up to 89,880 KiB |
-| 10 viewers, 15 s | 269 frames over 23.31 s; 11.54 FPS; 0.213 Mbps encoded payload | 161–162 received/viewer; 157–161 decoder callbacks; 16–17 display updates | Host 73,900 KiB; viewers up to 89,752 KiB |
-| 1 viewer, traced 10 s | 217 frames over 18.32 s; 11.84 FPS; 0.241 Mbps; **1152×720** output preserved the 1280×800 source aspect ratio | 122 received; 121 decoded; 28 display updates | Host 68,264 KiB; viewer 89,660 KiB |
-
-The host runs for an additional eight seconds, so its denominator differs from the viewer's. Bitrate is encoded payload per host stream, not all viewers' network throughput or TLS overhead. RSS was sampled every 250 ms and is not a leak proof. CPU utilization was not measured. These simple moving fixtures do not establish text readability, worst-case bitrate or real network capacity. Decoder callbacks and displayed updates are intentionally distinguished. Display counts can include startup/visibility/render scheduling effects; the cause has not been isolated.
-
-The first ten-viewer fixture accidentally retained a cap of five. Excess requests were correctly denied; that run is **not** counted as a ten-viewer pass. The fixture cap was corrected to ten and the successful run above repeated. Structured [local results](verification/local-media-results.json) retain the successful observations.
-
-## UI and runtime traffic inspection
-
-The native welcome window was rendered and visually inspected using iced's own-window screenshot API in a separate QA example. [Screenshot](verification/welcome.png). No browser replacement or web asset was used.
-
-A short separate-process X11 media workflow was traced with:
-
-```bash
-DISPLAY=:94 strace -f -e trace=connect,sendto -s 80 \
-  -o .build/runtime-network.trace python3 scripts/run-media-probe.py 10 1
-```
-
-The filtered trace contained a connection to the selected numeric LAN address only; no public IP/DNS/STUN/TURN/HTTP connection was observed in that sample. [Endpoint summary](verification/network-trace-summary.txt). Local UNIX/Netlink connections are distinct from IP traffic. This was run with WAN available, not physically disconnected. It does not cover all main-app setup/discovery/reconnect/export workflows and is not a complete offline traffic certification.
-
-## Packaging checks
-
-Full and viewer-only Linux binaries were compiled separately and packaged by `packaging/ubuntu/build-deb.sh`. Package metadata/file contents were inspected and binaries linked against the available system runtimes. They are unsigned development packages targeting Ubuntu 26.04 amd64. No OS install or firewall change was performed on the user's machine. The packages have no maintainer script that downloads dependencies.
-
-A complete offline dependency bundle and a disconnected clean-machine installation were **not** produced/tested. Windows installer configuration is present but no Windows binary/installer was built or signed here.
-
-## Physical acceptance matrix
-
-| Host | Viewer | Result |
+| Host | Viewer | Evidence / remaining gate |
 | --- | --- | --- |
-| Windows | Windows | Pending: no native Windows device/toolchain/runtime |
-| Windows | Ubuntu | Pending |
-| Ubuntu Wayland | Windows | Pending |
-| Ubuntu Wayland | Ubuntu | Pending: interactive source permission and physical viewers |
-| Physical Ubuntu X11 | Windows/Ubuntu | Pending |
-| Virtual X11 on this Ubuntu machine | Separate local iced processes | Real media/lifecycle checks passed; not physical interoperability |
+| Windows | Windows / Ubuntu | Native hardware tests pending |
+| Physical Ubuntu Wayland window | Local Ubuntu iced process | Real portal→PipeWire→VP8→WebRTC→decode/display passed; separate-device lifecycle still pending |
+| Ubuntu Wayland | Windows | Native Windows viewer pending |
+| Virtual X11 | 1/5/10 local iced processes | Real WebRTC media and service lifecycle passed; physical X11/mixed-device acceptance pending |
 
-Still pending: denied/cancelled portal permission; windows/monitor source closure/minimization/protected content; monitor/DPI/resolution changes; lock/sleep/wake; blocked multicast with manual IP working; blocked direct media; alternate-interface/firewall edge cases; multi-device capacity; long resource cleanup cycling; and clean-machine packaging.
-
-## Required 30-minute and offline procedures
-
-For each physical OS pairing, install the matching runtime/package with WAN disconnected. Create/pair/join/approve a named viewer and verify actual screen content. Exercise pause/resume/stop, lock/full/removed states, disconnect during approval and after admission, revocation, host restart, and stale-image clearing. Repeat source/session cycles while sampling CPU/RSS/thread count. Confirm no accumulating listeners, PipeWire sessions, tasks or frame queues.
-
-Then run at least 30 minutes with 1, 5 and 10 **separate devices** as equipment permits. Record OS/desktop/CPU/GPU/NIC, topology/link speed, codec/profile, acceleration status, per-process CPU/RSS, actual bitrate, decoded/displayed FPS and errors. Use a documented synchronized screen clock or high-speed camera method for end-to-end latency; do not infer it from encode FPS or a socket timeout. If testing larger classes, report those separate measured limits rather than extrapolating local process counts.
-
-For offline verification, capture traffic attributable to the app while exercising startup, discovery, local setup/login/password change, pairing/join/approval, sharing, reconnect, export, history deletion and shutdown. Run once with WAN disconnected and once with WAN available. Separate unrelated OS background traffic. Verify only selected-subnet TCP and selected-interface mDNS; no public DNS/STUN/TURN/HTTP, public relay or runtime asset/plugin fetch. Finally install/upgrade/uninstall on clean, disconnected target images using only the supplied bundle. These required acceptance items remain pending.
+Still required: denied/cancelled permission, source closure/minimization/protected content, display/DPI/hotplug changes, lock/UAC/sleep/wake, blocked multicast/manual-IP and blocked UDP behavior on physical machines, all OS pairings, clean physical installer/upgrade/uninstall tests, measured physical latency/text quality and a 30-minute multi-device lab test. Run each with WAN absent, then trace the full workflow again with WAN present. Attribute traffic to the app, excluding unrelated OS activity. Record actual hardware/topology, CPU/RSS, codec/profile, bitrate, decode/display FPS and a synchronized visual latency method. No unsupported capacity or completion claim is made.

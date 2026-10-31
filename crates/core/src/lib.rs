@@ -6,7 +6,7 @@ pub const APP_NAME: &str = match option_env!("LANCAST_APP_NAME") {
     Some(name) => name,
     None => "LANCast",
 };
-pub const PROTOCOL_VERSION: u16 = 1;
+pub const PROTOCOL_VERSION: u16 = 2;
 pub const SIGNALING_PORT: u16 = 47100;
 
 #[derive(Clone)]

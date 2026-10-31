@@ -1,0 +1,74 @@
+[
+  {
+    "profile": "host",
+    "verified_payload_files": 1197,
+    "bundled_dlls": [
+      "ffi-7.dll",
+      "glib-2.0-0.dll",
+      "gmodule-2.0-0.dll",
+      "gobject-2.0-0.dll",
+      "gstapp-1.0-0.dll",
+      "gstbase-1.0-0.dll",
+      "gstcodecparsers-1.0-0.dll",
+      "gstcodecs-1.0-0.dll",
+      "gstd3d11-1.0-0.dll",
+      "gstd3dshader-1.0-0.dll",
+      "gstdxva-1.0-0.dll",
+      "gstreamer-1.0-0.dll",
+      "gsttag-1.0-0.dll",
+      "gstvideo-1.0-0.dll",
+      "intl-8.dll",
+      "msvcp140.dll",
+      "orc-0.4-0.dll",
+      "pcre2-8-0.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll",
+      "z-1.dll"
+    ],
+    "plugins": [
+      "gstcoreelements",
+      "gstapp",
+      "gstvideoconvertscale",
+      "gstvideorate",
+      "gstvpx",
+      "gstd3d11"
+    ],
+    "method": "NSIS compile -WX, 7-Zip CRC/extraction, compare every embedded payload file to staged SHA-256 manifest; not native execution"
+  },
+  {
+    "profile": "viewer",
+    "verified_payload_files": 1197,
+    "bundled_dlls": [
+      "ffi-7.dll",
+      "glib-2.0-0.dll",
+      "gmodule-2.0-0.dll",
+      "gobject-2.0-0.dll",
+      "gstapp-1.0-0.dll",
+      "gstbase-1.0-0.dll",
+      "gstcodecparsers-1.0-0.dll",
+      "gstcodecs-1.0-0.dll",
+      "gstd3d11-1.0-0.dll",
+      "gstd3dshader-1.0-0.dll",
+      "gstdxva-1.0-0.dll",
+      "gstreamer-1.0-0.dll",
+      "gsttag-1.0-0.dll",
+      "gstvideo-1.0-0.dll",
+      "intl-8.dll",
+      "msvcp140.dll",
+      "orc-0.4-0.dll",
+      "pcre2-8-0.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll",
+      "z-1.dll"
+    ],
+    "plugins": [
+      "gstcoreelements",
+      "gstapp",
+      "gstvideoconvertscale",
+      "gstvideorate",
+      "gstvpx",
+      "gstd3d11"
+    ],
+    "method": "NSIS compile -WX, 7-Zip CRC/extraction, compare every embedded payload file to staged SHA-256 manifest; not native execution"
+  }
+]

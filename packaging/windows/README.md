@@ -1,0 +1,65 @@
+# Windows x64 offline packages
+
+The native application uses MSVC, GStreamer MSVC x64 and Windows Graphics Capture
+through `d3d11screencapturesrc`. Monitor capture is exposed; application-window
+capture remains disabled pending native verification. Use a supported Windows
+10/11 x64 desktop with WGC/D3D11 capability. Native Windows acceptance is pending.
+
+Separate `host-and-viewer` and `viewer-only` NSIS installers use the same codebase.
+The latter enforces host denial in the application service, not a UI preference.
+Installers are unsigned and install per user without downloads or firewall changes.
+They bundle six required GStreamer plugins, their audited DLL import closure, the
+needed app-local Microsoft CRT DLLs, Rust notices, official GStreamer distribution
+notices and corresponding LGPL runtime sources/build recipes. Windows system DLLs
+remain OS prerequisites. `runtime-manifest.json` records files, hashes and imports.
+
+Use the installed shortcut / `lancast.cmd`: the launcher sets its private DLL,
+plugin and scanner paths rather than inheriting another GStreamer installation.
+The executable lives beside its private DLLs in `runtime/bin`; the scanner uses
+that working directory and a separate per-user LANCast plugin registry.
+Packaged direct EXE launches apply the same private paths at process entry.
+Launch the GUI as a normal user. Upgrade replaces the private runtime so obsolete
+plugins cannot survive. Close the app first. Normal uninstall preserves per-user
+identity/settings/history; deliberate data removal is documented in the admin guide.
+
+For a native build, install Rust MSVC 1.99.1, a C/C++ build toolchain, Python, NSIS
+and the verified official GStreamer 1.26.11 MSVC runtime/development MSI pair.
+Build-time dependency downloads are separate from offline installation/runtime.
+Stage authorized app-local x64 Microsoft CRT redist DLLs and their license terms;
+review Microsoft's distributor terms before public redistribution. The official
+v14 redist download used here is version 14.51.36247. No debug CRT or Windows SDK
+files are redistributed.
+
+```powershell
+.\packaging\windows\build.ps1 -GStreamerMsvcRoot C:\gstreamer\1.0\msvc_x86_64 `
+  -CrtRedistRoot C:\staging\crt-x64 -RuntimeNotices C:\staging\runtime-notices
+# Repeat with -ViewerOnly for student machines.
+```
+
+`RuntimeNotices` should include provenance/license terms and the corresponding
+LGPL source archives. `stage-runtime-sources.py --cerbero PATH --output PATH`
+downloads those archives **at build time**, verifies hashes from official Cerbero
+1.26.11 recipes and includes those recipes/patches. The runtime builder rejects
+missing non-system imports and unsupported PE architectures.
+
+This Linux workspace also cross-builds against the actual MSVC target using
+cargo-xwin 0.23.1, LLVM 22, Microsoft CRT 14.44/SDK 10.0.26100 and the same verified
+GStreamer MSI files. Release LTO is disabled for that cross build; optimization
+remains enabled. A cross build and NSIS compilation are not native installation,
+capture, codec initialization, ACL, strong-host or mixed-OS interoperability tests.
+
+Native clean-machine acceptance must install each profile with WAN disconnected,
+run the installed shortcut without a global GStreamer/CRT installation, check
+diagnostics, create/pair/join/approve/view, pause/resume/stop/end, test UAC/lock/sleep,
+inspect current-user-only storage DACLs and selected-interface UDP/TCP, then
+upgrade/reinstall/uninstall while retaining data. Repeat traffic attribution with
+WAN present. No native Windows result is inferred from Wine; the workspace Wine
+runtime could not initialize and did not validate these artifacts.
+
+Official inputs:
+
+- [GStreamer MSI distribution and SHA-256 files](https://gstreamer.freedesktop.org/data/pkg/windows/1.26.11/msvc/)
+- [Cerbero build recipes](https://github.com/GStreamer/cerbero/tree/1.26.11)
+- [Microsoft v14 redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+- [Microsoft redistribution terms](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files)
+- [cargo-xwin](https://github.com/rust-cross/cargo-xwin)

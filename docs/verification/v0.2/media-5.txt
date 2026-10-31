@@ -1,0 +1,56 @@
+{
+  "kind": "virtual X11, separate host/viewer processes, same physical LAN address",
+  "viewers": 5,
+  "duration_seconds": 20,
+  "peak_rss_kib": {
+    "805663": 73016,
+    "805756": 87300,
+    "805757": 87900,
+    "805758": 88032,
+    "805759": 87604,
+    "805761": 87104
+  },
+  "returncodes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "cpu_percent_mean": {
+    "805663": 58.16475486224424,
+    "805756": 18.353444372088138,
+    "805757": 19.410817508884815,
+    "805758": 19.59003001383369,
+    "805759": 18.38185803664514,
+    "805761": 19.6283066249571
+  },
+  "cpu_percent_peak": {
+    "805663": 95.21561528176528,
+    "805756": 50.70994290460554,
+    "805757": 83.32712579412939,
+    "805758": 71.43135214661235,
+    "805759": 59.59621822030602,
+    "805761": 55.60443869841257
+  }
+}
+HOST READY /home/jltdev/Desktop/web-apps/lancast/.build/probe-5/connection.json on wlp0s20f3 · 192.168.100.68 · 192.168.100.0/24
+ENCODED FORMAT 1152x720 at 12 FPS
+HOST RESULT encoded=338 elapsed=28.32s fps=11.94 payload_mbps=0.330
+
+VIEWER RESULT encoded_received=226 elapsed=20.01s
+ICED RESULT decoded_display_updates=155 decoded_callbacks=217
+
+VIEWER RESULT encoded_received=228 elapsed=20.08s
+ICED RESULT decoded_display_updates=167 decoded_callbacks=224
+
+VIEWER RESULT encoded_received=226 elapsed=20.03s
+ICED RESULT decoded_display_updates=168 decoded_callbacks=224
+
+VIEWER RESULT encoded_received=227 elapsed=20.08s
+ICED RESULT decoded_display_updates=156 decoded_callbacks=218
+
+VIEWER RESULT encoded_received=227 elapsed=20.04s
+ICED RESULT decoded_display_updates=170 decoded_callbacks=222
+

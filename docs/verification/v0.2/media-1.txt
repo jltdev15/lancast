@@ -1,0 +1,28 @@
+{
+  "kind": "virtual X11, separate host/viewer processes, same physical LAN address",
+  "viewers": 1,
+  "duration_seconds": 20,
+  "peak_rss_kib": {
+    "784532": 67512,
+    "784569": 82924
+  },
+  "returncodes": [
+    0,
+    0
+  ],
+  "cpu_percent_mean": {
+    "784532": 16.28963592915303,
+    "784569": 16.038669904135983
+  },
+  "cpu_percent_peak": {
+    "784532": 43.91299290411148,
+    "784569": 31.938149347131006
+  }
+}
+HOST READY /home/jltdev/Desktop/web-apps/lancast/.build/probe-1/connection.json on wlp0s20f3 · 192.168.100.68 · 192.168.100.0/24
+ENCODED FORMAT 1152x720 at 12 FPS
+HOST RESULT encoded=337 elapsed=28.32s fps=11.90 payload_mbps=0.362
+
+VIEWER RESULT encoded_received=231 elapsed=20.07s
+ICED RESULT decoded_display_updates=230 decoded_callbacks=230
+

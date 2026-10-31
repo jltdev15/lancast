@@ -1,0 +1,10 @@
+   Compiling lancast v0.2.0 (/home/jltdev/Desktop/web-apps/lancast/apps/desktop)
+    Finished `test` profile [unoptimized] target(s) in 6.92s
+     Running unittests src/main.rs (target/debug/deps/lancast-6505493952e7430a)
+
+running 2 tests
+test backend::live_tests::real_capture_session_preview_pause_resume_stop_and_attendance ... ignored, requires a real private LAN interface and explicitly selected isolated X11 DISPLAY
+test backend::tests::service_enforces_admin_profile_and_password_change ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.25s
+

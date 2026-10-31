@@ -38,4 +38,4 @@ When the host pauses/stops, the picture is cleared and a neutral message appears
 - **Host identity changed:** inspect the old/new fingerprints and investigate with the host before reapproving.
 - **Poor playback:** try Low bandwidth and a wired LAN. Current virtual-desktop tests do not establish a physical performance rating.
 
-Settings & diagnostics shows the local version/profile, adapter/subnet, capture backend, missing elements, transport/port policy, and actually observed media throughput when available. No latency or connection-quality values are invented.
+Settings & diagnostics shows the local version/profile, adapter/subnet, capture backend, missing elements, TLS signaling and WebRTC UDP 49152–49215 policy, the latest peer transport error, and actually observed media throughput when available. No latency or connection-quality values are invented.

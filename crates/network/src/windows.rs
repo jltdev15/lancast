@@ -24,6 +24,12 @@ pub fn physical(index: Option<u32>) -> bool {
         && (row.InterfaceAndOperStatusFlags._bitfield & 1) != 0
 }
 pub fn bind(socket: &tokio::net::TcpSocket, scope: &lancast_core::scope::LanScope) -> Result<()> {
+    bind_socket(socket, scope)
+}
+pub fn bind_socket<T: AsRawSocket>(
+    socket: &T,
+    scope: &lancast_core::scope::LanScope,
+) -> Result<()> {
     let index = if_addrs::get_if_addrs()?
         .into_iter()
         .find(|i| i.name == scope.name && i.ip() == std::net::IpAddr::V4(scope.address))

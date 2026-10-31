@@ -4,7 +4,7 @@
 
 Use the full `lancast` build for presenter computers and the separately compiled `lancast-viewer` package for student machines. `cargo build -p lancast --features viewer-only` compiles the restriction into the application service: setup and host permits are denied even if a UI command is invoked directly. It is not a writable settings toggle. The packages install the same executable name and conflict with each other.
 
-A local administrator account authorizes hosting on that installation. It does not certify an institution-approved teacher. OS administrators can replace the binary or change local data; institution-wide provisioning is future work. Run normal sessions as the logged-in desktop user, never as root/Windows Administrator.
+A local administrator account authorizes hosting on that installation. It does not certify an institution-approved teacher. The owning OS user can modify a per-user installation/data, and OS administrators can replace software or configuration. A user allowed to run another build can create a separate hosting installation; institution-wide host provisioning is future work. Run normal sessions as the logged-in desktop user, never as root/Windows Administrator.
 
 ## Local credentials and recovery
 
@@ -14,7 +14,7 @@ There is no password-reset server or online recovery. If credentials are lost, c
 
 Normal data directories come from OS per-user conventions (`ProjectDirs`), typically `~/.local/share/lancast` on Linux and a per-user Local AppData location on Windows. Settings shows the exact path. `--data-dir` supports isolated test/deployment profiles. One instance holds an exclusive lock on that directory.
 
-The directory contains `lancast.sqlite3` (+ SQLite WAL/SHM), `host-cert.der`, `host-key.der`, `instance.lock` and rotating diagnostic logs. Back up the database consistently while the app is closed. Protect the private key and database together. UNIX directory/file modes are 0700/0600. Windows inherited per-user ACLs still need the native security audit listed in the verification report.
+The directory contains `lancast.sqlite3` (+ SQLite WAL/SHM), `host-cert.der`, `host-key.der`, `instance.lock` and rotating diagnostic logs. Back up the database consistently while the app is closed. Protect the private key and database together. UNIX directory/file modes are 0700/0600. Windows applies a protected current-user/System/Administrators DACL. The Windows code compiles; native ACL enforcement still needs the security audit listed in the verification report.
 
 ## Host pairing
 
@@ -32,7 +32,8 @@ For the selected private interface/subnet only, permit:
 
 - TCP 47100 inbound to the host executable, from viewers on that subnet; return traffic is required.
 - UDP 5353 mDNS/DNS-SD on the selected interface to `224.0.0.251` when automatic discovery is desired.
-- No public STUN/TURN, relay, UPnP, NAT-PMP or router forwarding. TLS media shares the TCP service port; this version has no separate UDP media port range.
+- UDP 49152–49215 on both host and viewer executable, between the selected LAN addresses, for WebRTC ICE/DTLS-SRTP/RTCP.
+- No public STUN/TURN, relay, UPnP, NAT-PMP or router forwarding. Blocking UDP prevents video even if TCP admission succeeds.
 
 Apply firewall changes using the OS's normal elevated administrator workflow. Scope rules to the app, selected local address/subnet/interface and Windows Private profile. Record their names so they can be removed later. Do not disable the firewall globally. The development packages intentionally install no firewall rules automatically.
 
@@ -40,11 +41,11 @@ Guest Wi-Fi isolation or VLAN separation can prevent both discovery and the dire
 
 ## Offline packaging and deployment status
 
-The Ubuntu development packages contain the application and local icon/docs, with explicit system runtime dependencies. They do not fetch anything. They are **not complete clean-machine offline installers**, because the matching dependency closure has not been bundled and validated on a disconnected clean Ubuntu image. The machine-local `.build/sysroot` is a compiler aid, not a redistribution bundle, and contains unused/missing optional plugin dependencies.
+Use the complete `LANCast-0.2.0-Ubuntu26.04-amd64-offline.tar.gz`, not just a `.deb`, on a matching Ubuntu GNOME desktop. Extract, verify the supplied checksums, then run `sudo ./install.sh host` or `sudo ./install.sh viewer`. All 472 matching runtime/portal/PipeWire dependencies are supplied. The installer verifies SHA-256, disables repository/index paths and uses APT `--no-download --no-remove`. A package conflict requires deliberately removing the other app profile first; reinstalling the same profile is supported. Local app data is retained.
 
-Before an offline release, obtain the matching Ubuntu 26.04 amd64 dependency closure on a connected staging machine, include package checksums and redistribution notices, and test installation with WAN disconnected. PipeWire, the desktop's ScreenCast portal/backend and a functioning graphical session remain external OS services. Do not replace this with an `apt install` command and call it offline packaging.
+A clean official Ubuntu Base 26.04.1 filesystem successfully installed host, reinstalled host, switched explicitly to viewer-only, and reported no missing runtime elements in an isolated network namespace. This proves dependency closure and disconnected installation, not a physical GNOME desktop installation or OS provisioning. A compatible running desktop, PipeWire and ScreenCast portal/backend remain OS services. See [Ubuntu packaging](../packaging/ubuntu/README.md).
 
-Windows NSIS and native build configurations are provided. Stage a matching MSVC GStreamer runtime and notices before packaging. The launcher supplies deterministic runtime/plugin paths. No Windows installer has been built, signed or tested here. Audit inherited ACLs, strong-host behavior, capture permissions, plugin search paths and firewall installation/removal on Windows before release. There is no signing certificate/configured signing process in this workspace.
+Windows installers bundle private GStreamer/CRT files; launch through the installed LANCast shortcut/`lancast.cmd` for deterministic DLL/plugin paths. They install per user, preserve data, and make no firewall changes. Use the separate viewer-only build on student computers. MSVC cross-compilation/import checks are distinct from native installer, capture, permissions, lock/sleep and interoperability tests. No signing certificate is configured; project packages/installers are unsigned. Review upstream runtime redistribution terms before public distribution.
 
 ## Records, upgrades and removal
 

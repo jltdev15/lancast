@@ -52,6 +52,7 @@ pub struct HostHandle {
     stop: watch::Sender<bool>,
     task: JoinHandle<()>,
     pub port: u16,
+    pub last_error: watch::Receiver<Option<String>>,
 }
 impl HostHandle {
     pub async fn start(
@@ -79,6 +80,7 @@ impl HostHandle {
         }));
         let (notify, _) = watch::channel(0);
         let (stop, mut cancel) = watch::channel(false);
+        let (errors, last_error) = watch::channel(None);
         let shared = state.clone();
         let notifications = notify.clone();
         let tls = TlsAcceptor::from(identity.server.clone());
@@ -100,8 +102,11 @@ impl HostHandle {
                         let Ok((socket,addr))=result else {break;};let std::net::IpAddr::V4(ip)=addr.ip() else {continue;};if !scope.contains(ip) {continue;}
                         let entry=attempts.entry(ip).or_insert((Instant::now(),0));if entry.1>=20 {continue;}entry.1+=1;
                         let Ok(slot)=limit.clone().try_acquire_owned() else {continue;};
-                        let shared=shared.clone();let mut changed=notifications.subscribe();let mut frames=frames.clone();let tls=tls.clone();
-                        children.spawn(async move {let _slot=slot;let Ok(Ok(stream))=timeout(Duration::from_secs(5),tls.accept(socket)).await else {return;};let _=serve(stream,ip,shared,&mut changed,&mut frames).await;});
+                        let shared=shared.clone();let mut changed=notifications.subscribe();let mut frames=frames.clone();let tls=tls.clone();let peer_scope=scope.clone();let errors=errors.clone();
+                        children.spawn(async move {let _slot=slot;let Ok(Ok(stream))=timeout(Duration::from_secs(5),tls.accept(socket)).await else {return;};if let Err(e)=serve(stream,ip,peer_scope,shared,&mut changed,&mut frames).await
+                            && !e.downcast_ref::<std::io::Error>().is_some_and(|e|matches!(e.kind(),std::io::ErrorKind::UnexpectedEof|std::io::ErrorKind::ConnectionReset|std::io::ErrorKind::BrokenPipe)) {
+                                errors.send_replace(Some(e.to_string()));
+                        }});
                     }
                 }
             }
@@ -114,6 +119,7 @@ impl HostHandle {
             stop,
             task,
             port,
+            last_error,
         })
     }
     pub fn changed(&self) {
@@ -145,6 +151,7 @@ async fn receive(r: &mut wire::Reader) -> Result<Envelope<ClientMessage>> {
 async fn serve(
     stream: tokio_rustls::server::TlsStream<tokio::net::TcpStream>,
     ip: Ipv4Addr,
+    scope: LanScope,
     shared: Arc<Mutex<Hosted>>,
     changed: &mut watch::Receiver<u64>,
     frames: &mut watch::Receiver<Option<Arc<EncodedFrame>>>,
@@ -219,15 +226,23 @@ async fn serve(
             return Ok(());
         }
     };
+    let mut media: Option<crate::rtc::Peer> = None;
     let result=async {
         if let Some(c)=&credential {send(&mut w,sid,ServerMessage::Accepted{credential:c.clone()}).await?;} else {send(&mut w,sid,ServerMessage::Pending {}).await?;}
-        let mut tick=interval(Duration::from_millis(250));let mut last_state=None;let mut announced=Instant::now()-Duration::from_secs(3);let mut last_sequence=None;let mut await_key=true;let mut heartbeat=Instant::now();let pending_since=Instant::now();
+        let mut tick=interval(Duration::from_millis(100));let mut last_state=None;let mut announced=Instant::now()-Duration::from_secs(3);let mut last_sequence=None;let mut await_key=true;let mut heartbeat=Instant::now();let pending_since=Instant::now();let mut answered=false;
         loop {
             tokio::select! {biased;
                 value=receive(&mut r)=>{
                     let msg=value?;if msg.session!=Some(sid) {bail!("Wrong session.");}
                     match msg.payload {
                         ClientMessage::Heartbeat {}=>{if let Some(c)=&credential {shared.lock().map_err(|_|anyhow::anyhow!("Session lock failed"))?.session.heartbeat(c,conn)?;}heartbeat=Instant::now();},
+                        ClientMessage::WebRtcAnswer{generation,sdp}=>{
+                            let c=credential.as_ref().context("Media negotiation requires admission.")?;
+                            {let h=shared.lock().map_err(|_|anyhow::anyhow!("Session lock failed"))?;h.session.check(c,conn)?;let current=h.session.summary();if current.state!=MediaState::Sharing||current.generation!=generation{bail!("Media negotiation is not authorized in this generation.");}}
+                            let peer=media.as_ref().context("An admitted host offer is required before an answer.")?;
+                            if answered||peer.format.generation!=generation {bail!("Unexpected or repeated WebRTC answer.");}
+                            peer.answer(&scope,ip,sdp).await?;answered=true;
+                        },
                         ClientMessage::Leave {}=>{if let Ok(mut h)=shared.lock(){h.session.disconnect(id,conn,true);let _=h.record();}return Ok(());},
                         _=>bail!("This message is not allowed after a join request.")
                     }
@@ -241,23 +256,33 @@ async fn serve(
                 let summary=h.session.summary();let status=h.session.participants().into_iter().find(|p|p.id==id).map(|p|p.status);
                 let accepted=if credential.is_none(){h.approved.remove(&id)}else{None};
                 let authorized=credential.as_ref().is_some_and(|c|h.session.check(c,conn).is_ok());(summary,status,accepted,authorized)};
-            if summary.state==MediaState::Ended {send(&mut w,sid,ServerMessage::Ended {}).await?;return Ok(());}
-            if matches!(status,Some(ParticipantStatus::Removed|ParticipantStatus::Rejected|ParticipantStatus::Left)|None) {send(&mut w,sid,ServerMessage::Removed {}).await?;return Ok(());}
+            if summary.state==MediaState::Ended {media=None;send(&mut w,sid,ServerMessage::Ended {}).await?;return Ok(());}
+            if matches!(status,Some(ParticipantStatus::Removed|ParticipantStatus::Rejected|ParticipantStatus::Left)|None) {media=None;send(&mut w,sid,ServerMessage::Removed {}).await?;return Ok(());}
             if let Some(c)=accepted {send(&mut w,sid,ServerMessage::Accepted{credential:c.clone()}).await?;credential=Some(c);continue;}
             if credential.is_none()&&pending_since.elapsed()>Duration::from_secs(120) {bail!("Approval request expired.");}
+            if !authorized||summary.state!=MediaState::Sharing||media.as_ref().is_some_and(|p|p.format.generation!=summary.generation) {media=None;answered=false;last_sequence=None;await_key=true;}
             let state=(summary.state,summary.generation,summary.locked);
-            if last_state!=Some(state)||announced.elapsed()>Duration::from_secs(2) {send(&mut w,sid,ServerMessage::State{state:summary.state,generation:summary.generation,locked:summary.locked}).await?;if last_state!=Some(state) {await_key=true;last_sequence=None;} last_state=Some(state);announced=Instant::now();}
+            if last_state!=Some(state)||announced.elapsed()>Duration::from_secs(2) {send(&mut w,sid,ServerMessage::State{state:summary.state,generation:summary.generation,locked:summary.locked}).await?;last_state=Some(state);announced=Instant::now();}
             if authorized&&summary.state==MediaState::Sharing {
+                if media.as_ref().is_some_and(|p|p.failed()){bail!("WebRTC failed. Check the selected LAN's UDP firewall path.");}
                 let frame=frames.borrow_and_update().clone();
                 if let Some(f)=frame.filter(|f|f.generation==summary.generation&&last_sequence!=Some(f.sequence)) {
+                    if media.is_none(){
+                        let format=crate::rtc::Format{generation:f.generation,width:f.width,height:f.height,fps:f.fps};
+                        let(peer,sdp)=crate::rtc::Peer::sender(&scope,ip,format).await?;
+                        send(&mut w,sid,ServerMessage::WebRtcOffer{generation:f.generation,width:f.width,height:f.height,fps:f.fps,sdp}).await?;
+                        media=Some(peer);answered=false;
+                    }
+                    let peer=media.as_ref().context("Media peer disappeared.")?;
+                    if peer.format.width!=f.width||peer.format.height!=f.height {bail!("The source dimensions changed. Reconnecting with a fresh media transport.");}
                     if last_sequence.is_some_and(|n|f.sequence!=n+1) {await_key=true;}
-                    last_sequence=Some(f.sequence);
-                    if await_key&&!f.keyframe {continue;}await_key=false;
-                    timeout(Duration::from_millis(500),wire::frame(&mut w,&f)).await??;
+                    if await_key&&!f.keyframe {last_sequence=Some(f.sequence);continue;}
+                    if answered&&peer.send(&f).await? {await_key=false;last_sequence=Some(f.sequence);}
                 }
             }
         }
     }.await;
+    drop(media);
     if let Ok(mut h) = shared.lock() {
         h.session.disconnect(id, conn, false);
         h.approved.remove(&id);

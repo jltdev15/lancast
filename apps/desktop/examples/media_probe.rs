@@ -1,5 +1,5 @@
 //! Explicit developer integration probe, separate from the installed application.
-//! Uses a real selected screen, real VP8, interface-bound TLS and a second process.
+//! Uses a real selected screen, VP8, pinned TLS signaling and WebRTC DTLS-SRTP.
 use anyhow::{Context, Result, bail};
 use iced::{
     Element, Length, Task,
@@ -34,9 +34,11 @@ fn main() -> Result<()> {
         .and_then(|s| s.parse::<u64>().ok())
         .unwrap_or(20);
     match args.get(1).map(String::as_str) {
-        Some("--host") => {
-            tokio::runtime::Runtime::new()?.block_on(host(PathBuf::from(file), seconds))
-        }
+        Some("--host") => tokio::runtime::Runtime::new()?.block_on(host(
+            PathBuf::from(file),
+            seconds,
+            args.iter().any(|a| a == "--window"),
+        )),
         Some("--viewer") => {
             let (frames, rx) = watch::channel(None);
             let (status, st) = watch::channel("Connecting".to_string());
@@ -71,7 +73,7 @@ fn main() -> Result<()> {
         _ => bail!("Use --host or --viewer."),
     }
 }
-async fn host(path: PathBuf, seconds: u64) -> Result<()> {
+async fn host(path: PathBuf, seconds: u64, window: bool) -> Result<()> {
     let scope = adapters()?
         .into_iter()
         .next()
@@ -87,7 +89,7 @@ async fn host(path: PathBuf, seconds: u64) -> Result<()> {
         &permit,
         SessionConfig {
             title: "Live capture verification".into(),
-            approval: false,
+            approval: true,
             quality: Quality::Low,
             max_participants: 10,
             ..Default::default()
@@ -99,7 +101,17 @@ async fn host(path: PathBuf, seconds: u64) -> Result<()> {
     let generation = s.summary().generation;
     let (frames, mut rx) = watch::channel(None);
     let host = HostHandle::start(&permit, s, &identity, scope.clone(), 0, rx.clone()).await?;
-    let capture = Capture::start(Source::Desktop, Quality::Low, generation, frames.clone()).await?;
+    let capture = Capture::start(
+        if window {
+            Source::Window(0)
+        } else {
+            Source::Desktop
+        },
+        Quality::Low,
+        generation,
+        frames.clone(),
+    )
+    .await?;
     std::fs::write(
         &path,
         serde_json::to_vec(
@@ -111,6 +123,28 @@ async fn host(path: PathBuf, seconds: u64) -> Result<()> {
     let mut count = 0u64;
     let mut bytes = 0u64;
     while start.elapsed() < Duration::from_secs(seconds) {
+        {
+            let mut h = host
+                .state
+                .lock()
+                .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
+            let pending = h
+                .session
+                .participants()
+                .into_iter()
+                .filter(|p| {
+                    p.status == ParticipantStatus::Pending
+                        && p.ip == scope.address
+                        && p.name == "Media verification fixture"
+                })
+                .map(|p| p.id)
+                .collect::<Vec<_>>();
+            for id in pending {
+                let c = h.session.approve(&permit, id)?;
+                h.approved.insert(id, c);
+            }
+        }
+        host.changed();
         if let Some(e) = capture.error() {
             bail!("{e}");
         }

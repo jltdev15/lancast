@@ -9,6 +9,8 @@ use std::{
     path::{Path, PathBuf},
     time::Instant,
 };
+#[cfg(target_os = "windows")]
+mod windows;
 
 pub struct Store {
     db: Connection,
@@ -34,6 +36,18 @@ pub fn protect_dir(path: &Path) -> Result<()> {
         use std::os::unix::fs::PermissionsExt;
         fs::set_permissions(path, fs::Permissions::from_mode(0o700))?;
     }
+    #[cfg(target_os = "windows")]
+    windows::protect(path, true)?;
+    Ok(())
+}
+pub fn protect_file(path: &Path) -> Result<()> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(path, fs::Permissions::from_mode(0o600))?;
+    }
+    #[cfg(target_os = "windows")]
+    windows::protect(path, false)?;
     Ok(())
 }
 pub fn private_write(path: &Path, data: &[u8]) -> Result<()> {
@@ -46,6 +60,7 @@ pub fn private_write(path: &Path, data: &[u8]) -> Result<()> {
         opts.mode(0o600);
     }
     let mut f = opts.open(path)?;
+    protect_file(path)?;
     f.write_all(data)?;
     f.sync_all()?;
     Ok(())
@@ -53,6 +68,16 @@ pub fn private_write(path: &Path, data: &[u8]) -> Result<()> {
 impl Store {
     pub fn open(dir: PathBuf) -> Result<Self> {
         protect_dir(&dir)?;
+        for name in [
+            "lancast.sqlite3",
+            "lancast.sqlite3-wal",
+            "lancast.sqlite3-shm",
+        ] {
+            let path = dir.join(name);
+            if path.exists() {
+                protect_file(&path)?;
+            }
+        }
         let db = Connection::open(dir.join("lancast.sqlite3"))?;
         let version: u32 = db.pragma_query_value(None, "user_version", |r| r.get(0))?;
         if version > 2 {
@@ -81,14 +106,7 @@ COMMIT;")?;
             "UPDATE intervals SET ended=?1,reason='Interrupted' WHERE ended IS NULL",
             [&now],
         )?;
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            fs::set_permissions(
-                dir.join("lancast.sqlite3"),
-                fs::Permissions::from_mode(0o600),
-            )?;
-        }
+        protect_file(&dir.join("lancast.sqlite3"))?;
         Ok(Self {
             db,
             dir,

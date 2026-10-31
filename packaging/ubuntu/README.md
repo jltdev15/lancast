@@ -1,0 +1,55 @@
+# Ubuntu 26.04 amd64 offline distribution
+
+The offline archive includes both compiled app profiles and a manifest of 472
+matching Ubuntu runtime packages. Use a compatible Ubuntu GNOME desktop; it is
+not an operating system image. Installation never downloads a dependency.
+
+Extract the archive, then run `sudo ./install.sh host` or `sudo ./install.sh viewer`.
+The script checks OS/architecture and SHA-256, creates a private local APT cache,
+disables external sources/indexes, and uses `--no-download --no-remove`.
+To switch profiles, explicitly remove `lancast`/`lancast-viewer` first. Reinstall
+and ordinary upgrades preserve the per-user database, credentials and host identity.
+No firewall changes are made. The app and archive are unsigned.
+
+Build-time staging needs internet and a matching Ubuntu APT configuration:
+
+```bash
+python3 packaging/ubuntu/stage-offline.py --help
+# Resolve against an empty status plus the official Ubuntu Base baseline.
+python3 packaging/ubuntu/stage-offline.py --app dist/lancast_0.2.0~dev1_amd64.deb \
+  --baseline-status /path/to/base/var/lib/dpkg/status --output .build/offline-ubuntu
+cargo build --release --locked -p lancast
+cp target/release/lancast .build/lancast-host
+cargo build --release --locked -p lancast --features viewer-only
+cp target/release/lancast .build/lancast-viewer
+packaging/ubuntu/build-deb.sh "$PWD/.build/lancast-host" host
+packaging/ubuntu/build-deb.sh "$PWD/.build/lancast-viewer" viewer
+python3 packaging/ubuntu/make-offline.py --cache .build/offline-ubuntu \
+  --host dist/lancast_0.2.0~dev1_amd64.deb \
+  --viewer dist/lancast-viewer_0.2.0~dev1_amd64.deb --output dist
+```
+
+The workspace-local toolchain uses `source scripts/env.sh` and
+`export RUSTUP_TOOLCHAIN=stable` before these build helpers. A normally installed
+toolchain uses the version pinned by `rust-toolchain.toml`.
+
+Disconnected verification uses a freshly extracted official Ubuntu Base 26.04.1
+amd64 rootfs (SHA-256
+`a496a960472ce474a59590b8987d3a1135d3cbef1991f3b1abe8cacfea8bf85a`):
+
+```bash
+unshare --user --map-auto --map-root-user --net --mount --pid --fork \
+  /bin/bash scripts/verification/offline-root-test.sh \
+  "$PWD/.build/fresh-root" "$PWD/.build/offline-release"
+```
+
+The test runs in private user/mount/PID/network namespaces, installs host,
+reinstalls host, explicitly switches to viewer-only, checks `--version`,
+`--diagnose` and `dpkg --audit`. No network interfaces/routes are provided.
+Subordinate UID/GID mappings are required for package service users. This is
+dependency/install verification; repeat on a clean physical GNOME desktop
+for portal/display integration and actual user upgrade/uninstall acceptance.
+
+Ubuntu archives install their copyright notices under `/usr/share/doc`.
+`dependency-manifest.json` identifies package versions, repositories and hashes.
+Rust license/notice files and a locked dependency manifest are included separately.

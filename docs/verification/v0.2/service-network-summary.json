@@ -1,0 +1,32 @@
+{
+  "method": "strace connect/sendto/sendmsg of the actual host-enabled application test executable, without cargo/tooling; WAN available",
+  "workflow": [
+    "setup",
+    "logout/login",
+    "selected-interface discovery",
+    "reject join without pin",
+    "inspect/compare/approve pin",
+    "access-code join",
+    "host approval",
+    "preview without broadcast",
+    "WebRTC decode",
+    "pause/clear/resume",
+    "stop/end",
+    "attendance export/history deletion",
+    "shutdown"
+  ],
+  "ipv4_destination_references": {
+    "127.0.0.1": 14,
+    "224.0.0.251": 11,
+    "192.168.100.68": 73
+  },
+  "loopback": "mdns-sd 0.21.6 sends small Command wakeup strings to its own loopback UDP signal socket; commands themselves pass in-process channels",
+  "public_destinations_observed": false,
+  "dns_port_53_observed": false,
+  "ipv6_destinations_observed": false,
+  "remaining": [
+    "reconnect traffic path",
+    "physical WAN-disconnected complete workflow",
+    "native Windows and mixed-device workflows"
+  ]
+}

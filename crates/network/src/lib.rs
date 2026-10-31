@@ -1,6 +1,7 @@
 pub mod client;
 pub mod discovery;
 pub mod identity;
+pub mod rtc;
 pub mod server;
 #[cfg(target_os = "windows")]
 mod windows;

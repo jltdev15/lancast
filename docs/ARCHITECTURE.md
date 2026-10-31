@@ -15,28 +15,30 @@
 
 A process lock prevents concurrent users of one data directory. A second instance requires a distinct directory. Starting the app marks unclosed stored sessions/intervals interrupted; it never restores admissions or capture.
 
-## ADR-001: initial media transport
+## ADR-002: WebRTC media and local pinned signaling
 
-The implementation uses **VP8 elementary frames over a bounded TLS 1.3 TCP connection**, with versioned local signaling in the same connection. The specification lists WebRTC/Axum WebSockets as a preferred starting stack. This development implementation deliberately uses a different transport, so it must not be described as WebRTC.
+Protocol 2 replaces the initial development TLS media transport with **VP8 over WebRTC DTLS-SRTP**. Pinned TLS 1.3 carries only bounded, typed local signaling; there is no public signaller, HTTP server, remote-control data channel or media-over-TLS fallback. Older protocol-1 clients are incompatible.
 
-Reason: the capture/encode/decode/display path can be tested with one shared encoder and explicit per-socket adapter confinement, without ICE gathering or a risk of alternate-interface/STUN/TURN candidates. Linux applies `SO_BINDTODEVICE` to both listening and outgoing sockets as well as binding the selected IPv4 address. Windows source uses the OS interface index, `IP_UNICAST_IF`, hardware adapter flags, and a fail-closed check for strong-host send/receive. Windows behavior remains unverified.
+`webrtc` 0.17.1 provides ICE, DTLS, SRTP and RTP/RTCP. This retains GStreamer's proven capture/codec path while exposing the actual UDP socket through a small constrained `Conn` implementation. The compatible transitive SCTP version is locked at 0.17.1 because 0.17.2 adds a configuration field incompatible with this release. Newer WebRTC versions exist; this is a deliberate compatible pin.
 
-Tradeoff: TCP has head-of-line blocking. A 500 ms stalled host write closes that viewer's connection instead of accumulating unbounded application queues. This is not proof of a 500 ms end-to-end latency target. Kernel buffers and real LAN packet loss still need measurement. WebRTC/DTLS-SRTP remains the preferred future option if its ICE agent can be verified to enforce exactly the same interface/subnet rules. It is not implemented in this version.
+Both TCP and UDP bind the selected private IPv4 address/interface. Linux uses `SO_BINDTODEVICE`; Windows uses hardware-adapter filtering, strong-host checks and `IP_UNICAST_IF`. ICE is UDP4/host-only, mDNS ICE is disabled, the server list is empty, and UDP allocation is bounded to 49152–49215. SDP validation also rejects every remote candidate outside the exact admitted TLS peer IP and this range, including other private interfaces, hostnames, relays and server-reflexive candidates. Public DNS/STUN/TURN is unnecessary. ICE/RTCP feedback is allowed; viewer-originated video, audio and data channels are forbidden.
 
-One capture pipeline and one software VP8 encoder serve all viewers. Per-viewer traffic and TLS work grow with viewer count; encoded output is shared. The experimental cap is 10, default 5. Neither is a physical classroom capacity guarantee.
+Admission and Sharing authorize one send-only host / receive-only viewer peer per participant and media generation. The pinned TLS exchange binds its SHA-256 DTLS fingerprint to that participant/session. Pause/stop/removal/end drop the media peer; stale-generation delivery is gated before publishing. RTP loss or reordering discards the incomplete VP8 frame and waits for a keyframe. A peer does not accumulate video queues. Actual UDP reception/transmission is restricted again at the socket boundary.
+
+One capture source and one software VP8 encoder serve all viewers. Shared encoded frames fan out to per-viewer RTP/SRTP transports. Bandwidth/encryption grow with viewer count. The experimental cap is 10, default 5; neither is a physical classroom capacity guarantee. No measured end-to-end latency claim is made.
 
 ## Capture and rendering
 
 - Ubuntu Wayland: ashpd ScreenCast create/select/start/open-PipeWire flow; monitor/window capabilities are queried; the OS chooser is authoritative. Cursor modes are queried where portal v2 supports them. No persistent restore token is requested. Keep the portal session and remote FD alive until stop.
 - Ubuntu X11: continuous `ximagesrc`, desktop or an explicitly entered numeric XID. It is never used as an automatic Wayland fallback.
 - Windows source: GStreamer `d3d11screencapturesrc capture-api=wgc`, primary monitor and D3D11 download. Windows window capture is disabled pending verification.
-- Scale/color conversion/framerate limiting precede a low-latency software `vp8enc`. Profiles specify bounding boxes rather than promised capacity/latency.
+- Native source negotiation is isolated from scaling by a bounded appsink/appsrc bridge; fixed output dimensions are calculated from real source caps, preserving aspect ratio without upscaling. This avoids PipeWire negotiation overflow from unbounded aspect ratios. Scale/color conversion/framerate limiting precede a low-latency software `vp8enc`. Profiles specify bounding boxes rather than promised capacity/latency.
 - The receiver uses `appsrc → vp8dec → videoconvert → RGBA appsink`; stride-aware row copies feed iced's image handle. Tiny-skia provides a software renderer without a vendor-specific GPU requirement.
 - Encoded and decoded delivery use latest-value watch channels. Source queue/appsink limits are one frame. Decoder input is bounded. Sequence gaps trigger waiting for a keyframe. Keyframes occur at most one nominal second apart. A late viewer starts at a fresh keyframe.
 
-The local-process probe measured decoding substantially ahead of iced display updates. Font/window initialization, software rendering and virtual-desktop visibility may contribute; this is an inference, not a diagnosed cause. Smooth steady-state playback still needs profiling.
+Optimized one-viewer X11 playback displayed 230 of 230 decoded frames in a 20-second run; debug builds update iced substantially more slowly. Benchmark evidence is in the verification report. Physical latency/text-readability and larger-device performance still require measurement.
 
-Pause gates encoder output and tears the running pipeline down to NULL, clearing transport/decoded imagery. Resume rebuilds the pipeline state with a new media generation and does not replay a queue. Stop closes the source/portal and returns to the same lobby. End invalidates every credential, closes peer tasks and removes discovery. Source EOS/error stops sharing. Linux ScreenSaver D-Bus state is checked when available; detected desktop locking, suspension/time jumps stop sharing and require explicit source selection. Windows lock/suspend detection requires further work/tests.
+Pause gates encoder output and tears the running pipeline down to NULL, clearing transport/decoded imagery. Resume rebuilds the pipeline state with a new media generation and does not replay a queue. Stop closes the source/portal and returns to the same lobby. End invalidates every credential, closes peer tasks and removes discovery. Source EOS/error stops sharing. Linux ScreenSaver D-Bus state is checked when available; detected desktop locking, suspension/time jumps stop sharing and require explicit source selection. Windows queries the input desktop and stops on a secure/inaccessible desktop; suspension/time jumps also stop sharing. These Win32 paths compile but need native lock/UAC/sleep tests.
 
 ## Offline identity
 
@@ -46,7 +48,7 @@ The user compares the entire SHA-256 fingerprint with the host through a separat
 
 ## Storage and timing
 
-SQLite schema version 2 creates admin, trust, sessions, participants, intervals and settings tables. A newer schema is rejected, not downgraded. UNIX data directories are mode 0700; secret files/database/CSV/logs are mode 0600. Windows currently relies on inherited per-user profile ACLs and needs an explicit ACL audit.
+SQLite schema version 2 creates admin, trust, sessions, participants, intervals and settings tables. A newer schema is rejected, not downgraded. UNIX data directories are mode 0700; secret files/database/CSV/logs are mode 0600. Windows installs a protected DACL for the current token user, LocalSystem and Administrators, with inheritable directory permissions and explicit protection on private files/database. Failures stop storage initialization. A native ACL audit remains required.
 
 Attendance boundary snapshots carry monotonic instants and UTC timestamps. Approval/disconnection/reconnection/removal changes are queued under the same session mutex, then persisted by the actor before periodic checkpoints. Reconnect gaps create separate nonoverlapping intervals for the same participant ID. Durations use monotonic time; wall-clock changes can affect displayed/exported timestamps. On crash the last saved duration is retained and the session is marked interrupted, never silently extended to restart time.
 
@@ -63,3 +65,5 @@ Official documentation was reviewed on 2026-10-31, and Cargo resolved the compat
 - [Microsoft IPv4 socket options](https://learn.microsoft.com/en-us/windows/win32/winsock/ipproto-ip-socket-options)
 - [mdns-sd](https://docs.rs/mdns-sd/0.21.6/mdns_sd/)
 - [Argon2 0.5.3](https://docs.rs/argon2/0.5.3/argon2/)
+
+Additional official references: [WebRTC Rust](https://docs.rs/webrtc/0.17.1/webrtc/), [SettingEngine](https://docs.rs/webrtc/0.17.1/webrtc/api/setting_engine/struct.SettingEngine.html), [Microsoft token API](https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation), [input desktop API](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-openinputdesktop), [official Windows GStreamer MSI distribution](https://gstreamer.freedesktop.org/data/pkg/windows/1.26.11/msvc/).

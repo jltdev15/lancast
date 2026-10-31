@@ -1,5 +1,5 @@
 use anyhow::{Context, Result, bail};
-use lancast_storage::{private_write, protect_dir};
+use lancast_storage::{private_write, protect_dir, protect_file};
 use rustls::{
     ClientConfig, DigitallySignedStruct, ServerConfig, SignatureScheme,
     client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier},
@@ -40,6 +40,8 @@ impl Identity {
             private_write(&key_path, &key.signing_key.serialize_der())?;
             private_write(&cert_path, key.cert.der().as_ref())?;
         }
+        protect_file(&key_path)?;
+        protect_file(&cert_path)?;
         let cert=fs::read(cert_path).context("The host identity is incomplete. Restore its protected backup or reprovision deliberately.")?;
         let key = fs::read(key_path)?;
         let provider = Arc::new(rustls::crypto::ring::default_provider());
@@ -50,7 +52,7 @@ impl Identity {
                 vec![CertificateDer::from(cert.clone())],
                 PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(key)),
             )?;
-        config.alpn_protocols = vec![b"lancast/1".to_vec()];
+        config.alpn_protocols = vec![b"lancast/2".to_vec()];
         Ok(Self {
             fingerprint: fingerprint(&cert),
             server: Arc::new(config),
@@ -148,7 +150,7 @@ async fn tls(
                 observed,
             }))
             .with_no_client_auth();
-    config.alpn_protocols = vec![b"lancast/1".to_vec()];
+    config.alpn_protocols = vec![b"lancast/2".to_vec()];
     Ok(timeout(
         Duration::from_secs(5),
         TlsConnector::from(Arc::new(config)).connect(ServerName::try_from("lancast.local")?, tcp),

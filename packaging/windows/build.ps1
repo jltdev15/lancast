@@ -1,4 +1,9 @@
-param([Parameter(Mandatory=$true)][string]$GStreamerMsvcRoot, [switch]$ViewerOnly)
+param(
+    [Parameter(Mandatory=$true)][string]$GStreamerMsvcRoot,
+    [Parameter(Mandatory=$true)][string]$CrtRedistRoot,
+    [Parameter(Mandatory=$true)][string]$RuntimeNotices,
+    [switch]$ViewerOnly
+)
 $ErrorActionPreference = 'Stop'
 if (-not $IsWindows -and $PSVersionTable.PSVersion.Major -ge 6) { throw 'Build this package natively on Windows.' }
 $root = Resolve-Path "$PSScriptRoot\..\.."
@@ -10,9 +15,16 @@ try {
     if ($ViewerOnly) { $arguments += @('--features','viewer-only') }
     & cargo @arguments
     if ($LASTEXITCODE -ne 0) { throw 'The native Rust build failed.' }
-    if (-not (Test-Path "$PSScriptRoot\runtime\bin")) { throw 'Stage the matching GStreamer redistributable in packaging/windows/runtime and redistribution notices in licenses before running NSIS. Never download at install time.' }
-    if (-not (Test-Path "$PSScriptRoot\licenses")) { throw 'Redistribution notices are required.' }
+    $role = if ($ViewerOnly) { 'viewer-only' } else { 'host-and-viewer' }
+    $stage = "$root\.build\windows-$role"
+    if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
+    $notices = "$root\.build\windows-notices"
+    & python "$root\packaging\collect-rust-notices.py" $notices
+    if ($LASTEXITCODE -ne 0) { throw 'Rust notice collection failed.' }
+    Copy-Item -Recurse -Force $RuntimeNotices "$notices\runtime"
+    & python "$PSScriptRoot\bundle-runtime.py" --gstreamer $GStreamerMsvcRoot --crt $CrtRedistRoot --binary "$root\target\release\lancast.exe" --notices $notices --output $stage
+    if ($LASTEXITCODE -ne 0) { throw 'Runtime import verification failed.' }
     New-Item -ItemType Directory -Force "$root\dist" | Out-Null
-    & makensis "$PSScriptRoot\lancast.nsi"
+    & makensis "/DPAYLOAD=$stage" "/DOUTPUT=$root\dist\LANCast-0.2.0-Windows-x64-$role-Setup.exe" "/DROLE=$role" "$PSScriptRoot\lancast.nsi"
     if ($LASTEXITCODE -ne 0) { throw 'NSIS failed.' }
 } finally { Pop-Location }

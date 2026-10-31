@@ -1,14 +1,14 @@
 # Protocol and authorization
 
-Protocol 1 is native-client-only. All application bytes travel through TLS 1.3 with ALPN `lancast/1`. The host listens at the explicitly selected private IPv4 address, default TCP 47100. There is no HTTP server, WebSocket endpoint, WebRTC ICE agent, STUN/TURN service, UDP media range, remote-control data channel or external signaller.
+Protocol 2 is native-client-only. Local control/SDP uses TLS 1.3 with ALPN `lancast/2`, bound to the selected private IPv4 address (default TCP 47100). Screen content uses WebRTC DTLS-SRTP on UDP 49152–49215, with admitted same-subnet host candidates only. Protocol 1 is incompatible.
 
-## Framing
+## Framing and media
 
-Each packet is `kind:u8 | length:u32 big-endian | payload`. Control kind 0 is at most 16 KiB of JSON. Media kind 1 is at most 2 MiB plus a 29-byte header. Unsupported kinds, dimensions, frame rates, directions and oversized declarations are rejected before payload allocation. A dedicated bounded reader task owns partial packets across heartbeat/timer cancellation.
+Signaling packets are `kind:0 u8 | length:u32 big-endian | JSON payload`, at most 16 KiB. Any TLS media packet is rejected before payload allocation. A bounded dedicated reader owns partial packets across heartbeat/timer cancellation. Envelopes contain `version:2`, a session UUID (null only for summary), and a strictly typed payload. Unknown fields/types and incompatible versions fail closed.
 
-Control envelope: `{ "version": 1, "session": UUID-or-null, "payload": { "type": "…", ... } }`. Unknown fields/message types are rejected. No participant-supplied ID is accepted as authority; the connection's server-issued credential determines its identity.
+After admission, the host sends `WebRtcOffer {generation,width,height,fps,sdp}` only in Sharing. The viewer accepts one matching offer, creates a receive-only peer and replies `WebRtcAnswer {generation,sdp}` over the same pinned TLS connection. Both descriptions contain complete gathered candidates and a SHA-256 DTLS fingerprint; no public/trickle signaller is involved. Answers from pending/revoked connections or different generations are rejected.
 
-The frame header is generation:u64, sequence:u64, width:u32, height:u32, FPS:u32 and keyframe:u8, all integers in network order, followed by one encoded VP8 frame. Dimensions are bounded at 1920×1080 and FPS at 30. VP8 support is fixed by protocol 1; alternate codecs require a future capability/version negotiation. No arbitrary source/pipeline command is accepted from a viewer.
+Only a single VP8 video m-line over UDP/TLS/RTP/SAVPF is accepted. Dimensions are bounded at 1920×1080, frame rate at 30, assembled frames at 2 MiB. Send-only/receive-only directions are enforced. Every numeric IPv4 host candidate must match the admitted TLS peer address and bounded UDP ports. Audio, application/data channels, TCP, IPv6, hostname, relay, srflx and alternate-interface candidates are rejected. Required ICE and RTCP feedback remains bidirectional. ICE connectivity checks use STUN messages directly between the admitted LAN peers; no external STUN/TURN server is configured. A lost/reordered/incomplete VP8 frame is discarded; subsequent delta frames wait for a fresh keyframe.
 
 ## Connection phases
 
@@ -18,10 +18,10 @@ The frame header is generation:u64, sequence:u64, width:u32, height:u32, FPS:u32
 | Pinned TLS, pre-join | Summary with null session | Returns active summary; first-message deadline 5 seconds |
 | Intended session selected | Join or Reconnect with exact session ID | Validates name/code/lock/cap/credentials; join deadline 10 seconds |
 | Pending approval | Heartbeat, Leave | No credential or media; pending timeout 120 seconds |
-| Admitted | Heartbeat, Leave | State messages; media only in Sharing and current generation |
+| Admitted | Heartbeat, Leave, one matching WebRtcAnswer | State; authorized WebRtcOffer and DTLS-SRTP only in Sharing/current generation |
 | Revoked/ended | None | Removed/Ended status followed by connection closure |
 
-Server messages: Summary, Pending, Accepted, State, Removed, Ended and structured Error. The client never sends frames. The LAN vocabulary contains no host setup/login/password-change, start-capture, remove-others, or end-session command.
+Server messages: Summary, Pending, Accepted, State, WebRtcOffer, Removed, Ended and structured Error. The client never sends frames. The LAN vocabulary contains no host setup/login/password-change, start-capture, remove-others, or end-session command.
 
 ## Credentials and limits
 
@@ -39,4 +39,6 @@ Allowed transitions: Created→Lobby; Lobby→Sharing; Sharing↔Paused; Sharing
 
 LAN scope is the directly connected selected private/link-local IPv4 subnet excluding network/broadcast/multicast/loopback destinations. Numeric manual entry uses the same policy. Binding/listening never uses `0.0.0.0` or IPv6. Adapter/address changes fail closed and never silently migrate a session.
 
-Trust establishes a host installation identity, not an institution-approved teacher. A person with OS administrator privileges can replace this software/configuration. View-only rules cannot prevent an authorized viewer from recording or independently relaying their screen.
+Trust establishes a host installation identity, not an institution-approved teacher. The owning user can modify per-user installation/data, and an OS administrator can replace software/configuration. View-only rules cannot prevent an authorized viewer from recording or independently relaying their screen.
+
+The mDNS library also uses ephemeral UDP loopback sockets solely to wake its own local polling thread. Those notifications are local IPC, not a LAN service or media channel; administrative commands remain in-process.

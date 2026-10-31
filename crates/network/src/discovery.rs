@@ -39,7 +39,7 @@ impl Discovery {
         let instance = format!("LANCast-{}", s.id.0.simple());
         let host = format!("lancast-{}.local.", s.id.0.simple());
         let mut props = HashMap::new();
-        props.insert("version".to_owned(), "1".to_owned());
+        props.insert("version".to_owned(), "2".to_owned());
         let mut title = s.config.title.clone();
         while title.len() > 160 {
             title.pop();
@@ -72,7 +72,7 @@ impl Discovery {
             match event {
                 ServiceEvent::ServiceResolved(info) => {
                     let state = info.get_property_val_str("state").unwrap_or("");
-                    if info.get_property_val_str("version") != Some("1")
+                    if info.get_property_val_str("version") != Some("2")
                         || !matches!(state, "Lobby" | "Sharing" | "Paused")
                     {
                         continue;

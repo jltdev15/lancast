@@ -1,0 +1,26 @@
+    Checking windows-sys v0.61.2
+    Checking socket2 v0.6.5
+    Checking mio v1.2.4
+    Checking socket-pktinfo v0.4.1
+    Checking if-addrs v0.15.0
+    Checking tokio v1.54.1
+    Checking mdns-sd v0.21.6
+    Checking lancast-storage v0.2.0 (/home/jltdev/Desktop/web-apps/lancast/crates/storage)
+    Checking webrtc-util v0.17.2
+    Checking tokio-util v0.7.20
+    Checking tokio-rustls v0.26.6
+    Checking rtp v0.17.2
+    Checking stun v0.17.2
+    Checking rtcp v0.17.2
+    Checking turn v0.17.2
+    Checking webrtc-srtp v0.17.2
+    Checking webrtc-sctp v0.17.1
+    Checking webrtc-mdns v0.17.2
+    Checking webrtc-ice v0.17.2
+    Checking webrtc-data v0.17.2
+    Checking interceptor v0.17.2
+    Checking webrtc-media v0.17.2
+    Checking dtls v0.17.2
+    Checking webrtc v0.17.1
+    Checking lancast-network v0.2.0 (/home/jltdev/Desktop/web-apps/lancast/crates/network)
+    Finished `dev` profile [unoptimized] target(s) in 23.45s

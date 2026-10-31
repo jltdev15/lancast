@@ -1,8 +1,45 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 mod backend;
 mod ui;
+#[cfg(target_os = "windows")]
+mod windows_runtime;
 use iced::{Subscription, Theme};
 fn main() -> iced::Result {
+    #[cfg(target_os = "windows")]
+    if let Err(e) = windows_runtime::configure() {
+        eprintln!("LANCast runtime: {e:#}");
+        windows_runtime::show_error(&format!(
+            "LANCast could not load its private runtime.\n\n{e:#}"
+        ));
+        std::process::exit(2);
+    }
+    let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == "--version") {
+        println!(
+            "{} {} · protocol {} · {}",
+            lancast_core::APP_NAME,
+            env!("CARGO_PKG_VERSION"),
+            lancast_core::PROTOCOL_VERSION,
+            if cfg!(feature = "viewer-only") {
+                "viewer-only"
+            } else {
+                "host and viewer"
+            }
+        );
+        return Ok(());
+    }
+    if args.iter().any(|a| a == "--diagnose") {
+        let d = lancast_media::diagnostics();
+        println!(
+            "{}",
+            serde_json::json!({"app":lancast_core::APP_NAME,"version":env!("CARGO_PKG_VERSION"),"protocol":lancast_core::PROTOCOL_VERSION,"viewer_only":cfg!(feature="viewer-only"),"capture":d.backend,"missing_elements":d.missing,"media":"WebRTC DTLS-SRTP / VP8","udp_ports":[lancast_network::rtc::MEDIA_PORT_MIN,lancast_network::rtc::MEDIA_PORT_MAX]})
+        );
+        if !d.missing.is_empty() {
+            std::process::exit(2);
+        }
+        return Ok(());
+    }
+
     iced::application(ui::App::new, ui::App::update, ui::App::view)
         .title(lancast_core::APP_NAME)
         .theme(Theme::Dark)

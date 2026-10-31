@@ -21,6 +21,9 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 tokio-rustls = { version = "=0.26.6", default-features = false, features = ["ring", "tls12"] }
 if-addrs = "=0.15.0"
 mdns-sd = "=0.21.6"
+webrtc = "=0.17.1"
+async-trait = "0.1"
+bytes = "1"
 
 socket2 = { version = "0.6", features = ["all"] }
 

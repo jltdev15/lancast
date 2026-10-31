@@ -407,7 +407,7 @@ impl App {
                 })
                 .size(12),
             )
-            .push(text("v0.1.0 · Offline development build").size(11));
+            .push(text("v0.2.0 · LAN development build").size(11));
         let sidebar = container(nav)
             .padding(24)
             .width(226)
@@ -881,7 +881,10 @@ impl App {
             .as_ref()
             .map(ToString::to_string)
             .unwrap_or_else(|| "No adapter selected".into());
-        let mut c=column![text("Settings & diagnostics").size(30),text(format!("LANCast {} · Protocol {} · {}",env!("CARGO_PKG_VERSION"),lancast_core::PROTOCOL_VERSION,if cfg!(feature="viewer-only"){"Viewer-only"}else{"Host & viewer"})),text(format!("Network: {scope}")),text(format!("Discovery: {}",self.state.discovery_status)),text("Transport: TLS 1.3 TCP · Port 47100 · No ICE, STUN, TURN or public relay"),text(format!("Capture: {}",self.state.diagnostics.backend)),text("Codec: VP8 software encoder / decoder · Capture once, encode once, per-viewer TLS"),text(format!("Missing media elements: {}",if self.state.diagnostics.missing.is_empty(){"None detected".into()}else{self.state.diagnostics.missing.join(", ")})),text(format!("Data: {}",self.state.data_dir)),text("A missing frame is cleared after 2 seconds. A stalled connection has an 8-second timeout."),text("Windows and physical multi-device acceptance remain pending. This development build is not a completed offline distribution.").color(Color::from_rgb8(255,194,125))].spacing(14);
+        let mut c=column![text("Settings & diagnostics").size(30),text(format!("LANCast {} · Protocol {} · {}",env!("CARGO_PKG_VERSION"),lancast_core::PROTOCOL_VERSION,if cfg!(feature="viewer-only"){"Viewer-only"}else{"Host & viewer"})),text(format!("Network: {scope}")),text(format!("Discovery: {}",self.state.discovery_status)),text("Signaling: pinned TLS 1.3 TCP 47100 · Media: WebRTC DTLS-SRTP, UDP 49152–49215"),text(format!("Capture: {}",self.state.diagnostics.backend)),text("Codec: negotiated VP8 · Capture once, encode once · Per-viewer encrypted RTP"),text(format!("Missing media elements: {}",if self.state.diagnostics.missing.is_empty(){"None detected".into()}else{self.state.diagnostics.missing.join(", ")})),text(format!("Data: {}",self.state.data_dir)),text("A missing frame is cleared after 2 seconds. A stalled connection has an 8-second timeout."),text("Windows and physical multi-device acceptance remain pending. See the offline installer verification report before deployment.").color(Color::from_rgb8(255,194,125))].spacing(14);
+        if let Some(error) = &self.state.peer_error {
+            c = c.push(text(format!("Latest peer transport error: {error}")));
+        }
         if let (Some(fps), Some(mbps)) = (self.state.encoded_fps, self.state.encoded_mbps) {
             c=c.push(text(format!("Observed media: {fps:.1} encoded frames/s · {mbps:.2} Mbps at this process (not end-to-end latency)")));
         }

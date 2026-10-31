@@ -87,6 +87,7 @@ impl Drop for PortalLease {
 }
 pub struct Capture {
     pipeline: gst::Pipeline,
+    raw_pipeline: gst::Pipeline,
     generation: Arc<AtomicU64>,
     #[cfg(target_os = "linux")]
     portal: Option<PortalLease>,
@@ -168,7 +169,7 @@ impl Capture {
                     .context("No source was selected.")?;
                 let remote = proxy.open_pipe_wire_remote(s, Default::default()).await?;
                 capture = format!(
-                    "pipewiresrc fd={} path={} do-timestamp=true keepalive-time=0 resend-last=false on-disconnect=error",
+                    "pipewiresrc fd={} path={} do-timestamp=true keepalive-time=50 use-bufferpool=false resend-last=false on-disconnect=error",
                     remote.as_raw_fd(),
                     stream.pipe_wire_node_id()
                 );
@@ -203,17 +204,74 @@ impl Capture {
             bail!("This platform is unsupported.");
         }
         let (width, height, fps, bitrate) = quality.dimensions();
+        // Negotiate the native source independently. Passing bounded width/height
+        // ranges upstream through videoscale makes some PipeWire sources fixate
+        // an unbounded pixel aspect ratio and fail before producing a frame.
+        let raw_pipeline = gst::parse::launch(&format!(
+            "{capture} ! videoconvert ! video/x-raw,format=I420 ! appsink name=raw max-buffers=1 drop=true sync=false"
+        ))?.downcast::<gst::Pipeline>()
+            .map_err(|_| anyhow::anyhow!("Source pipeline creation failed."))?;
         let spec = format!(
-            "{capture} ! queue max-size-buffers=1 max-size-bytes=0 max-size-time=0 leaky=downstream ! videoconvert ! videoscale ! videorate drop-only=true ! video/x-raw,format=I420,width=(int)[1,{width}],height=(int)[1,{height}],pixel-aspect-ratio=1/1,framerate={fps}/1 ! vp8enc deadline=1 cpu-used=8 threads=2 lag-in-frames=0 target-bitrate={bitrate} keyframe-max-dist={fps} ! appsink name=encoded sync=false max-buffers=1 drop=true"
+            "appsrc name=capture_input is-live=true format=time block=false max-buffers=1 leaky-type=downstream ! videoscale ! capsfilter name=limits caps=video/x-raw,format=I420,pixel-aspect-ratio=1/1 ! videorate drop-only=false skip-to-first=true max-rate={fps} ! video/x-raw,framerate={fps}/1 ! vp8enc deadline=1 cpu-used=8 threads=2 lag-in-frames=0 target-bitrate={bitrate} keyframe-max-dist={fps} ! appsink name=encoded sync=false max-buffers=1 drop=true"
         );
         let pipeline = gst::parse::launch(&spec)?
             .downcast::<gst::Pipeline>()
             .map_err(|_| anyhow::anyhow!("Capture pipeline creation failed."))?;
+        let input = pipeline
+            .by_name("capture_input")
+            .context("Capture input missing.")?
+            .downcast::<AppSrc>()
+            .map_err(|_| anyhow::anyhow!("Capture input invalid."))?;
+        let limits = pipeline
+            .by_name("limits")
+            .context("Capture size limits missing.")?;
+        let raw_sink = raw_pipeline
+            .by_name("raw")
+            .context("Source output missing.")?
+            .downcast::<AppSink>()
+            .map_err(|_| anyhow::anyhow!("Source output invalid."))?;
+        let mut previous = None;
+        raw_sink.set_callbacks(
+            AppSinkCallbacks::builder()
+                .new_sample(move |sink| {
+                    let sample = sink.pull_sample().map_err(|_| gst::FlowError::Eos)?;
+                    let caps = sample.caps().ok_or(gst::FlowError::Error)?;
+                    let info = VideoInfo::from_caps(caps).map_err(|_| gst::FlowError::Error)?;
+                    let size = (info.width(), info.height());
+                    if size.0 == 0 || size.1 == 0 || size.0 > 16384 || size.1 > 16384 {
+                        return Err(gst::FlowError::Error);
+                    }
+                    if previous != Some(size) {
+                        let (w, h) = fit_dimensions(size.0, size.1, width, height);
+                        limits.set_property(
+                            "caps",
+                            gst::Caps::builder("video/x-raw")
+                                .field("format", "I420")
+                                .field("width", w as i32)
+                                .field("height", h as i32)
+                                .field("pixel-aspect-ratio", gst::Fraction::new(1, 1))
+                                .build(),
+                        );
+                        let mut normalized = caps.to_owned();
+                        normalized
+                            .make_mut()
+                            .structure_mut(0)
+                            .ok_or(gst::FlowError::Error)?
+                            .set("pixel-aspect-ratio", gst::Fraction::new(1, 1));
+                        input.set_caps(Some(&normalized));
+                        previous = Some(size);
+                    }
+                    input.push_buffer(sample.buffer().ok_or(gst::FlowError::Error)?.to_owned())
+                })
+                .build(),
+        );
         let sink = pipeline
             .by_name("encoded")
             .context("Encoder output missing.")?
             .downcast::<AppSink>()
             .map_err(|_| anyhow::anyhow!("Encoder output is invalid."))?;
+        let mut first_frame = output.subscribe();
+        first_frame.borrow_and_update();
         let seq = AtomicU64::new(0);
         let gate = Arc::new(AtomicU64::new(generation));
         let cb_gate = gate.clone();
@@ -252,40 +310,70 @@ impl Capture {
                 })
                 .build(),
         );
-        pipeline
-            .set_state(gst::State::Playing)
-            .context("The screen capture pipeline could not start.")?;
-        Ok(Self {
+        let capture = Self {
             pipeline,
+            raw_pipeline,
             generation: gate,
             #[cfg(target_os = "linux")]
             portal,
             #[cfg(target_os = "linux")]
             _fd: fd,
-        })
+        };
+        capture
+            .pipeline
+            .set_state(gst::State::Playing)
+            .context("The screen encoder could not start.")?;
+        capture
+            .raw_pipeline
+            .set_state(gst::State::Playing)
+            .context("The screen source could not start.")?;
+        let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(10);
+        loop {
+            if let Some(error) = capture.error() {
+                anyhow::bail!("{error}");
+            }
+            if tokio::time::Instant::now() > deadline {
+                anyhow::bail!(
+                    "The selected source produced no video frames. Check capture permission and the PipeWire runtime."
+                );
+            }
+            tokio::select! {value=first_frame.changed()=>{value?;if first_frame.borrow().is_some(){return Ok(capture);}},_=tokio::time::sleep(std::time::Duration::from_millis(50))=>{}}
+        }
     }
     pub fn pause(&self) -> Result<()> {
         self.generation.store(0, Ordering::Release);
+        self.raw_pipeline.set_state(gst::State::Null)?;
         self.pipeline.set_state(gst::State::Null)?;
         Ok(())
     }
     pub fn resume(&self, generation: u64) -> Result<()> {
+        self.raw_pipeline.set_state(gst::State::Null)?;
         self.pipeline.set_state(gst::State::Null)?;
         self.generation.store(generation, Ordering::Release);
         self.pipeline.set_state(gst::State::Playing)?;
+        self.raw_pipeline.set_state(gst::State::Playing)?;
         Ok(())
     }
     pub fn error(&self) -> Option<String> {
-        self.pipeline
-            .bus()
-            .and_then(|b| b.pop_filtered(&[gst::MessageType::Error, gst::MessageType::Eos]))
+        [&self.raw_pipeline, &self.pipeline]
+            .iter()
+            .find_map(|p| {
+                p.bus()
+                    .and_then(|b| b.pop_filtered(&[gst::MessageType::Error, gst::MessageType::Eos]))
+            })
             .map(|m| match m.view() {
-                gst::MessageView::Error(e) => format!("Screen source unavailable: {}", e.error()),
+                gst::MessageView::Error(e) => format!(
+                    "Screen source unavailable: {} ({})",
+                    e.error(),
+                    e.debug().as_deref().unwrap_or("no backend detail")
+                ),
                 _ => "The screen source closed. Select a source to share again.".into(),
             })
     }
+    #[cfg_attr(not(target_os = "linux"), allow(unused_mut))]
     pub async fn stop(mut self) {
         self.generation.store(0, Ordering::Release);
+        let _ = self.raw_pipeline.set_state(gst::State::Null);
         let _ = self.pipeline.set_state(gst::State::Null);
         #[cfg(target_os = "linux")]
         if let Some(s) = self.portal.take() {
@@ -296,6 +384,7 @@ impl Capture {
 impl Drop for Capture {
     fn drop(&mut self) {
         self.generation.store(0, Ordering::Release);
+        let _ = self.raw_pipeline.set_state(gst::State::Null);
         let _ = self.pipeline.set_state(gst::State::Null);
         #[cfg(target_os = "linux")]
         if let Some(s) = self.portal.take()
@@ -306,6 +395,15 @@ impl Drop for Capture {
             });
         }
     }
+}
+fn fit_dimensions(w: u32, h: u32, max_w: u32, max_h: u32) -> (u32, u32) {
+    let scale = (max_w as f64 / w as f64)
+        .min(max_h as f64 / h as f64)
+        .min(1.0);
+    (
+        ((w as f64 * scale).floor() as u32).max(1),
+        ((h as f64 * scale).floor() as u32).max(1),
+    )
 }
 pub struct Decoder {
     pipeline: gst::Pipeline,
@@ -432,7 +530,48 @@ pub async fn screen_locked() -> Option<bool> {
     }
     None
 }
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "windows")]
+pub async fn screen_locked() -> Option<bool> {
+    use windows_sys::Win32::System::StationsAndDesktops::{
+        CloseDesktop, DESKTOP_READOBJECTS, GetUserObjectInformationW, OpenInputDesktop, UOI_NAME,
+    };
+    // A locked/secure desktop normally denies access. Fail closed and require
+    // explicit source selection again, including when UAC opens a secure desktop.
+    unsafe {
+        let desktop = OpenInputDesktop(0, 0, DESKTOP_READOBJECTS);
+        if desktop.is_null() {
+            return Some(true);
+        }
+        let mut name = [0u16; 256];
+        let mut needed = 0;
+        let ok = GetUserObjectInformationW(
+            desktop,
+            UOI_NAME,
+            name.as_mut_ptr().cast(),
+            512,
+            &mut needed,
+        );
+        CloseDesktop(desktop);
+        if ok == 0 {
+            return Some(true);
+        }
+        let len = name.iter().position(|c| *c == 0).unwrap_or(name.len());
+        Some(!String::from_utf16_lossy(&name[..len]).eq_ignore_ascii_case("default"))
+    }
+}
+#[cfg(not(any(target_os = "linux", target_os = "windows")))]
 pub async fn screen_locked() -> Option<bool> {
     None
+}
+
+#[cfg(test)]
+mod scaling_tests {
+    use super::fit_dimensions;
+    #[test]
+    fn preserve_aspect_and_never_upscale() {
+        assert_eq!(fit_dimensions(1920, 1080, 1280, 720), (1280, 720));
+        assert_eq!(fit_dimensions(1280, 800, 1280, 720), (1152, 720));
+        assert_eq!(fit_dimensions(1200, 2400, 1280, 720), (360, 720));
+        assert_eq!(fit_dimensions(640, 480, 1280, 720), (640, 480));
+    }
 }

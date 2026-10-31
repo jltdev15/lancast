@@ -22,6 +22,7 @@ pub struct ClientStatus {
     pub state: MediaState,
     pub generation: u64,
     pub admitted: bool,
+    pub media_received: bool,
     pub finished: bool,
     pub summary: Option<SessionSummary>,
 }
@@ -32,6 +33,7 @@ impl Default for ClientStatus {
             state: MediaState::Lobby,
             generation: 0,
             admitted: false,
+            media_received: false,
             finished: false,
             summary: None,
         }
@@ -69,6 +71,10 @@ impl ClientHandle {
                 if *cancel.borrow() {
                     break;
                 }
+                status_tx.send_modify(|s| {
+                    s.media_received = false;
+                    s.admitted = false;
+                });
                 let result = run(
                     &scope,
                     address,
@@ -85,7 +91,7 @@ impl ClientHandle {
                 match result {
                     Ok(()) => break,
                     Err(e) => {
-                        if status_tx.borrow().admitted {
+                        if status_tx.borrow().media_received {
                             lost_at = Some(Instant::now());
                             backoff = 1;
                         }
@@ -150,7 +156,7 @@ async fn run(
 ) -> Result<()> {
     let stream = identity::connect(scope, address, pin.into()).await?;
     let (r, mut w) = tokio::io::split(stream);
-    let mut reader = wire::Reader::new(r, true);
+    let mut reader = wire::Reader::new(r, false);
     send(&mut w, None, ClientMessage::Summary {}).await?;
     let packet = timeout(Duration::from_secs(5), reader.next()).await??;
     let Packet::Control(bytes) = packet else {
@@ -196,10 +202,13 @@ async fn run(
     let mut admitted = false;
     let mut state = MediaState::Lobby;
     let mut generation = 0;
+    let mut media: Option<crate::rtc::Peer> = None;
     loop {
         tokio::select! {biased;
                     _=cancel.changed()=>{let _=send(&mut w,Some(sid),ClientMessage::Leave {}).await;return Ok(());},
-                    _=tick.tick()=>{if seen.elapsed()>Duration::from_secs(8)||!crate::still_present(scope){bail!("Host heartbeat or selected LAN adapter was lost.");}send(&mut w,Some(sid),ClientMessage::Heartbeat {}).await?;},
+                    _=tick.tick()=>{if frames.borrow().is_some(){status.send_modify(|s|s.media_received=true);}
+        if media.as_ref().is_some_and(|p|p.failed()){bail!("WebRTC failed. Check the selected LAN’s UDP firewall path.");}
+        if seen.elapsed()>Duration::from_secs(8)||!crate::still_present(scope){bail!("Host heartbeat or selected LAN adapter was lost.");}send(&mut w,Some(sid),ClientMessage::Heartbeat {}).await?;},
                     value=reader.next()=>{
                         let packet=value?;seen=Instant::now();match packet {
                             Packet::Control(b)=>{
@@ -208,8 +217,14 @@ async fn run(
                                     ServerMessage::Pending {}=>{status.send_modify(|s|s.message="Approval pending. The host will admit or reject your request.".into());},
                                     ServerMessage::Accepted{credential:c}=>{*credential=Some(c);admitted=true;status.send_modify(|s|{s.admitted=true;s.message="Admitted. Waiting for the host to share…".into();});},
                                     ServerMessage::State{state:next,generation:gen_value,locked:_}=>{
-                                        state=next;generation=gen_value;if next!=MediaState::Sharing {frames.send_replace(None);}
+                                        if next!=MediaState::Sharing||gen_value!=generation {media=None;frames.send_replace(None);}state=next;generation=gen_value;
                                         status.send_modify(|s|{s.state=next;s.generation=gen_value;s.admitted=admitted;s.message=if !admitted {"Approval pending. Waiting for the host to admit you."} else {match next {MediaState::Sharing=>"Live screen · view only",MediaState::Paused=>"Sharing paused",MediaState::Lobby|MediaState::Created=>"Waiting for the host to share",MediaState::Ended=>"Session ended"}}.into();});
+                                    },
+                                    ServerMessage::WebRtcOffer{generation:offer_generation,width,height,fps,sdp}=>{
+                                        if !admitted||state!=MediaState::Sharing||generation!=offer_generation||media.is_some(){bail!("Unapproved or unexpected WebRTC offer.");}
+                                        let format=crate::rtc::Format{generation:offer_generation,width,height,fps};
+                                        let(peer,answer)=crate::rtc::Peer::receiver(scope,*address.ip(),format,sdp,frames.clone()).await?;
+                                        send(&mut w,Some(sid),ClientMessage::WebRtcAnswer{generation:offer_generation,sdp:answer}).await?;media=Some(peer);
                                     },
                                     ServerMessage::Removed {}=>{*credential=None;frames.send_replace(None);status.send_modify(|s|{s.message="The host denied admission or removed you.".into();s.finished=true;s.admitted=false;s.state=MediaState::Ended;});return Ok(());},
                                     ServerMessage::Ended {}=>{*credential=None;frames.send_replace(None);status.send_modify(|s|{s.message="The host ended this session.".into();s.finished=true;s.admitted=false;s.state=MediaState::Ended;});return Ok(());},
@@ -217,8 +232,7 @@ async fn run(
                                     _=>bail!("Unexpected host message.")
                                 }
                             },
-                            Packet::Frame(f)=>{if !admitted {bail!("Media was received before admission.");}
-        if state==MediaState::Sharing&&f.generation==generation {frames.send_replace(Some(f));}}
+                            Packet::Frame(_)=>bail!("Media over the signaling channel is forbidden; use WebRTC."),
                         }
                     }
                 }
