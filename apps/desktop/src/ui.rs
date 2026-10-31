@@ -407,10 +407,20 @@ impl App {
         }
 
         let mut nav = column![
-            text("LANCast")
-                .size(28)
-                .color(Color::from_rgb8(122, 191, 255)),
-            text("LOCAL SCREEN SHARING").size(11),
+            row![
+                image(crate::branding::image()).width(38).height(38),
+                text(lancast_core::APP_NAME)
+                    .size(27)
+                    .color(crate::branding::accent())
+            ]
+            .spacing(10)
+            .align_y(alignment::Vertical::Center),
+            text(if cfg!(feature = "viewer-only") {
+                "VIEWER · VIEW ONLY"
+            } else {
+                "LOCAL SCREEN SHARING"
+            })
+            .size(11),
             space().height(28),
             nav_button("Welcome", Page::Welcome, self.page),
             nav_button("Join a session", Page::Browse, self.page)

@@ -1,6 +1,8 @@
 //! Captures only LANCast's own test window for layout inspection.
 #[path = "../src/backend.rs"]
 mod backend;
+#[path = "../src/branding.rs"]
+mod branding;
 #[path = "../src/ui.rs"]
 mod ui;
 use iced::{Element, Task};
@@ -65,9 +67,13 @@ impl Probe {
 }
 fn main() -> iced::Result {
     iced::application(Probe::new, Probe::update, Probe::view)
-        .title("LANCast · UI verification")
+        .title(|_: &Probe| format!("{} · UI verification", branding::display_name()))
+        .settings(iced::Settings {
+            id: Some(branding::APP_ID.into()),
+            ..Default::default()
+        })
         .theme(iced::Theme::Dark)
-        .window_size((1180.0, 780.0))
+        .window(branding::window_settings())
         .subscription(|_| {
             iced::Subscription::batch([
                 iced::time::every(Duration::from_millis(50)).map(|_| Msg::Tick),

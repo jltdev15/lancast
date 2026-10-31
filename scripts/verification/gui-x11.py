@@ -30,7 +30,7 @@ assert Path(f'/proc/{a.pid}/exe').resolve().name == 'lancast', 'Refusing a non-L
 tree = subprocess.check_output(['xwininfo', '-root', '-tree'], text=True)
 window = None
 for line in tree.splitlines():
-    match = re.match(r'\s*(0x[\da-f]+) "LANCast"', line)
+    match = re.match(r'\s*(0x[\da-f]+) "LANCast(?: Viewer)?"', line)
     if match:
         prop = subprocess.check_output(['xprop', '-id', match[1], '_NET_WM_PID'], text=True)
         if re.search(r'=\s*' + str(a.pid) + r'\s*$', prop):

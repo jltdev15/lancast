@@ -12,6 +12,13 @@ Unicode True
 !ifndef APP_VERSION
   !error "Define APP_VERSION from the compiled application's Cargo version"
 !endif
+!ifndef APP_DISPLAY_NAME
+  !define APP_DISPLAY_NAME "LANCast"
+!endif
+!define MUI_ICON "${PAYLOAD}/lancast.ico"
+!define MUI_UNICON "${PAYLOAD}/lancast.ico"
+Icon "${PAYLOAD}/lancast.ico"
+UninstallIcon "${PAYLOAD}/lancast.ico"
 Name "LANCast (${ROLE})"
 OutFile "${OUTPUT}"
 InstallDir "$LOCALAPPDATA\Programs\LANCast"
@@ -37,14 +44,19 @@ Section
   RMDir /r "$INSTDIR\docs"
   SetOutPath "$INSTDIR"
   File /r "${PAYLOAD}/*"
-  CreateShortcut "$SMPROGRAMS\LANCast.lnk" "$INSTDIR\lancast.cmd"
+  Delete "$SMPROGRAMS\LANCast.lnk"
+  Delete "$SMPROGRAMS\LANCast Viewer.lnk"
+  CreateShortcut "$SMPROGRAMS\${APP_DISPLAY_NAME}.lnk" "$INSTDIR\lancast.cmd" "" "$INSTDIR\lancast.ico" 0
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LANCast" "DisplayName" "LANCast (${ROLE})"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LANCast" "DisplayVersion" "${APP_VERSION}"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LANCast" "DisplayIcon" "$INSTDIR\lancast.ico"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LANCast" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd
 Section "Uninstall"
   Delete "$SMPROGRAMS\LANCast.lnk"
+  Delete "$SMPROGRAMS\LANCast Viewer.lnk"
+  Delete "$INSTDIR\lancast.ico"
   Delete "$INSTDIR\lancast.exe"
   Delete "$INSTDIR\lancast.cmd"
   Delete "$INSTDIR\LICENSE.txt"

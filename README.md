@@ -2,9 +2,9 @@
 
 A native Rust + iced application for view-only screen sharing on a selected private LAN. Hosts authenticate locally, open a lobby, approve named viewers, preview a source, and explicitly start broadcasting. The app has no internet account, remote input, microphone, camera, recording, file transfer, telemetry or update service.
 
-**Status: working development build, not a completed cross-platform MVP.** Ubuntu 0.2.3 is installed on the development desktop and fixes paused permission-revocation cleanup. See the [physical Ubuntu resilience results and limits](docs/UBUNTU_RESILIENCE.md). The earlier installed-app GUI walkthrough, real X11/Wayland → VP8 → LAN-only WebRTC → iced runs, and disconnected installation/upgrade/repair checks are recorded in the [Ubuntu walkthrough](docs/GUI_WALKTHROUGH.md) and [verification reports](docs/UBUNTU_VERIFICATION.md). The user has also confirmed Ubuntu 0.2.3 → Windows viewer-only 0.2.4 playback. Broader Windows/mixed-OS acceptance, physical lab capacity and the other [release gates](docs/LIMITATIONS.md) remain pending.
+**Status: working development build, not a completed cross-platform MVP.** Ubuntu 0.2.5 is installed on the development desktop with role-specific branding and corrected desktop/window identity. It retains the paused permission-revocation cleanup from 0.2.3. See the [branding checks](docs/BRANDING.md) and [physical Ubuntu resilience results and limits](docs/UBUNTU_RESILIENCE.md). The earlier installed-app GUI walkthrough, real X11/Wayland → VP8 → LAN-only WebRTC → iced runs, and disconnected installation/upgrade/repair checks are recorded in the [Ubuntu walkthrough](docs/GUI_WALKTHROUGH.md) and [verification reports](docs/UBUNTU_VERIFICATION.md). The user has also confirmed Ubuntu 0.2.3 → Windows viewer-only 0.2.4 playback. Broader Windows/mixed-OS acceptance, physical lab capacity and the other [release gates](docs/LIMITATIONS.md) remain pending.
 
-![Native welcome window from development version 0.2.0](docs/verification/welcome.png)
+![Native Ubuntu welcome window, version 0.2.5](docs/verification/v0.2.5/welcome-host.png)
 
 ## Run the built development version
 
@@ -19,7 +19,7 @@ For a source build, `cargo run --release --locked -p lancast` selects and runs t
 
 Use `--data-dir /absolute/path` only for an intentionally separate installation/test profile. Two processes cannot use the same data directory. A second viewer process must have its own directory.
 
-The complete Ubuntu 26.04 amd64 offline bundle is in `dist/LANCast-0.2.3-Ubuntu26.04-amd64-offline.tar.gz`. Extract it on a compatible Ubuntu GNOME desktop, then run:
+The complete Ubuntu 26.04 amd64 offline bundle is in `dist/LANCast-0.2.5-Ubuntu26.04-amd64-offline.tar.gz`. Extract it on a compatible Ubuntu GNOME desktop, then run:
 
 ```bash
 sudo ./install.sh host
@@ -31,7 +31,7 @@ The bundle supplies both app profiles and 472 matching, SHA-256-verified Ubuntu 
 
 Ubuntu 0.2.3 fixes permission revocation while sharing is paused and adds physical Ubuntu revocation, system-lock and suspend/resume checks. See the [resilience report and its limits](docs/UBUNTU_RESILIENCE.md). Ubuntu 0.2.2 added desktop-friendly offline dependency selection, hexadecimal X11 IDs, responsive controls, complete image clearing and local history timestamps. Ubuntu 0.2.1 fixed X11 window-close crashes and join-denial message timing. The historical Windows 0.2.0 artifacts remain available.
 
-The Windows 0.2.4 viewer-only installer fixes a confirmed ICE adapter-name mismatch that caused the first physical viewer test to reconnect during video setup. It works with the protocol-2 Ubuntu 0.2.3 host without a host upgrade; the user confirmed playback working on the Windows laptop. See [the fix and update instructions](docs/WINDOWS_VIEWER_FIX.md). The Windows host-and-viewer installer remains 0.2.0. All project installers are **unsigned**.
+The Windows 0.2.5 installers add distinct host/viewer executable, setup and shortcut icons. The viewer retains the confirmed 0.2.4 ICE adapter-name fix and protocol-2 compatibility; the user confirmed playback with 0.2.4 on the Windows laptop. See [the fix and update instructions](docs/WINDOWS_VIEWER_FIX.md). Native Windows 0.2.5 branding and Windows hosting acceptance remain pending. All project installers are **unsigned**. [SVG, PNG, ICO and logo assets](assets/branding/README.md) are supplied separately.
 
 ## Build
 

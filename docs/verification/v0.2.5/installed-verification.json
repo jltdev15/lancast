@@ -1,0 +1,13 @@
+{
+  "package_changes": {
+    "lancast": [
+      "0.2.3~dev1",
+      "0.2.5~dev1"
+    ]
+  },
+  "manual_flags_unchanged": true,
+  "existing_profile_unchanged": true,
+  "installed_binary_matches_package": true,
+  "installed_launcher_and_icon_match": true,
+  "icon_cache_trigger_processed": true
+}

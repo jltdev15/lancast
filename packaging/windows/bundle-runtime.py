@@ -69,6 +69,7 @@ parser = argparse.ArgumentParser()
 for option in ('gstreamer', 'binary', 'notices', 'output'):
     parser.add_argument('--' + option, type=pathlib.Path, required=True)
 parser.add_argument('--crt', type=pathlib.Path, help='Authorized app-local MSVC redistributable DLL directory')
+parser.add_argument('--viewer-only', action='store_true', help='Use the restricted viewer branding')
 args = parser.parse_args()
 prefix, output = args.gstreamer.resolve(), args.output.resolve()
 if output.exists():
@@ -80,6 +81,8 @@ binary.parent.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(args.binary, binary)
 shutil.copyfile(project / 'packaging/windows/lancast.cmd', output / 'lancast.cmd')
 shutil.copyfile(project / 'LICENSE', output / 'LICENSE.txt')
+icon_name = 'lancast-viewer' if args.viewer_only else 'lancast'
+shutil.copyfile(project / f'assets/branding/{icon_name}.ico', output / 'lancast.ico')
 shutil.copytree(project / 'docs', output / 'docs')
 shutil.copytree(args.notices, output / 'licenses')
 runtime_notices = prefix / 'share/licenses'
@@ -116,6 +119,7 @@ while pending:
             raise SystemExit(f'Missing non-system dependency {dll} imported by {path}')
 files = sorted(p for p in output.rglob('*') if p.is_file())
 manifest = {'architecture': 'x86_64-pc-windows-msvc', 'plugins': plugins,
+            'profile': 'viewer-only' if args.viewer_only else 'host-and-viewer', 'icon': icon_name,
             'bundled_dlls': sorted(copied), 'windows_system_imports': sorted(system),
             'files': {p.relative_to(output).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}}
 (output / 'runtime-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')

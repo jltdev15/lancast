@@ -1,0 +1,34 @@
+[
+  {
+    "profile": "host",
+    "desktop_id": "org.lancast.LANCast",
+    "png_sizes": [
+      16,
+      24,
+      32,
+      48,
+      64,
+      128,
+      256,
+      512
+    ],
+    "package": "lancast_0.2.5~dev1_amd64.deb",
+    "sha256": "b648ee545f01793bf321eb1470e571ba853b184e212cd48186fbf66e92f98c4a"
+  },
+  {
+    "profile": "viewer",
+    "desktop_id": "org.lancast.LANCast.Viewer",
+    "png_sizes": [
+      16,
+      24,
+      32,
+      48,
+      64,
+      128,
+      256,
+      512
+    ],
+    "package": "lancast-viewer_0.2.5~dev1_amd64.deb",
+    "sha256": "15080a3b09282dc546813c2d5a459248204a89e8f2ff5c8fa599a8c75ad0e2c3"
+  }
+]

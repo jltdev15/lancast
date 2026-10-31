@@ -1,5 +1,6 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 mod backend;
+mod branding;
 mod ui;
 #[cfg(target_os = "windows")]
 mod windows_runtime;
@@ -41,10 +42,13 @@ fn main() -> iced::Result {
     }
 
     iced::application(ui::App::new, ui::App::update, ui::App::view)
-        .title(lancast_core::APP_NAME)
+        .title(|_: &ui::App| branding::display_name())
+        .settings(iced::Settings {
+            id: Some(branding::APP_ID.into()),
+            ..Default::default()
+        })
         .theme(Theme::Dark)
-        .window_size((1180.0, 780.0))
-        .exit_on_close_request(false)
+        .window(branding::window_settings())
         .subscription(|_: &ui::App| {
             Subscription::batch([
                 iced::time::every(std::time::Duration::from_millis(50)).map(|_| ui::Message::Tick),

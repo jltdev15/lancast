@@ -1,6 +1,6 @@
 # Windows x64 offline packages
 
-The 0.2.4 viewer-only installer fixes the Windows ICE adapter-name mismatch found by the first physical viewer test. See [the reconnect fix report](../../docs/WINDOWS_VIEWER_FIX.md). It is protocol-2 compatible with the installed Ubuntu 0.2.3 host. The older host-and-viewer Windows installer remains 0.2.0; the user confirmed playback with the replacement viewer on a separate Windows laptop. This is a functional playback check; broader native Windows acceptance remains pending.
+The 0.2.5 installers add role-specific executable, setup, uninstall and shortcut icons. They retain the 0.2.4 viewer ICE adapter-name fix. See [the reconnect fix report](../../docs/WINDOWS_VIEWER_FIX.md) and [branding checks](../../docs/BRANDING.md). The user confirmed playback using Ubuntu 0.2.3 and Windows viewer 0.2.4 on a separate laptop. Protocol 2 is unchanged; native Windows 0.2.5 appearance and broader native acceptance remain pending.
 
 The native application uses MSVC, GStreamer MSVC x64 and Windows Graphics Capture
 through `d3d11screencapturesrc`. Monitor capture is exposed; application-window
@@ -24,7 +24,8 @@ Launch the GUI as a normal user. Upgrade replaces the private runtime so obsolet
 plugins cannot survive. Close the app first. Normal uninstall preserves per-user
 identity/settings/history; deliberate data removal is documented in the admin guide.
 
-For a native build, install Rust MSVC 1.99.1, a C/C++ build toolchain, Python, NSIS
+For a native build, install Rust MSVC 1.99.1, a C/C++ build toolchain including
+the Windows SDK resource compiler (`rc.exe`), Python, NSIS
 and the verified official GStreamer 1.26.11 MSVC runtime/development MSI pair.
 Build-time dependency downloads are separate from offline installation/runtime.
 Stage authorized app-local x64 Microsoft CRT redist DLLs and their license terms;

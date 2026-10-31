@@ -1,0 +1,14 @@
+{
+  "version": "0.2.5",
+  "protocol": 2,
+  "native_ubuntu_wayland_app_ids": {
+    "host": "org.lancast.LANCast",
+    "viewer": "org.lancast.LANCast.Viewer"
+  },
+  "own_window_visual_check": "Both role icons and sidebars checked; temporary profiles; no screen sharing.",
+  "linux_host_and_viewer_clippy": "passed, all targets",
+  "linux_host_and_viewer_release": "passed offline locked",
+  "windows_host_and_viewer_release": "MSVC cross build passed offline locked",
+  "windows_native_025_acceptance": "pending; 0.2.4 viewer playback user-confirmed previously",
+  "checks_scope": "branding, window identity and packaging; no new capture/network/lock acceptance claimed"
+}

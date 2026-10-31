@@ -4,7 +4,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 binary="${1:?Usage: build-deb.sh /absolute/path/to/binary host|viewer}"
 role="${2:?Specify host or viewer}"
-case "$role" in host) package=lancast; description='LANCast local screen sharing (host and viewer)';; viewer) package=lancast-viewer; description='LANCast local screen sharing (viewer-only build)';; *) exit 2;; esac
+case "$role" in host) package=lancast; description='LANCast local screen sharing (host and viewer)'; desktop_id=org.lancast.LANCast; icon=lancast; display_name=LANCast;; viewer) package=lancast-viewer; description='LANCast local screen sharing (viewer-only build)'; desktop_id=org.lancast.LANCast.Viewer; icon=lancast-viewer; display_name='LANCast Viewer';; *) exit 2;; esac
 app_version="$(python3 -c 'import sys,tomllib; print(tomllib.load(open(sys.argv[1],"rb"))["workspace"]["package"]["version"])' "$root/Cargo.toml")"
 version="$app_version~dev1"
 expected_role='host and viewer'
@@ -16,7 +16,11 @@ stage="$root/.build/package-$role"
 rm -rf "$stage"
 mkdir -p "$stage/DEBIAN" "$stage/usr/bin" "$stage/usr/share/applications" "$stage/usr/share/icons/hicolor/scalable/apps" "$stage/usr/share/doc/$package" "$root/dist"
 install -m755 "$binary" "$stage/usr/bin/lancast"
-install -m644 "$root/assets/lancast.svg" "$stage/usr/share/icons/hicolor/scalable/apps/org.lancast.LANCast.svg"
+install -m644 "$root/assets/branding/$icon.svg" "$stage/usr/share/icons/hicolor/scalable/apps/$desktop_id.svg"
+for size in 16 24 32 48 64 128 256 512; do
+  mkdir -p "$stage/usr/share/icons/hicolor/${size}x${size}/apps"
+  install -m644 "$root/assets/branding/$icon-$size.png" "$stage/usr/share/icons/hicolor/${size}x${size}/apps/$desktop_id.png"
+done
 install -m644 "$root/README.md" "$root/LICENSE" "$stage/usr/share/doc/$package/"
 cat > "$stage/DEBIAN/control" <<CONTROL
 Package: $package
@@ -32,13 +36,14 @@ Description: $description
  encrypted, interface-scoped LAN connections. Offline runtime dependencies are supplied in the separate offline installer.
  Built and checked on Ubuntu 26.04 amd64; other distributions are unverified.
 CONTROL
-cat > "$stage/usr/share/applications/org.lancast.LANCast.desktop" <<DESKTOP
+cat > "$stage/usr/share/applications/$desktop_id.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=LANCast
+Name=$display_name
 Comment=Share a screen on your local network
 Exec=lancast
-Icon=org.lancast.LANCast
+Icon=$desktop_id
+StartupWMClass=$desktop_id
 Terminal=false
 Categories=Network;Education;
 StartupNotify=true

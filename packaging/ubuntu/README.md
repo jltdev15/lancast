@@ -16,7 +16,7 @@ Build-time staging needs internet and a matching Ubuntu APT configuration:
 ```bash
 python3 packaging/ubuntu/stage-offline.py --help
 # Resolve against an empty status plus the official Ubuntu Base baseline.
-python3 packaging/ubuntu/stage-offline.py --app dist/lancast_0.2.2~dev1_amd64.deb \
+python3 packaging/ubuntu/stage-offline.py --app dist/lancast_0.2.5~dev1_amd64.deb \
   --baseline-status /path/to/base/var/lib/dpkg/status --output .build/offline-ubuntu
 cargo build --release --locked -p lancast
 cp target/release/lancast .build/lancast-host
@@ -25,8 +25,8 @@ cp target/release/lancast .build/lancast-viewer
 packaging/ubuntu/build-deb.sh "$PWD/.build/lancast-host" host
 packaging/ubuntu/build-deb.sh "$PWD/.build/lancast-viewer" viewer
 python3 packaging/ubuntu/make-offline.py --cache .build/offline-ubuntu \
-  --host dist/lancast_0.2.2~dev1_amd64.deb \
-  --viewer dist/lancast-viewer_0.2.2~dev1_amd64.deb --output dist
+  --host dist/lancast_0.2.5~dev1_amd64.deb \
+  --viewer dist/lancast-viewer_0.2.5~dev1_amd64.deb --output dist
 ```
 
 The workspace-local toolchain uses `source scripts/env.sh` and
