@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Assemble a verified dependency cache and separately compiled app profiles."""
-import argparse,hashlib,json,os,pathlib,shutil,subprocess,tarfile,tempfile,uuid
+import argparse,hashlib,json,os,pathlib,shutil,subprocess,tarfile,tempfile,tomllib,uuid
 p=argparse.ArgumentParser();p.add_argument('--cache',type=pathlib.Path,required=True);p.add_argument('--host',type=pathlib.Path,required=True);p.add_argument('--viewer',type=pathlib.Path,required=True);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
 project=pathlib.Path(__file__).resolve().parents[2];a.output.mkdir(parents=True,exist_ok=True)
+version=tomllib.loads((project/'Cargo.toml').read_text())['workspace']['package']['version']
 for package, expected in [(a.host,'lancast'),(a.viewer,'lancast-viewer')]:
  actual=subprocess.check_output(['dpkg-deb','-f',str(package),'Package'],text=True).strip()
  if actual!=expected:raise ValueError(f'Expected {expected}, got {actual}')
+ if subprocess.check_output(['dpkg-deb','-f',str(package),'Version'],text=True).strip()!=version+'~dev1':raise ValueError('Package/source version mismatch')
+ if subprocess.check_output(['dpkg-deb','-f',str(package),'Architecture'],text=True).strip()!='amd64':raise ValueError('Unsupported package architecture')
 # Keep completed payloads immutable: a running installer/test may hold a bind
 # mount of an earlier stage. Replacing files there would break its local cache.
 (project/'.build').mkdir(exist_ok=True)
@@ -22,7 +25,7 @@ shutil.copytree(project/'docs',stage/'docs');shutil.copy(project/'README.md',sta
 subprocess.run(['python3',str(project/'packaging/collect-rust-notices.py'),str(stage/'third-party')],check=True)
 (stage/'OFFLINE-INSTALL.txt').write_text('LANCast offline installer — Ubuntu 26.04 amd64 GNOME desktop\n\nRun: sudo ./install.sh host\nOr:  sudo ./install.sh viewer\n\nAll runtime dependencies and both app profiles are supplied locally. The installer verifies SHA-256 hashes, has no configured APT sources and uses --no-download. An existing compatible Ubuntu desktop session is required for capture and display; this is not an operating system installer. Profile changes require explicitly uninstalling the conflicting profile first. No firewall rules or user data are removed.\n\nThe app and bundle are unsigned. SHA256SUMS detects damaged/mismatched files; obtain the bundle through a trusted channel. Runtime copyright/license notices are installed with each Ubuntu package under /usr/share/doc. Ubuntu package sources are identified by the dependency manifest; see https://archive.ubuntu.com/ubuntu/ for corresponding distribution sources.\n')
 files=sorted(p for p in stage.rglob('*') if p.is_file());(stage/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(stage).as_posix()+'\n' for p in files))
-archive=a.output/'LANCast-0.2.0-Ubuntu26.04-amd64-offline.tar.gz'
+archive=a.output/f'LANCast-{version}-Ubuntu26.04-amd64-offline.tar.gz'
 with tempfile.NamedTemporaryFile(dir=a.output,prefix=archive.name+'.',suffix='.partial',delete=False) as f:
  temporary=pathlib.Path(f.name)
  with tarfile.open(fileobj=f,mode='w:gz',compresslevel=1) as t:t.add(stage,arcname='LANCast-offline')

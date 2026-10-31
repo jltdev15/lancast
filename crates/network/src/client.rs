@@ -13,7 +13,7 @@ use std::{
 use tokio::{
     sync::watch,
     task::JoinHandle,
-    time::{interval, sleep, timeout},
+    time::{interval_at, sleep, timeout},
 };
 
 #[derive(Debug, Clone)]
@@ -206,7 +206,12 @@ async fn run(
         )
         .await?;
     }
-    let mut tick = interval(Duration::from_secs(2));
+    // Allow the join outcome to arrive before sending the first heartbeat. An
+    // immediate tick can turn a useful denial into BrokenPipe as the host closes.
+    let mut tick = interval_at(
+        tokio::time::Instant::now() + Duration::from_secs(2),
+        Duration::from_secs(2),
+    );
     let mut seen = Instant::now();
     let mut admitted = false;
     let mut state = MediaState::Lobby;

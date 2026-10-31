@@ -9,6 +9,9 @@ Unicode True
 !ifndef ROLE
   !define ROLE "host and viewer"
 !endif
+!ifndef APP_VERSION
+  !error "Define APP_VERSION from the compiled application's Cargo version"
+!endif
 Name "LANCast (${ROLE})"
 OutFile "${OUTPUT}"
 InstallDir "$LOCALAPPDATA\Programs\LANCast"
@@ -37,7 +40,7 @@ Section
   CreateShortcut "$SMPROGRAMS\LANCast.lnk" "$INSTDIR\lancast.cmd"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LANCast" "DisplayName" "LANCast (${ROLE})"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LANCast" "DisplayVersion" "0.2.0"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LANCast" "DisplayVersion" "${APP_VERSION}"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LANCast" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd
 Section "Uninstall"

@@ -1,0 +1,65 @@
+{
+  "method": "strace -f connect/sendto/sendmsg of test executable and children; excludes build tools and unrelated OS traffic",
+  "wan": "route-present",
+  "routes": [
+    {
+      "dst": "default",
+      "gateway": "192.168.100.1",
+      "dev": "wlp0s20f3",
+      "protocol": "dhcp",
+      "prefsrc": "192.168.100.68",
+      "metric": 600,
+      "flags": []
+    },
+    {
+      "dst": "192.168.100.0/24",
+      "dev": "wlp0s20f3",
+      "protocol": "kernel",
+      "scope": "link",
+      "prefsrc": "192.168.100.68",
+      "metric": 600,
+      "flags": []
+    }
+  ],
+  "selected_lan_address": "192.168.100.68",
+  "ipv4_destination_references": 143,
+  "destinations": [
+    {
+      "address": "127.0.0.1",
+      "port": 34473,
+      "references": 15
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 54261,
+      "references": 6
+    },
+    {
+      "address": "192.168.100.68",
+      "port": 47100,
+      "references": 3
+    },
+    {
+      "address": "192.168.100.68",
+      "port": 49152,
+      "references": 35
+    },
+    {
+      "address": "192.168.100.68",
+      "port": 49153,
+      "references": 53
+    },
+    {
+      "address": "192.168.100.68",
+      "port": 59545,
+      "references": 3
+    },
+    {
+      "address": "224.0.0.251",
+      "port": 5353,
+      "references": 28
+    }
+  ],
+  "violations": [],
+  "limits": "Same-machine service/decoder workflow; private veth for WAN-absent mode. A default route is evidence of WAN availability, not a public connectivity probe. No physical two-device or Wayland traffic audit is inferred."
+}

@@ -2,9 +2,9 @@
 
 A native Rust + iced application for view-only screen sharing on a selected private LAN. Hosts authenticate locally, open a lobby, approve named viewers, preview a source, and explicitly start broadcasting. The app has no internet account, remote input, microphone, camera, recording, file transfer, telemetry or update service.
 
-**Status: working development build, not a completed cross-platform MVP.** Real X11 and physical Wayland window capture → VP8 → LAN-only WebRTC DTLS-SRTP → decode → iced have run in separate processes. The Ubuntu offline dependency bundle passed installation in a clean Ubuntu Base filesystem with networking disabled. A 30-minute two-local-viewer WebRTC run passed. Native Windows/mixed-OS acceptance and physical lab capacity remain pending. Read [verification](docs/VERIFICATION.md) and [limitations](docs/LIMITATIONS.md) before deployment.
+**Status: working development build, not a completed cross-platform MVP.** Real X11 and physical Wayland window capture → VP8 → LAN-only WebRTC DTLS-SRTP → decode → iced have run in separate processes. The Ubuntu offline dependency bundle passed installation in a clean Ubuntu Base filesystem with networking disabled. A 30-minute two-local-viewer WebRTC run passed. Native Windows/mixed-OS acceptance and physical lab capacity remain pending. Read [Ubuntu 0.2.1 verification](docs/UBUNTU_VERIFICATION.md), [earlier verification](docs/VERIFICATION.md) and [limitations](docs/LIMITATIONS.md) before deployment.
 
-![Native welcome window](docs/verification/welcome.png)
+![Native welcome window from development version 0.2.0](docs/verification/welcome.png)
 
 ## Run the built development version
 
@@ -19,7 +19,7 @@ For a source build, `cargo run --release --locked -p lancast` selects and runs t
 
 Use `--data-dir /absolute/path` only for an intentionally separate installation/test profile. Two processes cannot use the same data directory. A second viewer process must have its own directory.
 
-The complete Ubuntu 26.04 amd64 offline bundle is in `dist/LANCast-0.2.0-Ubuntu26.04-amd64-offline.tar.gz`. Extract it on a compatible Ubuntu GNOME desktop, then run:
+The complete Ubuntu 26.04 amd64 offline bundle is in `dist/LANCast-0.2.1-Ubuntu26.04-amd64-offline.tar.gz`. Extract it on a compatible Ubuntu GNOME desktop, then run:
 
 ```bash
 sudo ./install.sh host
@@ -28,6 +28,8 @@ sudo ./install.sh viewer
 ```
 
 The bundle supplies both app profiles and 472 matching, SHA-256-verified Ubuntu packages. Its installer has no APT sources and uses `--no-download --no-remove`. It preserves user records and changes no firewall rules. The `.deb` files alone still require their declared OS dependencies. See the [offline build/test procedure](packaging/ubuntu/README.md).
+
+Ubuntu 0.2.1 fixes X11 window-close crashes and join-denial message timing. It adds disconnected workflow, reconnect/firewall, source-loss, lock-signal and cleanup checks. The Windows 0.2.0 artifacts remain unchanged and native Windows testing is pending.
 
 Windows packaging produces separate host/viewer NSIS installers with private GStreamer/CRT libraries and deterministic plugin paths. Native Windows installation, capture and interoperability must be tested before deployment. All project installers are **unsigned**.
 

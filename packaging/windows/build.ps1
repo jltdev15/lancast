@@ -12,6 +12,7 @@ $env:PKG_CONFIG_PATH = "$GStreamerMsvcRoot\lib\pkgconfig"
 Push-Location $root
 try {
     $arguments = @('build','--locked','--release','-p','lancast')
+    $version = (& cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages | Where-Object { $_.name -eq 'lancast' } | Select-Object -ExpandProperty version
     if ($ViewerOnly) { $arguments += @('--features','viewer-only') }
     & cargo @arguments
     if ($LASTEXITCODE -ne 0) { throw 'The native Rust build failed.' }
@@ -25,6 +26,6 @@ try {
     & python "$PSScriptRoot\bundle-runtime.py" --gstreamer $GStreamerMsvcRoot --crt $CrtRedistRoot --binary "$root\target\release\lancast.exe" --notices $notices --output $stage
     if ($LASTEXITCODE -ne 0) { throw 'Runtime import verification failed.' }
     New-Item -ItemType Directory -Force "$root\dist" | Out-Null
-    & makensis "/DPAYLOAD=$stage" "/DOUTPUT=$root\dist\LANCast-0.2.0-Windows-x64-$role-Setup.exe" "/DROLE=$role" "$PSScriptRoot\lancast.nsi"
+    & makensis "/DPAYLOAD=$stage" "/DOUTPUT=$root\dist\LANCast-$version-Windows-x64-$role-Setup.exe" "/DAPP_VERSION=$version" "/DROLE=$role" "$PSScriptRoot\lancast.nsi"
     if ($LASTEXITCODE -ne 0) { throw 'NSIS failed.' }
 } finally { Pop-Location }

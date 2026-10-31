@@ -1,0 +1,9 @@
+{
+  "phase": "clean Base 26.04.1: 0.2.0 to 0.2.1 upgrade, repair, profile switch and purge; final documentation restaging follows",
+  "sha256": {
+    "install.sh": "9b694329742646d1b224823d7f1df08b850e60b0e929d3499f6dafe3dafa0db3",
+    "dependency-manifest.json": "a928672ddadd5e4653c957523cff36fb77a51e35f4e5675a9a4e3c9209e980a0",
+    "apps/host.deb": "85be0ec87abcab21ef67dddd4475a1d0a2c9607542851cfa0f692a11f27fb18c",
+    "apps/viewer.deb": "10b8c16179cd197529c3a5119824b94918cf09257bbb502533da45cfc6c6620c"
+  }
+}

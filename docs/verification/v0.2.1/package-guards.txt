@@ -1,0 +1,3 @@
+Binary app version/profile does not match the requested package.
+Binary app version/profile does not match the requested package.
+PASS: stale version and wrong-role binaries rejected before staging.

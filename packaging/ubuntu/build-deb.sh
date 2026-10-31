@@ -5,7 +5,13 @@ root="$(cd "$(dirname "$0")/../.." && pwd)"
 binary="${1:?Usage: build-deb.sh /absolute/path/to/binary host|viewer}"
 role="${2:?Specify host or viewer}"
 case "$role" in host) package=lancast; description='LANCast local screen sharing (host and viewer)';; viewer) package=lancast-viewer; description='LANCast local screen sharing (viewer-only build)';; *) exit 2;; esac
-version=0.2.0~dev1
+app_version="$(python3 -c 'import sys,tomllib; print(tomllib.load(open(sys.argv[1],"rb"))["workspace"]["package"]["version"])' "$root/Cargo.toml")"
+version="$app_version~dev1"
+expected_role='host and viewer'
+if [ "$role" = viewer ]; then expected_role='viewer-only'; fi
+if [ "$("$binary" --version)" != "LANCast $app_version · protocol 2 · $expected_role" ]; then
+  echo 'Binary app version/profile does not match the requested package.' >&2; exit 1
+fi
 stage="$root/.build/package-$role"
 rm -rf "$stage"
 mkdir -p "$stage/DEBIAN" "$stage/usr/bin" "$stage/usr/share/applications" "$stage/usr/share/icons/hicolor/scalable/apps" "$stage/usr/share/doc/$package" "$root/dist"

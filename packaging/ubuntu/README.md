@@ -16,7 +16,7 @@ Build-time staging needs internet and a matching Ubuntu APT configuration:
 ```bash
 python3 packaging/ubuntu/stage-offline.py --help
 # Resolve against an empty status plus the official Ubuntu Base baseline.
-python3 packaging/ubuntu/stage-offline.py --app dist/lancast_0.2.0~dev1_amd64.deb \
+python3 packaging/ubuntu/stage-offline.py --app dist/lancast_0.2.1~dev1_amd64.deb \
   --baseline-status /path/to/base/var/lib/dpkg/status --output .build/offline-ubuntu
 cargo build --release --locked -p lancast
 cp target/release/lancast .build/lancast-host
@@ -25,8 +25,8 @@ cp target/release/lancast .build/lancast-viewer
 packaging/ubuntu/build-deb.sh "$PWD/.build/lancast-host" host
 packaging/ubuntu/build-deb.sh "$PWD/.build/lancast-viewer" viewer
 python3 packaging/ubuntu/make-offline.py --cache .build/offline-ubuntu \
-  --host dist/lancast_0.2.0~dev1_amd64.deb \
-  --viewer dist/lancast-viewer_0.2.0~dev1_amd64.deb --output dist
+  --host dist/lancast_0.2.1~dev1_amd64.deb \
+  --viewer dist/lancast-viewer_0.2.1~dev1_amd64.deb --output dist
 ```
 
 The workspace-local toolchain uses `source scripts/env.sh` and
@@ -53,3 +53,5 @@ for portal/display integration and actual user upgrade/uninstall acceptance.
 Ubuntu archives install their copyright notices under `/usr/share/doc`.
 `dependency-manifest.json` identifies package versions, repositories and hashes.
 Rust license/notice files and a locked dependency manifest are included separately.
+
+For upgrade/data-preservation verification, supply a previous immutable bundle and a populated temporary profile as the third/fourth arguments to `offline-root-test.sh`. The 0.2.1 run used the official Base root, installed 0.2.0 first, upgraded/ repaired/switched/purged offline, and retained the profile byte-for-byte. See [the Ubuntu report](../../docs/UBUNTU_VERIFICATION.md).

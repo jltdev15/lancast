@@ -9,6 +9,8 @@ use std::sync::{
     atomic::{AtomicU64, Ordering},
 };
 use tokio::sync::watch;
+#[cfg(target_os = "linux")]
+mod x11;
 
 #[derive(Debug, Clone)]
 pub struct RgbaFrame {
@@ -179,7 +181,7 @@ impl Capture {
                 capture = match source {
                     Source::Desktop => format!("ximagesrc use-damage=false show-pointer={cursor}"),
                     Source::Window(id) if id > 0 => {
-                        format!("ximagesrc xid={id} use-damage=false show-pointer={cursor}")
+                        "appsrc name=x11_window is-live=true do-timestamp=true format=time block=false max-buffers=1 leaky-type=downstream".into()
                     }
                     _ => bail!("Enter a valid X11 window ID, or choose the desktop."),
                 };
@@ -217,6 +219,12 @@ impl Capture {
         let pipeline = gst::parse::launch(&spec)?
             .downcast::<gst::Pipeline>()
             .map_err(|_| anyhow::anyhow!("Capture pipeline creation failed."))?;
+        #[cfg(target_os = "linux")]
+        if std::env::var_os("WAYLAND_DISPLAY").is_none()
+            && let Source::Window(id) = source
+        {
+            x11::attach(&raw_pipeline, id, fps, cursor)?;
+        }
         let input = pipeline
             .by_name("capture_input")
             .context("Capture input missing.")?

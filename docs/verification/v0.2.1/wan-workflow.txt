@@ -1,0 +1,99 @@
+
+running 1 test
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.663: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstgsm.so': libgsm.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.667: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstresindvd.so': libdvdnav.so.4: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.669: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstdc1394.so': libdc1394.so.25: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.734: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstladspa.so': liblrdf.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.735: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmplex.so': libmjpegutils-2.2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.737: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstbs2b.so': libbs2b.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.737: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstfaad.so': libfaad.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.755: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsvtav1.so': libSvtAv1Enc.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.770: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsrtp.so': libsrtp2.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.771: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstx265.so': libx265.so.215: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.776: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgsttimecode.so': libltc.so.11: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.777: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstchromaprint.so': libchromaprint.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.819: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstteletext.so': libzvbi.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.820: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstspandsp.so': libspandsp.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.822: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstzbar.so': libzbar.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.823: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstzxing.so': libZXing.so.3: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.827: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenexr.so': libOpenEXR-3_1.so.30: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.827: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstavtp.so': libavtp.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.828: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstwildmidi.so': libWildMidi.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.829: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstvoaacenc.so': libvo-aacenc.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.830: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstneonhttpsrc.so': libneon.so.27: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.836: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgsttflite.so': libtensorflow-lite.so.2.14.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.837: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstqroverlay.so': libqrencode.so.4: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.839: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsoundtouch.so': libSoundTouch.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.839: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsrt.so': libsrt-gnutls.so.1.5: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.840: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmusepack.so': libmpcdec.so.6: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.842: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstdtsdec.so': libdca.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.844: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstgme.so': libgme.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.844: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenni2.so': libOpenNI2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.845: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstde265.so': libde265.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.846: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstvoamrwbenc.so': libvo-amrwbenc.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.847: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstonnx.so': libonnxruntime.so.1.23: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.849: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenal.so': libopenal.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.851: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenmpt.so': libopenmpt.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.852: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmpeg2enc.so': libmjpegutils-2.2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.856: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstassrender.so': libass.so.9: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.857: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenh264.so': libopenh264.so.8: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.858: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstfluidsynthmidi.so': libfluidsynth.so.3: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.864: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstlv2.so': liblilv-0.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.865: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmodplug.so': libmodplug.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:996697): GStreamer-WARNING **: 20:47:52.878: Failed to load plugin '<workspace>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstflite.so': libflite.so.1: cannot open shared object file: No such file or directory
+PASS scoped session discovery
+PASS named pending request
+PASS host approval received
+PASS local source preview
+PASS real decoded WebRTC image
+PASS broken transport clears stale image
+PASS locked-session reconnect retains participant and decodes
+PASS pause clears image
+PASS resume decodes fresh media
+PASS stop clears image
+PASS setup/login/discovery/pair/join/approval/share/reconnect/pause/resume/stop/end/export/delete/logout
+test backend::ubuntu_tests::service_workflow_with_transport_reconnect_and_export ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 12.36s
+

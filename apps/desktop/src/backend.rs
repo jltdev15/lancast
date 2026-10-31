@@ -1232,3 +1232,7 @@ mod live_tests {
         std::fs::remove_dir_all(dir).unwrap();
     }
 }
+
+#[cfg(all(test, target_os = "linux", not(feature = "viewer-only")))]
+#[path = "ubuntu_tests.rs"]
+mod ubuntu_tests;

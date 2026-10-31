@@ -1,0 +1,1 @@
+PASS: both final Debian application binaries match application-binaries.json; all 1472 offline archive payload file SHA-256 values matched.

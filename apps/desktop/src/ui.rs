@@ -407,7 +407,13 @@ impl App {
                 })
                 .size(12),
             )
-            .push(text("v0.2.0 · LAN development build").size(11));
+            .push(
+                text(format!(
+                    "v{} · LAN development build",
+                    env!("CARGO_PKG_VERSION")
+                ))
+                .size(11),
+            );
         let sidebar = container(nav)
             .padding(24)
             .width(226)
