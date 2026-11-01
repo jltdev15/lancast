@@ -13,6 +13,10 @@ The parent `LAN_Screen_Sharing_Complete_Agent_Prompt.md` is the product specific
 
 The MVP remains **in progress**. Completion requires the specification's physical interoperability, 30-minute lab, offline network audit and clean offline package tests. A Linux compile or local-process load check cannot satisfy those gates.
 
+The tested Ubuntu 0.2.6 host-and-viewer package is now installed. Its binary hash
+matches the final build and diagnostics report no missing runtime elements.
+[Installation verification](verification/v0.2.6/ubuntu-installation.json).
+
 The [2026-11-01 user confirmations](verification/v0.2.5/native-host-viewer-confirmation.json)
 close basic playback in both Windows/Ubuntu directions. The [0.2.6 performance report](PERFORMANCE.md) records the completed same-machine sustained run and frame-rate fix. Next priorities are
 physical multi-device capacity/latency, remaining platform/fault behavior

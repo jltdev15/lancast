@@ -86,6 +86,14 @@ Both Windows profiles cross-built and their installer CRC, manifest hashes and
 role-specific icon resources passed inspection. Native Windows 0.2.6 performance
 remains unmeasured. [Final receipts and binary hashes](verification/v0.2.6/summary.json).
 
+Ubuntu 0.2.6 was subsequently installed after the user completed administrator
+authentication. Only `lancast` was added; existing dependencies and their manual
+flags were unchanged. The installed binary, launcher and icon match the verified
+package, and runtime diagnostics report no missing media elements. The default
+profile directory was absent before and after installation; no local account or
+test data was created. [Installation receipt](verification/v0.2.6/ubuntu-installation.json).
+Published release archives and installers retain their original checksums.
+
 ## Measurement scope
 
 Hardware: Intel Core i5-1245U, 12 logical CPUs, approximately 15 GiB RAM; Ubuntu
