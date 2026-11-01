@@ -227,10 +227,22 @@ async fn run(
     let mut state = MediaState::Lobby;
     let mut generation = 0;
     let mut media: Option<crate::rtc::Peer> = None;
+    let mut media_updates = frames.subscribe();
+    let mut observed_media = false;
     loop {
         tokio::select! {biased;
                     _=cancel.changed()=>{let _=send(&mut w,Some(sid),ClientMessage::Leave {}).await;return Ok(());},
-                    _=tick.tick()=>{if frames.borrow().is_some(){status.send_modify(|s|s.media_received=true);}
+                    value=media_updates.changed(),if !observed_media=>{
+                        value?;
+                        if media_updates.borrow_and_update().as_ref().is_some_and(|f|f.generation==generation) {
+                            // A short successful stream can end before the two-second
+                            // heartbeat. Count real media immediately so successive
+                            // source resizes do not consume one stale retry deadline.
+                            observed_media=true;
+                            status.send_modify(|s|s.media_received=true);
+                        }
+                    },
+                    _=tick.tick()=>{
         if media.as_ref().is_some_and(|p|p.failed()){bail!("WebRTC failed. Check the selected LAN’s UDP firewall path.");}
         if seen.elapsed()>Duration::from_secs(8)||!crate::still_present(scope){bail!("Host heartbeat or selected LAN adapter was lost.");}send(&mut w,Some(sid),ClientMessage::Heartbeat {}).await?;},
                     value=reader.next()=>{

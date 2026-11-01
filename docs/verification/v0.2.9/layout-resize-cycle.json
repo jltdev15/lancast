@@ -1,0 +1,54 @@
+{
+  "role": "host",
+  "checks": [
+    {
+      "scale": 2.0,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 2.0,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 2.0,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "fit_pixels": [
+        1788,
+        1006
+      ],
+      "fit_after_zoom_pixels": [
+        1788,
+        1006
+      ],
+      "viewer_actions": true
+    }
+  ]
+}

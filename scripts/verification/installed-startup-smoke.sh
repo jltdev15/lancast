@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Capture/close only an isolated installed-app startup window on an owned Xvfb.
+# Capture/close an installed app or explicit build candidate on an owned Xvfb.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+binary="$(realpath "${2:-/usr/bin/lancast}")"
+case "$binary" in /usr/bin/lancast|"$PWD/.build/"*) ;; *) exit 2;; esac
 out="$PWD/.build/gui-walkthrough/${1:?new test folder name}"
 case "$out" in "$PWD/.build/gui-walkthrough/"*) ;; *) exit 2;; esac
 # Accept one folder component only, so cleanup never targets another profile.
@@ -18,7 +20,7 @@ printf '%s\n' "$server" > .build/gui-walkthrough/xvfb-wrapper.pid
 cleanup(){ kill "${app:-}" "$server" 2>/dev/null || true; wait || true; }
 trap cleanup EXIT
 for _ in $(seq 1 100);do if xdpyinfo >/dev/null 2>&1;then break;fi;kill -0 "$server";sleep .1;done
-/usr/bin/lancast --data-dir "$out/profile" > "$out/app.log" 2>&1 &
+"$binary" --data-dir "$out/profile" > "$out/app.log" 2>&1 &
 app=$!
 printf '%s\n' "$app" > "$out/app.pid"
 for _ in $(seq 1 100);do if python3 scripts/verification/gui-x11.py --pid "$app" locate > "$out/window.id" 2>/dev/null;then break;fi;kill -0 "$app";sleep .1;done
@@ -27,4 +29,5 @@ python3 scripts/verification/gui-x11.py --pid "$app" screenshot "$out/welcome.pn
 python3 scripts/verification/gui-x11.py --pid "$app" close
 for _ in $(seq 1 100);do if ! kill -0 "$app" 2>/dev/null;then break;fi;sleep .1;done
 wait "$app"
-printf 'Installed startup GUI closed with status zero.\n'
+"$binary" --version
+printf 'Startup GUI closed with status zero.\n'

@@ -34,7 +34,7 @@ ip -json route > "$out/routes.json"
 ip -json -6 route > "$out/routes-ipv6.json"
 export DISPLAY="${LANCAST_TEST_DISPLAY:-:98}"
 test ! -e "/tmp/.X11-unix/X${DISPLAY#:}"
-Xvfb "$DISPLAY" -screen 0 1280x800x24 -nolisten tcp -noreset -ac > "$out/xvfb.log" 2>&1 &
+Xvfb "$DISPLAY" -screen 0 "${LANCAST_TEST_SCREEN:-1280x800x24}" -nolisten tcp -noreset -ac > "$out/xvfb.log" 2>&1 &
 xserver=$!
 trap 'kill "$xserver" 2>/dev/null || true; wait "$xserver" 2>/dev/null || true' EXIT
 for attempt in $(seq 1 100); do

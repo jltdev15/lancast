@@ -7,6 +7,12 @@ license.workspace = true
 [features]
 default = []
 viewer-only = []
+display-qa = ["iced/advanced"]
+
+[[example]]
+name = "display_probe"
+required-features = ["display-qa"]
+
 [dependencies]
 lancast-core = { path = "../../crates/core" }
 lancast-protocol = { path = "../../crates/protocol" }

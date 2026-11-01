@@ -80,6 +80,8 @@ fn main() -> iced::Result {
             iced::Subscription::batch([
                 iced::time::every(timing::UI_TICK).map(|_| Msg::Tick),
                 iced::window::close_requests().map(|_| Msg::App(ui::Message::CloseRequested)),
+                iced::window::resize_events()
+                    .map(|(_, size)| Msg::App(ui::Message::Viewport(size))),
             ])
         })
         .run()

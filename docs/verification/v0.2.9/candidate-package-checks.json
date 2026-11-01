@@ -1,0 +1,35 @@
+{
+  "candidate": "0.2.9",
+  "platform": "Ubuntu26.04 amd64",
+  "desktop_installed_version": "0.2.8~dev1",
+  "desktop_changed": false,
+  "windows_testing": "pending",
+  "physical_wayland_display_checks": "pending user availability",
+  "offline_test": {
+    "previous": "0.2.8~dev1",
+    "result": "passed",
+    "fresh_base": "Ubuntu 26.04.1",
+    "routes": "none",
+    "profile_retained": "byte-for-byte, directory0700/database0600",
+    "operations": [
+      "upgrade",
+      "missing-binary repair",
+      "host-to-viewer profile switch",
+      "purge"
+    ]
+  },
+  "packages": {
+    "host": {
+      "file": "lancast_0.2.9~dev1_amd64.deb",
+      "sha256": "6b51bcc0eaec4355d97a2521253bf017f776510de97fb2b8e3b22317ac26e532",
+      "binary_sha256": "168cb22d21611a4435c0ba8ec0b82d46719e1ec3947d25022e9286ffbba4cba3",
+      "extracted_gui_startup_and_close": "passed status0"
+    },
+    "viewer": {
+      "file": "lancast-viewer_0.2.9~dev1_amd64.deb",
+      "sha256": "1ec01d70c553048a5b0bf6d61717ac714419aa09fcd03481d82f6e5f03bf9f08",
+      "binary_sha256": "55896d3469a7379d3629c05f7a9a58f2009391fa40d1f2bd3cdc1950e2921cf3",
+      "extracted_gui_startup_and_close": "passed status0"
+    }
+  }
+}

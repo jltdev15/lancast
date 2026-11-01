@@ -104,10 +104,11 @@ impl Fixture {
             }
             assert!(
                 Instant::now() < deadline,
-                "{label}: host={:?} viewer={:?} participants={:?}",
+                "{label}: host={:?} viewer={:?} participants={:?} transport={:?}",
                 self.host.state.notice,
                 self.viewer.state.viewer,
-                self.host.state.participants
+                self.host.state.participants,
+                self.host.state.peer_error
             );
             tokio::time::sleep(Duration::from_millis(40)).await;
         }
@@ -803,4 +804,104 @@ async fn storage_failure_stops_media_and_releases_listener() {
     println!(
         "PASS attendance failure clears both images, stops capture, releases listener, and permits an explicit new lobby after repair"
     );
+}
+
+struct OwnedSource(std::process::Child);
+impl Drop for OwnedSource {
+    fn drop(&mut self) {
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
+
+#[tokio::test]
+#[ignore = "run the isolated Ubuntu runner with LANCAST_TEST_SCREEN=2880x2160x24"]
+async fn source_geometry_and_repeated_resize() {
+    isolated();
+    let mut f = Fixture::new().await;
+    f.pair().await;
+    f.request("Ubuntu viewer").await;
+    f.admit("Ubuntu viewer").await;
+    let mut window = OwnedSource(
+        Process::new("xmessage")
+            .args([
+                "-title",
+                "LANCast-owned-geometry-fixture",
+                "-geometry",
+                "641x359+0+0",
+                "Generated source geometry test",
+            ])
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+            .unwrap(),
+    );
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    let tree = Process::new("xwininfo")
+        .args(["-root", "-tree"])
+        .output()
+        .unwrap();
+    let tree = String::from_utf8(tree.stdout).unwrap();
+    let id = tree
+        .lines()
+        .find(|l| l.contains("\"LANCast-owned-geometry-fixture\""))
+        .unwrap()
+        .split_whitespace()
+        .next()
+        .unwrap();
+    let xid = u64::from_str_radix(id.trim_start_matches("0x"), 16).unwrap();
+    f.share(Source::Window(xid), false).await;
+    // This is real capture -> VP8 -> encrypted WebRTC -> RGBA decode, on Xvfb.
+    // The portrait, odd stride and large-source cases exercise the same encoder
+    // and decoder used by PipeWire without claiming a physical portal test.
+    for (w, h, expected_w, expected_h) in [
+        (641, 359, 641, 359),
+        (480, 900, 384, 720),
+        (1920, 480, 1280, 320),
+        (2560, 1440, 1280, 720),
+        (320, 240, 320, 240),
+        (801, 603, 801, 603),
+        (480, 900, 384, 720),
+        (641, 359, 641, 359),
+    ] {
+        x11_resize(id, w, h);
+        f.until(
+            &format!("source {w}x{h} -> decoded {expected_w}x{expected_h}"),
+            25,
+            |s| {
+                s.viewer.output.borrow().as_ref().is_some_and(|i| {
+                    i.width == expected_w
+                        && i.height == expected_h
+                        && i.pixels.len() == (expected_w * expected_h * 4) as usize
+                        && i.received.elapsed() < Duration::from_secs(2)
+                })
+            },
+        )
+        .await;
+        f.until("real media marks the connection healthy", 1, |s| {
+            s.viewer
+                .state
+                .viewer
+                .as_ref()
+                .is_some_and(|v| v.media_received)
+        })
+        .await;
+        let count = f.viewer.output.borrow().as_ref().unwrap().decoded_number;
+        f.until("fresh frames continue after geometry change", 8, |s| {
+            s.viewer
+                .output
+                .borrow()
+                .as_ref()
+                .is_some_and(|i| i.decoded_number > count + 2)
+        })
+        .await;
+    }
+    f.host.command(Command::StopSharing).await.unwrap();
+    f.until("geometry test stop clears viewer", 5, |s| {
+        s.viewer.output.borrow().is_none()
+    })
+    .await;
+    window.0.kill().unwrap();
+    window.0.wait().unwrap();
+    f.close().await;
 }

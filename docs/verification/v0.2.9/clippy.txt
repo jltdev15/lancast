@@ -1,0 +1,7 @@
+    Checking lancast-core v0.2.9 (/home/jltdev/Desktop/web-apps/lancast/crates/core)
+   Compiling lancast v0.2.9 (/home/jltdev/Desktop/web-apps/lancast/apps/desktop)
+    Checking lancast-storage v0.2.9 (/home/jltdev/Desktop/web-apps/lancast/crates/storage)
+    Checking lancast-protocol v0.2.9 (/home/jltdev/Desktop/web-apps/lancast/crates/protocol)
+    Checking lancast-media v0.2.9 (/home/jltdev/Desktop/web-apps/lancast/crates/media)
+    Checking lancast-network v0.2.9 (/home/jltdev/Desktop/web-apps/lancast/crates/network)
+    Finished `dev` profile [unoptimized] target(s) in 2.76s

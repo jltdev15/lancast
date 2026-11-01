@@ -1,0 +1,227 @@
+   Compiling lancast-core v0.2.9 (/home/jltdev/Desktop/web-apps/lancast/crates/core)
+   Compiling lancast v0.2.9 (/home/jltdev/Desktop/web-apps/lancast/apps/desktop)
+   Compiling lancast-storage v0.2.9 (/home/jltdev/Desktop/web-apps/lancast/crates/storage)
+   Compiling lancast-protocol v0.2.9 (/home/jltdev/Desktop/web-apps/lancast/crates/protocol)
+   Compiling lancast-media v0.2.9 (/home/jltdev/Desktop/web-apps/lancast/crates/media)
+   Compiling lancast-network v0.2.9 (/home/jltdev/Desktop/web-apps/lancast/crates/network)
+    Finished `test` profile [unoptimized] target(s) in 23.66s
+     Running unittests src/main.rs (target/debug/deps/lancast-d62615d021126f2a)
+
+running 12 tests
+test backend::live_tests::offline_service_pairing_discovery_join_share_and_export ... ignored, real LAN/mDNS/X11 service workflow; run explicitly with an isolated DISPLAY
+test backend::live_tests::real_capture_session_preview_pause_resume_stop_and_attendance ... ignored, requires a real private LAN and isolated X11 DISPLAY or interactive Wayland permission
+test backend::ubuntu_tests::desktop_lock_signal_stops_capture_without_auto_resume ... ignored, private D-Bus and Xvfb under scripts/verification/ubuntu-edge-cases.sh
+test backend::ubuntu_tests::offline_firewall_reconnect_and_adapter_loss ... ignored, run scripts/verification/ubuntu-edge-cases.sh in its private network namespace
+test backend::ubuntu_tests::physical::portal_revocation_lock_and_suspend ... ignored, interactive real GNOME permission revocation/lock/suspend; opt in explicitly
+test backend::ubuntu_tests::physical_wayland_denial_and_source_close ... ignored, interactive physical Wayland: Cancel first dialog, select temporary test window second
+test backend::ubuntu_tests::service_workflow_with_transport_reconnect_and_export ... ignored, explicit X11 workflow with real LAN traffic; use the verification runners
+test backend::ubuntu_tests::source_geometry_and_repeated_resize ... ignored, run the isolated Ubuntu runner with LANCAST_TEST_SCREEN=2880x2160x24
+test backend::ubuntu_tests::storage_failure_stops_media_and_releases_listener ... ignored, storage faults on real capture/WebRTC in the runner's private namespace
+test backend::ubuntu_tests::x11_resize_source_close_suspend_gap_and_cleanup ... ignored, run scripts/verification/ubuntu-edge-cases.sh with its isolated Xvfb
+test ui::tests::x11_resource_ids_accept_standard_hex_and_decimal_but_never_root_default ... ok
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:21.936: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstgsm.so': libgsm.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:21.943: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstresindvd.so': libdvdnav.so.4: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:21.950: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstdc1394.so': libdc1394.so.25: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.034: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstladspa.so': liblrdf.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.035: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmplex.so': libmjpegutils-2.2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.040: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstbs2b.so': libbs2b.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.041: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstfaad.so': libfaad.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.102: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsvtav1.so': libSvtAv1Enc.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.161: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsrtp.so': libsrtp2.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.162: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstx265.so': libx265.so.215: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.189: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgsttimecode.so': libltc.so.11: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.190: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstchromaprint.so': libchromaprint.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.345: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstteletext.so': libzvbi.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.352: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstspandsp.so': libspandsp.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.362: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstzbar.so': libzbar.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.367: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstzxing.so': libZXing.so.3: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.388: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenexr.so': libOpenEXR-3_1.so.30: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.389: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstavtp.so': libavtp.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.396: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstwildmidi.so': libWildMidi.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.398: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstvoaacenc.so': libvo-aacenc.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.402: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstneonhttpsrc.so': libneon.so.27: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.413: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgsttflite.so': libtensorflow-lite.so.2.14.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.414: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstqroverlay.so': libqrencode.so.4: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.418: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsoundtouch.so': libSoundTouch.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.419: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsrt.so': libsrt-gnutls.so.1.5: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.424: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmusepack.so': libmpcdec.so.6: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.431: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstdtsdec.so': libdca.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.433: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstgme.so': libgme.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.437: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenni2.so': libOpenNI2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.440: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstde265.so': libde265.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.441: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstvoamrwbenc.so': libvo-amrwbenc.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.446: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstonnx.so': libonnxruntime.so.1.23: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.448: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenal.so': libopenal.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.454: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenmpt.so': libopenmpt.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.455: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmpeg2enc.so': libmjpegutils-2.2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.472: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstassrender.so': libass.so.9: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.480: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenh264.so': libopenh264.so.8: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.481: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstfluidsynthmidi.so': libfluidsynth.so.3: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.503: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstlv2.so': liblilv-0.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.504: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmodplug.so': libmodplug.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:2832): GStreamer-WARNING **: 12:40:22.525: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstflite.so': libflite.so.1: cannot open shared object file: No such file or directory
+test backend::tests::service_enforces_admin_profile_and_password_change ... ok
+
+test result: ok. 2 passed; 0 failed; 10 ignored; 0 measured; 0 filtered out; finished in 17.40s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_core-324375dc62389db4)
+
+running 9 tests
+test scope::tests::numeric_lan_only_no_manual_bypass ... ok
+test session::tests::names_are_unicode_and_not_word_count_rules ... ok
+test session::tests::atomic_approval_cap_with_pending_requests ... ok
+test session::expiry_tests::expired_reconnect_and_ended_credentials_are_rejected ... ok
+test session::stress_tests::pending_deadline_is_enforced_even_before_housekeeping ... ok
+test session::tests::admission_revocation_lifecycle_and_locked_reconnect ... ok
+test session::stress_tests::credential_expiry_overrides_a_fresh_reconnect_grace ... ok
+test session::stress_tests::repeated_reconnects_revoke_old_connections_and_end_rejects_every_token ... ok
+test auth::tests::auth_and_rate_limit_and_viewer_boundary ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.32s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_media-9ebab63473fa8863)
+
+running 3 tests
+test cursor_tests::pointer_choice_is_honored_or_rejected ... ok
+test scaling_tests::preserve_aspect_and_never_upscale ... ok
+test session_tests::xwayland_ui_does_not_force_x11_capture_in_a_wayland_session ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_network-93cbcb2648038f51)
+
+running 10 tests
+test client::tests::waiting_room_health_and_blocked_media_have_distinct_retry_rules ... ok
+test rtc::direction_stress_tests::contradictory_directions_are_rejected_before_webrtc ... ok
+test server::rate_tests::control_budget_is_bounded_and_refills_without_a_window_burst ... ok
+test rtc::tests::windows_unnamed_interfaces_keep_only_the_selected_ipv4_candidate ... ok
+test identity::storage_identity_tests::incomplete_or_corrupt_identity_is_never_replaced ... ok
+test wire::stress_tests::hostile_headers_are_rejected_without_waiting_for_payload ... ok
+test wire::tests::viewers_cannot_send_media_and_packets_are_bounded ... ok
+test rtc::tests::ice_policy_rejects_other_addresses_ports_directions_and_channels ... ok
+test rtc::tests::bounded_depacketization_drops_gaps_and_requires_fresh_keyframes ... ok
+test wire::stress_tests::a_thousand_fragmented_packets_survive_read_cancellation ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/protocol_stress.rs (target/debug/deps/protocol_stress-7ad10bc119bfbebe)
+
+running 6 tests
+test concurrent_join_and_approval_caps_are_atomic ... ignored, private protocol-stress.sh network namespace
+test connection_rate_and_handshake_slots_are_bounded_and_recover ... ignored, private protocol-stress.sh network namespace
+test excessive_control_messages_close_only_the_offender ... ignored, private protocol-stress.sh network namespace
+test incompatible_version_gets_an_explicit_reply ... ignored, private protocol-stress.sh network namespace
+test malformed_packets_and_slow_readers_do_not_break_the_listener ... ignored, private protocol-stress.sh network namespace
+test viewer_reports_initial_compatibility_errors_and_rejects_mismatched_summary ... ignored, private protocol-stress.sh network namespace
+
+test result: ok. 0 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/secure_session.rs (target/debug/deps/secure_session-a56aa5ee1ada8de6)
+
+running 3 tests
+test fresh_media_generations_release_udp_and_clear_late_frames ... ignored, opens admitted WebRTC peers on the selected private LAN
+test scoped_mdns_advertisement_and_unregister ... ignored, requires multicast on an allowed physical private LAN interface
+test tls_pairing_admission_revocation_and_stale_frame_clearing ... ignored, opens a real interface-bound LAN socket; run explicitly on an allowed private LAN
+
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_protocol-0ddc6eedf223a6b1)
+
+running 5 tests
+test mutation_stress_tests::duplicate_keys_and_deep_unknown_fields_are_rejected ... ok
+test strict_stress_tests::future_version_is_reported_before_its_unknown_payload ... ok
+test strict_stress_tests::nested_credential_fields_are_strict ... ok
+test tests::bounded_versioned_strict_protocol ... ok
+test mutation_stress_tests::fifty_thousand_deterministic_mutations_are_bounded_and_never_panic ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_storage-53435d6e040d4549)
+
+running 12 tests
+test kernel_failure_tests::disk_full_rolls_back_and_preserves_export ... ignored, requires a bounded tmpfs in a private mount namespace
+test kernel_failure_tests::read_only_startup_preserves_existing_data ... ignored, requires a bounded tmpfs in a private mount namespace
+test tests::formula_injection_is_neutralized ... ok
+test startup_failure_tests::corrupt_or_newer_database_is_not_reset ... ok
+test attendance_tests::transition_timestamps_preserve_reconnect_gaps_and_one_person ... ok
+test failure_tests::failed_retention_change_does_not_save_an_unapplied_policy ... ok
+test failure_tests::rolled_back_disconnect_preserves_the_active_interval ... ok
+test failure_tests::rolled_back_admission_can_retry_without_losing_attendance ... ok
+test failure_tests::failed_export_preserves_the_previous_csv ... ok
+test tests::schema_and_crash_recovery_and_trust ... ok
+test interrupted_status_tests::recovery_marks_only_unfinished_participants_interrupted ... ok
+test privacy_tests::logs_rotate_privately_and_history_deletion_preserves_account_and_trust ... ok
+
+test result: ok. 10 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+   Doc-tests lancast_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_media
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_network
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_protocol
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

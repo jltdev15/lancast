@@ -1,0 +1,31 @@
+
+running 1 test
+test backend::ubuntu_tests::source_geometry_and_repeated_resize ... PASS named pending request
+PASS host approval received
+PASS local source preview
+PASS real decoded WebRTC image
+PASS source 641x359 -> decoded 641x359
+PASS fresh frames continue after geometry change
+PASS source 480x900 -> decoded 384x720
+PASS fresh frames continue after geometry change
+PASS source 1920x480 -> decoded 1280x320
+PASS fresh frames continue after geometry change
+PASS source 2560x1440 -> decoded 1280x720
+PASS fresh frames continue after geometry change
+PASS source 320x240 -> decoded 320x240
+PASS fresh frames continue after geometry change
+PASS source 801x603 -> decoded 801x603
+PASS fresh frames continue after geometry change
+
+thread 'backend::ubuntu_tests::source_geometry_and_repeated_resize' (82) panicked at apps/desktop/src/ubuntu_tests.rs:105:13:
+source 480x900 -> decoded 384x720: host="Source ready. Check the preview, then start broadcasting. Sharing this app can create a mirror effect." viewer=Some(ClientStatus { message: "Connection ended: peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof", state: Ended, generation: 2, admitted: false, media_received: false, finished: true, summary: Some(SessionSummary { id: SessionId(b1b78534-f84f-43d8-995f-f1ab4a50b7c3), config: SessionConfig { title: "Ubuntu fault fixture", description: "", approval: true, max_participants: 1, quality: Low }, state: Sharing, locked: false, code_required: true, admitted: 1, generation: 2 }), last_error: Some("peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof") }) participants=[Participant { id: ParticipantId(6b21edad-4501-4090-b61c-6c38d35a9200), name: "Ubuntu viewer", computer: "jltdev", os: "linux", ip: 10.77.0.1, joined: 2026-11-01T04:34:11.992912330Z, status: Reconnecting }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    backend::ubuntu_tests::source_geometry_and_repeated_resize
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 60.61s
+

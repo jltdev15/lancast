@@ -1,0 +1,34 @@
+{
+  "installed_untouched": "0.2.8~dev1",
+  "candidate": "0.2.9",
+  "protocol": 2,
+  "portal_read_only": {
+    "version": 5,
+    "source_types": 7,
+    "cursor_modes": 7
+  },
+  "sources": {
+    "apps/desktop/src/ui.rs": "3983bfc4997a73d1b91afcb48f303663a4586b645d8edc16486cf4e838cf7d99",
+    "apps/desktop/src/main.rs": "b0537651500f1de19af76a6dc6efed9e27c8feece7a12379d06d401529933c82",
+    "crates/media/src/lib.rs": "f65e2e98427713e8e29e2cce88435dea451037acf1a6ac2c0f1ced6b04c7ebc7",
+    "crates/network/src/client.rs": "0d8590c283d7fdf8016bc1f41834502c512240b8f63d1e61412052cf02a857ae"
+  },
+  "render_fixture_host": {
+    "path": ".build/gui-walkthrough/display-matrix-host-fixed/bin/lancast",
+    "sha256": "a4dec49957af4bf66f25c391121c4ff68c2413b27d5239f1db3e2a9ced5a8cc5",
+    "version_label": "0.2.8",
+    "note": "Modified compact-layout UI identical to candidate 0.2.9; built before version bump and network-health change. Generated render state; no service capture."
+  },
+  "installed_binary_sha256": "e2f046a7505fed680c833d9ee78a14b5ae00628adadb3442a7c71a7d2c91dcbc",
+  "default_profile_absent": true,
+  "published_dist": {
+    "LANCast-0.2.8-Windows-x64-viewer-only-Setup.exe": "ed984598f2b7d7fc9a55fdf3202be132a93a3090b03f4f317260be7846a21aa3",
+    "lancast-viewer_0.2.8~dev1_amd64.deb": "6dd85546e9730d332bb65c57bb4d9b5668624f6e7cc460470032fda0ea3a9654",
+    "LANCast-0.2.8-branding.zip": "866f712eef732296b8d9186505a00b4764bb432238a9be3badaf110e2de7a1ed",
+    "LANCast-0.2.8-Windows-x64-host-and-viewer-Setup.exe": "3c5ad74ddfc5bc09186344654a3a29bd6637577aec56c468b048a1457d059569",
+    "lancast_0.2.8~dev1_amd64.deb": "8dc497292ffeab6ed9f365da48c344b45b01442354471b16239c2373be4c151f",
+    "LANCast-0.2.8-source.tar.gz": "d60fd74ca4b877c87b21e4ab76824ccf63a7d09986d5393424a23478bfae7ad3",
+    "LANCast-0.2.8-Ubuntu26.04-amd64-offline.tar.gz": "14038c81f23a9b128fc89ef9886be189c45b35e2665bb442a6b85f101d4624d7",
+    "SHA256SUMS-0.2.8.txt": "044b04998fb1d9b59d3cdb8a19ef828fee75321034b2364d44c6d7ea7c5f82ae"
+  }
+}

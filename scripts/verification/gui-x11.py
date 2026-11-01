@@ -149,7 +149,7 @@ else:
         combo(a.values[0])
     elif a.action == 'resize':
         width,height = map(int,a.values)
-        assert 640 <= width <= 1600 and 480 <= height <= 1000
+        assert 640 <= width <= 3200 and 480 <= height <= 2400
         x.XResizeWindow(d,window,width,height)
     elif a.action == 'type':
         value = a.text_file.read_text() if a.text_file else a.values[0]

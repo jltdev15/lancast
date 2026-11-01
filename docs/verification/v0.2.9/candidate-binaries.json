@@ -1,0 +1,43 @@
+{
+  "version": "0.2.9",
+  "protocol": 2,
+  "status": "Ubuntu candidate; not installed on desktop; physical checks pending",
+  "profiles": {
+    "host": {
+      "file": ".build/display-20261101/release/lancast-host",
+      "sha256": "168cb22d21611a4435c0ba8ec0b82d46719e1ec3947d25022e9286ffbba4cba3",
+      "version": "LANCast 0.2.9 \u00b7 protocol 2 \u00b7 host and viewer",
+      "diagnostics": {
+        "app": "LANCast",
+        "capture": "XDG ScreenCast portal + PipeWire \u00b7 GStreamer 1.28.2",
+        "media": "WebRTC DTLS-SRTP / VP8",
+        "missing_elements": [],
+        "protocol": 2,
+        "udp_ports": [
+          49152,
+          49215
+        ],
+        "version": "0.2.9",
+        "viewer_only": false
+      }
+    },
+    "viewer": {
+      "file": ".build/display-20261101/release/lancast-viewer",
+      "sha256": "55896d3469a7379d3629c05f7a9a58f2009391fa40d1f2bd3cdc1950e2921cf3",
+      "version": "LANCast 0.2.9 \u00b7 protocol 2 \u00b7 viewer-only",
+      "diagnostics": {
+        "app": "LANCast",
+        "capture": "XDG ScreenCast portal + PipeWire \u00b7 GStreamer 1.28.2",
+        "media": "WebRTC DTLS-SRTP / VP8",
+        "missing_elements": [],
+        "protocol": 2,
+        "udp_ports": [
+          49152,
+          49215
+        ],
+        "version": "0.2.9",
+        "viewer_only": true
+      }
+    }
+  }
+}

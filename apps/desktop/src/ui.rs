@@ -39,6 +39,7 @@ pub enum Field {
 #[derive(Clone)]
 pub enum Message {
     Tick,
+    Viewport(iced::Size),
     Focus(bool),
     Escape,
     Nav(Page),
@@ -113,6 +114,7 @@ pub struct App {
     confirm: Option<&'static str>,
     closing: bool,
     local_notice: String,
+    viewport: iced::Size,
 }
 fn x11_window_id(value: &str) -> Option<u64> {
     let value = value.trim();
@@ -162,6 +164,7 @@ impl App {
             confirm: None,
             closing: false,
             local_notice: String::new(),
+            viewport: iced::Size::new(1180.0, 780.0),
         }
     }
     fn send(&mut self, cmd: Command) {
@@ -172,6 +175,7 @@ impl App {
     }
     pub fn update(&mut self, msg: Message) -> Task<Message> {
         match msg {
+            Message::Viewport(size) => self.viewport = size,
             Message::Focus(backward) => {
                 return if backward {
                     widget::operation::focus_previous()
@@ -456,6 +460,11 @@ impl App {
                 ))
                 .size(11),
             );
+        let nav: Element<'_, Message> = if self.viewport.height < 620.0 {
+            scrollable(nav).height(Length::Fill).into()
+        } else {
+            nav.into()
+        };
         let sidebar = container(nav)
             .padding(24)
             .width(226)
@@ -511,6 +520,13 @@ impl App {
                 .style(container::rounded_box),
             );
         }
+        // Give compact pages natural height instead of compressing buttons to zero.
+        // The capture Stop control above stays outside this scrolling region.
+        let content = if self.compact() {
+            scrollable(content).height(Length::Fill).into()
+        } else {
+            content
+        };
         body = body.push(content);
         if !self.state.notice.is_empty() {
             body = body.push(
@@ -534,6 +550,23 @@ impl App {
                 })
         ]
         .into()
+    }
+    fn compact(&self) -> bool {
+        self.viewport.width < 900.0 || self.viewport.height < 720.0
+    }
+    fn picture_height(&self) -> Length {
+        if self.compact() {
+            Length::Fixed(240.0)
+        } else {
+            Length::Fill
+        }
+    }
+    fn list_height(&self) -> Length {
+        if self.compact() {
+            Length::Shrink
+        } else {
+            Length::Fill
+        }
     }
     fn welcome(&self) -> Element<'_, Message> {
         let mut c=column![text("Share your screen. Stay on your LAN.").size(32),text("Host a local presentation or join as a named viewer. Your computer stays in your control.").size(17),space().height(24),text("Join a session").size(22),text("Find a host on your selected LAN, compare their identity, and request admission."),button("Find a session").padding([12,20]).on_press(Message::Nav(Page::Browse))].spacing(14).max_width(760);
@@ -688,7 +721,7 @@ impl App {
                     "No join requests yet. Share the LAN address with viewers.",
                 ));
             }
-            c.push(scrollable(people).height(Length::Fill)).into()
+            c.push(scrollable(people).height(self.list_height())).into()
         } else {
             scrollable(
                 column![
@@ -842,7 +875,7 @@ impl App {
                 text(&v.message).size(13).width(Length::Fill)
             ]
             .spacing(5),
-            self.picture(empty),
+            container(self.picture(empty)).height(self.picture_height()),
             row![
                 button("Fit").on_press(Message::Fit),
                 text("Zoom"),
@@ -898,11 +931,14 @@ impl App {
                 Field::WindowId,
             ));
         }
-        c = c.push(self.picture(if self.state.busy {
-            "Waiting for source permission…"
-        } else {
-            "Select a source to start a local preview"
-        }));
+        c = c.push(
+            container(self.picture(if self.state.busy {
+                "Waiting for source permission…"
+            } else {
+                "Select a source to start a local preview"
+            }))
+            .height(self.picture_height()),
+        );
         let mut actions = row![
             button("Cancel / release preview").on_press(Message::Stop),
             button("Back to session").on_press(Message::Nav(Page::Host))
@@ -938,7 +974,7 @@ impl App {
         if self.state.history.is_empty() {
             entries = entries.push(text("No local session history."));
         }
-        column![text("History & attendance").size(30),text("Records stay on this computer. Connected durations exclude reconnect gaps; interrupted sessions retain only the last saved duration."),scrollable(entries).height(Length::Fill),self.input("CSV output path",&self.export_path,Field::ExportPath),row![button("Export attendance CSV").padding(10).on_press(Message::Export),button("Refresh").on_press(Message::Refresh),button("Delete local history…").style(button::danger).on_press(Message::DeletePrompt)].spacing(10).wrap()].spacing(16).into()
+        column![text("History & attendance").size(30),text("Records stay on this computer. Connected durations exclude reconnect gaps; interrupted sessions retain only the last saved duration."),scrollable(entries).height(self.list_height()),self.input("CSV output path",&self.export_path,Field::ExportPath),row![button("Export attendance CSV").padding(10).on_press(Message::Export),button("Refresh").on_press(Message::Refresh),button("Delete local history…").style(button::danger).on_press(Message::DeletePrompt)].spacing(10).wrap()].spacing(16).into()
     }
     fn settings(&self) -> Element<'_, Message> {
         let scope = self

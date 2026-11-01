@@ -1,0 +1,237 @@
+{
+  "role": "viewer",
+  "checks": [
+    {
+      "scale": 1,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "fit_pixels": [
+        894,
+        503
+      ],
+      "fit_after_zoom_pixels": [
+        894,
+        503
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "fit_pixels": [
+        1117,
+        628
+      ],
+      "fit_after_zoom_pixels": [
+        1117,
+        628
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "fit_pixels": [
+        1341,
+        755
+      ],
+      "fit_after_zoom_pixels": [
+        1341,
+        755
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "fit_pixels": [
+        1788,
+        1006
+      ],
+      "fit_after_zoom_pixels": [
+        1788,
+        1006
+      ],
+      "viewer_actions": true
+    }
+  ]
+}

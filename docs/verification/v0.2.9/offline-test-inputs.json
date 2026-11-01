@@ -1,0 +1,11 @@
+{
+  "base_archive_sha256": "a496a960472ce474a59590b8987d3a1135d3cbef1991f3b1abe8cacfea8bf85a",
+  "retained_fixture": {
+    "lancast.sqlite3": "35b266c161a38221e0190b1032eca308ef753c2485c9caf42613485659b2d421",
+    "diagnostics.log": "1586990223589d961ea846845514232d2491cb6013e00b26e38079b22953ada5",
+    "host-key.der": "9dbe3db3046fb8d626cb52e5515a20e356f30827f6ff0a500d6aa6ce37dd1bd7",
+    "host-cert.der": "a6ffcc6f0e52f3a22efc97637059ce49deeaf8494f65958ebfb1e7cc56be1d46"
+  },
+  "previous_stage": ".build/offline-release-nh2cosab",
+  "profile_note": "Private synthetic upgrade fixture, not the normal user account."
+}

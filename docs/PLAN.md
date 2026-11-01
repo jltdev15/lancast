@@ -22,3 +22,11 @@ close basic playback in both Windows/Ubuntu directions. The [0.2.8 protocol stre
 physical multi-device capacity/latency, remaining platform/fault behavior
 and clean-machine offline verification. Do not repeat the two basic playback
 tests without a regression or another specific reason.
+
+
+The 0.2.9 Ubuntu candidate addresses compact-window control clipping, unsupported
+portal pointer modes and the recovery budget after quick source resizes. See
+[Wayland/display verification](WAYLAND_DISPLAY.md). It is staged separately while
+the user is unavailable; the desktop installation and published dist remain 0.2.8.
+Synthetic virtual-display checks do not close physical Wayland scaling/hotplug,
+monitor/cursor appearance, clean graphical installation or Windows release gates.

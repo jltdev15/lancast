@@ -1,0 +1,116 @@
+{
+  "method": "strace -f outgoing connect/sendto/sendmsg/sendmmsg of test executable and children; excludes build tools and unrelated OS traffic",
+  "scope": "service",
+  "wan": "absent",
+  "routes": [
+    {
+      "dst": "10.77.0.0/24",
+      "dev": "enp0s31f6",
+      "protocol": "kernel",
+      "scope": "link",
+      "prefsrc": "10.77.0.1",
+      "flags": []
+    }
+  ],
+  "selected_lan_address": "10.77.0.1",
+  "ipv4_destination_references": 1551,
+  "destinations": [
+    {
+      "address": "10.77.0.1",
+      "port": 44977,
+      "references": 3
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 47100,
+      "references": 32
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 49152,
+      "references": 504
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 49153,
+      "references": 691
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 33165,
+      "references": 11
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 37366,
+      "references": 11
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 44504,
+      "references": 10
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 44583,
+      "references": 6
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 49699,
+      "references": 10
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 51114,
+      "references": 15
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 54513,
+      "references": 6
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 55788,
+      "references": 6
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 57091,
+      "references": 6
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 58530,
+      "references": 6
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 59590,
+      "references": 48
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 59706,
+      "references": 6
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 59742,
+      "references": 11
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 59957,
+      "references": 6
+    },
+    {
+      "address": "224.0.0.251",
+      "port": 5353,
+      "references": 163
+    }
+  ],
+  "violations": [],
+  "limits": "Same-machine service/decoder workflow; private veth for WAN-absent mode. A default route is route availability, not a public connectivity probe. No physical two-device or Wayland traffic audit is inferred."
+}

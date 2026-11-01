@@ -1,0 +1,27 @@
+{
+  "role": "viewer",
+  "checks": [
+    {
+      "scale": 2.0,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 2.0,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    }
+  ]
+}

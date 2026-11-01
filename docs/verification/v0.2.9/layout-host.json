@@ -1,0 +1,1081 @@
+{
+  "role": "host",
+  "checks": [
+    {
+      "scale": 1,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "confirm",
+      "reachable": [
+        "End / leave & close",
+        "Cancel"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "confirm",
+      "reachable": [
+        "End / leave & close",
+        "Cancel"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "fit_pixels": [
+        894,
+        503
+      ],
+      "fit_after_zoom_pixels": [
+        894,
+        503
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    },
+    {
+      "scale": 1,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "confirm",
+      "reachable": [
+        "End / leave & close",
+        "Cancel"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "confirm",
+      "reachable": [
+        "End / leave & close",
+        "Cancel"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "confirm",
+      "reachable": [
+        "End / leave & close",
+        "Cancel"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "fit_pixels": [
+        1117,
+        628
+      ],
+      "fit_after_zoom_pixels": [
+        1117,
+        628
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    },
+    {
+      "scale": 1.25,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "confirm",
+      "reachable": [
+        "End / leave & close",
+        "Cancel"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "confirm",
+      "reachable": [
+        "End / leave & close",
+        "Cancel"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "confirm",
+      "reachable": [
+        "End / leave & close",
+        "Cancel"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "fit_pixels": [
+        1341,
+        755
+      ],
+      "fit_after_zoom_pixels": [
+        1341,
+        755
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    },
+    {
+      "scale": 1.5,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "confirm",
+      "reachable": [
+        "End / leave & close",
+        "Cancel"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        640,
+        480
+      ],
+      "scenario": "confirm",
+      "reachable": [
+        "End / leave & close",
+        "Cancel"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        800,
+        600
+      ],
+      "scenario": "confirm",
+      "reachable": [
+        "End / leave & close",
+        "Cancel"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "welcome",
+      "reachable": [
+        "Find a session"
+      ]
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "host",
+      "reachable": [
+        "Pause",
+        "End session",
+        "Remove"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "source",
+      "reachable": [
+        "Show pointer in shared content",
+        "Start broadcasting"
+      ],
+      "stop_click": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "viewer",
+      "reachable": [
+        "Fit",
+        "Fullscreen",
+        "Leave session"
+      ],
+      "fit_pixels": [
+        1788,
+        1006
+      ],
+      "fit_after_zoom_pixels": [
+        1788,
+        1006
+      ],
+      "viewer_actions": true
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "settings",
+      "reachable": [
+        "Change password"
+      ]
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "history",
+      "reachable": [
+        "Delete local history\u2026"
+      ]
+    },
+    {
+      "scale": 2,
+      "logical_size": [
+        1180,
+        780
+      ],
+      "scenario": "confirm",
+      "reachable": [
+        "End / leave & close",
+        "Cancel"
+      ],
+      "stop_click": true
+    }
+  ]
+}

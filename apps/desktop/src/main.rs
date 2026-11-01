@@ -55,6 +55,9 @@ fn main() -> iced::Result {
                 iced::time::every(timing::UI_TICK).map(|_| ui::Message::Tick),
                 iced::window::close_requests().map(|_| ui::Message::CloseRequested),
                 iced::event::listen_with(|event, _, _| match event {
+                    iced::Event::Window(iced::window::Event::Resized(size)) => {
+                        Some(ui::Message::Viewport(size))
+                    }
                     iced::Event::Keyboard(iced::keyboard::Event::KeyPressed {
                         key: iced::keyboard::Key::Named(iced::keyboard::key::Named::Tab),
                         modifiers,

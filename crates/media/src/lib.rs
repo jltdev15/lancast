@@ -40,6 +40,37 @@ fn portal_session(wayland_available: bool, session_type: Option<&str>) -> bool {
     wayland_available || session_type.is_some_and(|s| s.eq_ignore_ascii_case("wayland"))
 }
 
+// Version 1 has only the default Hidden behavior. Metadata cursors are not
+// composited by this pipeline, so they cannot satisfy the Show pointer option.
+#[cfg(target_os = "linux")]
+fn portal_cursor_mode(
+    version: u32,
+    show: bool,
+    hidden: bool,
+    embedded: bool,
+) -> Result<Option<ashpd::desktop::screencast::CursorMode>> {
+    use ashpd::desktop::screencast::CursorMode;
+    if version < 2 {
+        if show {
+            bail!(
+                "This desktop portal cannot show the pointer. Turn off Show pointer or update the desktop portal."
+            );
+        }
+        return Ok(None);
+    }
+    if show && embedded {
+        Ok(Some(CursorMode::Embedded))
+    } else if !show && hidden {
+        Ok(Some(CursorMode::Hidden))
+    } else if !show {
+        bail!("This desktop portal cannot hide the pointer.")
+    } else {
+        bail!(
+            "This desktop portal cannot show the pointer. Turn off Show pointer or update the desktop portal."
+        )
+    }
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct Diagnostics {
     pub backend: String,
@@ -201,18 +232,19 @@ impl Capture {
                 let mut options = SelectSourcesOptions::default()
                     .set_sources(Some(requested.into()))
                     .set_multiple(false);
-                if proxy.version() >= 2 {
-                    let modes = proxy.available_cursor_modes().await?;
-                    let mode = if cursor {
-                        CursorMode::Embedded
-                    } else {
-                        CursorMode::Hidden
-                    };
-                    if modes.contains(mode) {
-                        options = options.set_cursor_mode(mode);
-                    } else if !cursor {
-                        bail!("This desktop portal cannot hide the pointer.");
-                    }
+                let version = proxy.version();
+                let modes = if version >= 2 {
+                    Some(proxy.available_cursor_modes().await?)
+                } else {
+                    None
+                };
+                if let Some(mode) = portal_cursor_mode(
+                    version,
+                    cursor,
+                    modes.is_some_and(|m| m.contains(CursorMode::Hidden)),
+                    modes.is_some_and(|m| m.contains(CursorMode::Embedded)),
+                )? {
+                    options = options.set_cursor_mode(mode);
                 }
                 proxy
                     .select_sources(s, options)
@@ -670,5 +702,33 @@ mod session_tests {
         assert!(super::portal_session(true, Some("x11")));
         assert!(!super::portal_session(false, Some("x11")));
         assert!(!super::portal_session(false, None));
+    }
+}
+
+#[cfg(all(test, target_os = "linux"))]
+mod cursor_tests {
+    use super::portal_cursor_mode;
+    use ashpd::desktop::screencast::CursorMode;
+    #[test]
+    fn pointer_choice_is_honored_or_rejected() {
+        assert_eq!(
+            portal_cursor_mode(2, true, true, true).unwrap(),
+            Some(CursorMode::Embedded)
+        );
+        assert_eq!(
+            portal_cursor_mode(2, false, true, true).unwrap(),
+            Some(CursorMode::Hidden)
+        );
+        assert!(
+            portal_cursor_mode(2, true, true, false).is_err(),
+            "must not silently hide a requested pointer"
+        );
+        assert!(portal_cursor_mode(2, false, false, true).is_err());
+        assert!(portal_cursor_mode(1, true, false, false).is_err());
+        assert_eq!(portal_cursor_mode(1, false, false, false).unwrap(), None);
+        assert!(
+            portal_cursor_mode(6, true, false, false).is_err(),
+            "metadata alone is not embedded"
+        );
     }
 }

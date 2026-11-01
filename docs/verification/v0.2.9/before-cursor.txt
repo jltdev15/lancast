@@ -1,0 +1,50 @@
+   Compiling futures-util v0.3.34
+   Compiling num-traits v0.2.19
+   Compiling rustix v1.1.6
+   Compiling futures-channel v0.3.34
+   Compiling zvariant_utils v4.2.0
+   Compiling uuid v1.29.0
+   Compiling mio v1.2.4
+   Compiling fastrand v2.5.0
+   Compiling tracing v0.1.44
+   Compiling x11rb-protocol v0.13.2
+   Compiling futures-lite v2.6.1
+   Compiling tokio v1.54.1
+   Compiling num-integer v0.1.47
+   Compiling chrono v0.4.45
+   Compiling zvariant v5.15.1
+   Compiling num-rational v0.4.2
+   Compiling futures-executor v0.3.34
+   Compiling glib v0.22.10
+   Compiling lancast-core v0.2.8 (/home/jltdev/Desktop/web-apps/lancast/crates/core)
+   Compiling zbus_names v4.3.5
+   Compiling gethostname v1.1.0
+   Compiling x11rb v0.13.2
+   Compiling zbus v5.19.0
+   Compiling gstreamer v0.25.4
+   Compiling ashpd v0.13.13
+   Compiling gstreamer-base v0.25.4
+   Compiling gstreamer-video v0.25.4
+   Compiling gstreamer-app v0.25.2
+   Compiling lancast-media v0.2.8 (/home/jltdev/Desktop/web-apps/lancast/crates/media)
+    Finished `test` profile [unoptimized] target(s) in 13.82s
+     Running unittests src/lib.rs (target/debug/deps/lancast_media-67b9e37756cf16b9)
+
+running 1 test
+test cursor_tests::pointer_choice_is_honored_or_rejected ... FAILED
+
+failures:
+
+---- cursor_tests::pointer_choice_is_honored_or_rejected stdout ----
+
+thread 'cursor_tests::pointer_choice_is_honored_or_rejected' (627) panicked at crates/media/src/lib.rs:709:9:
+must not silently hide a requested pointer
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    cursor_tests::pointer_choice_is_honored_or_rejected
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p lancast-media --lib`
