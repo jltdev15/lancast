@@ -1,0 +1,29 @@
+{
+  "duration_seconds": 60,
+  "viewers": 10,
+  "quality": "balanced",
+  "viewer_path": "production Backend",
+  "topology": "same Ubuntu machine; separate processes; selected physical IPv4 address; private source and viewer Xvfb displays; traffic stays local to this machine",
+  "binary_sha256": "f3b6daebf2b9da061a6d124e5ab9abc31975d724b02da0cf7685059a6f5e7a55",
+  "os": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "delay_method": "inverse 48-bit epoch-ms cells painted in the owned source; sampled after decoded iced handle update; excludes physical display scanout",
+  "cpu_units": "one logical CPU = 100%",
+  "sample_interval_seconds": 1,
+  "slow_viewer": null,
+  "slow_ui_delay_ms": 0,
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-1245U",
+  "system_load_before": [
+    8.1435546875,
+    4.4384765625,
+    2.2451171875
+  ],
+  "passed": false,
+  "error": "viewer-10 failed; see its log",
+  "runner_seconds": 10.394455740000012,
+  "system_load_after": [
+    7.365234375,
+    4.39208984375,
+    2.25341796875
+  ],
+  "wall_clock_drift_seconds": 9.4680535767111e-06
+}

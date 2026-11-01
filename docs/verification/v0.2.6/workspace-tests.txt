@@ -1,0 +1,103 @@
+   Compiling lancast v0.2.6 (/home/jltdev/Desktop/web-apps/lancast/apps/desktop)
+    Finished `test` profile [unoptimized] target(s) in 7.04s
+     Running unittests src/main.rs (target/debug/deps/lancast-d0ab13e169cb0d43)
+
+running 10 tests
+test backend::live_tests::offline_service_pairing_discovery_join_share_and_export ... ignored, real LAN/mDNS/X11 service workflow; run explicitly with an isolated DISPLAY
+test backend::live_tests::real_capture_session_preview_pause_resume_stop_and_attendance ... ignored, requires a real private LAN and isolated X11 DISPLAY or interactive Wayland permission
+test backend::ubuntu_tests::desktop_lock_signal_stops_capture_without_auto_resume ... ignored, private D-Bus and Xvfb under scripts/verification/ubuntu-edge-cases.sh
+test backend::ubuntu_tests::offline_firewall_reconnect_and_adapter_loss ... ignored, run scripts/verification/ubuntu-edge-cases.sh in its private network namespace
+test backend::ubuntu_tests::physical::portal_revocation_lock_and_suspend ... ignored, interactive real GNOME permission revocation/lock/suspend; opt in explicitly
+test backend::ubuntu_tests::physical_wayland_denial_and_source_close ... ignored, interactive physical Wayland: Cancel first dialog, select temporary test window second
+test backend::ubuntu_tests::service_workflow_with_transport_reconnect_and_export ... ignored, explicit X11 workflow with real LAN traffic; use the verification runners
+test backend::ubuntu_tests::x11_resize_source_close_suspend_gap_and_cleanup ... ignored, run scripts/verification/ubuntu-edge-cases.sh with its isolated Xvfb
+test ui::tests::x11_resource_ids_accept_standard_hex_and_decimal_but_never_root_default ... ok
+test backend::tests::service_enforces_admin_profile_and_password_change ... ok
+
+test result: ok. 2 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 27.18s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_core-3e31a2c13d41043d)
+
+running 6 tests
+test scope::tests::numeric_lan_only_no_manual_bypass ... ok
+test session::tests::names_are_unicode_and_not_word_count_rules ... ok
+test session::expiry_tests::expired_reconnect_and_ended_credentials_are_rejected ... ok
+test session::tests::admission_revocation_lifecycle_and_locked_reconnect ... ok
+test session::tests::atomic_approval_cap_with_pending_requests ... ok
+test auth::tests::auth_and_rate_limit_and_viewer_boundary ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.72s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_media-cce189f38d3ce35e)
+
+running 2 tests
+test scaling_tests::preserve_aspect_and_never_upscale ... ok
+test session_tests::xwayland_ui_does_not_force_x11_capture_in_a_wayland_session ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_network-681e91bd1b915204)
+
+running 5 tests
+test client::tests::waiting_room_health_and_blocked_media_have_distinct_retry_rules ... ok
+test rtc::tests::windows_unnamed_interfaces_keep_only_the_selected_ipv4_candidate ... ok
+test wire::tests::viewers_cannot_send_media_and_packets_are_bounded ... ok
+test rtc::tests::ice_policy_rejects_other_addresses_ports_directions_and_channels ... ok
+test rtc::tests::bounded_depacketization_drops_gaps_and_requires_fresh_keyframes ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/secure_session.rs (target/debug/deps/secure_session-378325fbdb83483f)
+
+running 3 tests
+test fresh_media_generations_release_udp_and_clear_late_frames ... ignored, opens admitted WebRTC peers on the selected private LAN
+test scoped_mdns_advertisement_and_unregister ... ignored, requires multicast on an allowed physical private LAN interface
+test tls_pairing_admission_revocation_and_stale_frame_clearing ... ignored, opens a real interface-bound LAN socket; run explicitly on an allowed private LAN
+
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_protocol-cb073415424a0737)
+
+running 1 test
+test tests::bounded_versioned_strict_protocol ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_storage-47ccfd49956817f1)
+
+running 3 tests
+test tests::formula_injection_is_neutralized ... ok
+test attendance_tests::transition_timestamps_preserve_reconnect_gaps_and_one_person ... ok
+test tests::schema_and_crash_recovery_and_trust ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_media
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_network
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_protocol
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

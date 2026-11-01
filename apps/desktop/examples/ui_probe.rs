@@ -3,6 +3,8 @@
 mod backend;
 #[path = "../src/branding.rs"]
 mod branding;
+#[path = "../src/timing.rs"]
+mod timing;
 #[path = "../src/ui.rs"]
 mod ui;
 use iced::{Element, Task};
@@ -76,7 +78,7 @@ fn main() -> iced::Result {
         .window(branding::window_settings())
         .subscription(|_| {
             iced::Subscription::batch([
-                iced::time::every(Duration::from_millis(50)).map(|_| Msg::Tick),
+                iced::time::every(timing::UI_TICK).map(|_| Msg::Tick),
                 iced::window::close_requests().map(|_| Msg::App(ui::Message::CloseRequested)),
             ])
         })

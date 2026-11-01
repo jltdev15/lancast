@@ -1,0 +1,117 @@
+{
+  "duration_seconds": 30,
+  "viewers": 1,
+  "quality": "high",
+  "viewer_path": "production Backend",
+  "topology": "same Ubuntu machine; separate processes; selected physical IPv4 address; private source Xvfb and independent viewer Xvfb displays (unless shared diagnostic mode); traffic stays local to this machine",
+  "binary_sha256": "437d73b1b587ebb91b2dc5cef16cd5cbb62c6f485f77d4e05a9964a120619099",
+  "os": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "delay_method": "inverse 48-bit epoch-ms cells painted in the owned source; sampled after decoded iced handle update; excludes physical display scanout",
+  "cpu_units": "one logical CPU = 100%",
+  "sample_interval_seconds": 1,
+  "slow_viewer": null,
+  "slow_ui_delay_ms": 0,
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-1245U",
+  "system_load_before": [
+    7.65966796875,
+    4.3935546875,
+    2.568359375
+  ],
+  "returncodes": {
+    "host": 0,
+    "viewer-1": 0
+  },
+  "metrics": {
+    "host": {
+      "elapsed_seconds": 42.308527105,
+      "encoded": 1051,
+      "fps": 24.841328023347646,
+      "payload_mbps": 1.4587406422074736,
+      "quality": "High",
+      "role": "host"
+    },
+    "viewer-1": {
+      "decoded_callbacks": 728,
+      "elapsed_seconds": 30.061584062,
+      "first_frame_seconds": 0.965544966,
+      "maximum_ui_frame_gap_ms": 90.31919099999999,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 139,
+        "p50": 92,
+        "p95": 114,
+        "p99": 123
+      },
+      "ui_updates": 722,
+      "visual_timestamp_samples": 722,
+      "steady_ui_fps": 24.780005196622106,
+      "profile_target_fps": 25,
+      "ui_is_deliberately_slow": false
+    }
+  },
+  "resources": {
+    "source-xvfb": {
+      "cpu_mean": 10.56847669428244,
+      "cpu_peak": 11.981696532727778,
+      "rss_peak_kib": 81152,
+      "rss_first_window_kib": 81152.0,
+      "rss_last_window_kib": 81152.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 12.0,
+      "fd_last": 12.0
+    },
+    "source": {
+      "cpu_mean": 1.664359296290777,
+      "cpu_peak": 2.9960465936812586,
+      "rss_peak_kib": 12632,
+      "rss_first_window_kib": 12598.0,
+      "rss_last_window_kib": 12598.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 5.0,
+      "fd_last": 5.0
+    },
+    "host": {
+      "cpu_mean": 36.116265222145486,
+      "cpu_peak": 40.940252041811945,
+      "rss_peak_kib": 129252,
+      "rss_first_window_kib": 126200.0,
+      "rss_last_window_kib": 126200.0,
+      "threads_first": 9.0,
+      "threads_last": 9.0,
+      "fd_first": 20.0,
+      "fd_last": 20.0
+    },
+    "viewer-1-xvfb": {
+      "cpu_mean": 1.8307958981785128,
+      "cpu_peak": 2.9964864817620316,
+      "rss_peak_kib": 63772,
+      "rss_first_window_kib": 63772.0,
+      "rss_last_window_kib": 63772.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 14.0,
+      "fd_last": 14.0
+    },
+    "viewer-1": {
+      "cpu_mean": 47.93308444347975,
+      "cpu_peak": 55.910022770326904,
+      "rss_peak_kib": 163360,
+      "rss_first_window_kib": 163360.0,
+      "rss_last_window_kib": 163360.0,
+      "threads_first": 29.0,
+      "threads_last": 29.0,
+      "fd_first": 39.0,
+      "fd_last": 39.0
+    }
+  },
+  "passed": true,
+  "runner_seconds": 44.002911524999945,
+  "system_load_after": [
+    4.15576171875,
+    3.94140625,
+    2.50244140625
+  ],
+  "wall_clock_drift_seconds": 1.1725198419298977e-05
+}

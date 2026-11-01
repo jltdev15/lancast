@@ -1,0 +1,61 @@
+{
+  "monitor_seconds": 1686.4497076779994,
+  "scope": "exact owned UDP media socket inodes; observations begin about one minute into the soak",
+  "roles": {
+    "host": {
+      "initial_media_sockets": 10,
+      "new_media_sockets": 0,
+      "observed_udp_drops": 0
+    },
+    "viewer-1": {
+      "initial_media_sockets": 1,
+      "new_media_sockets": 0,
+      "observed_udp_drops": 0
+    },
+    "viewer-2": {
+      "initial_media_sockets": 1,
+      "new_media_sockets": 0,
+      "observed_udp_drops": 0
+    },
+    "viewer-3": {
+      "initial_media_sockets": 1,
+      "new_media_sockets": 0,
+      "observed_udp_drops": 0
+    },
+    "viewer-4": {
+      "initial_media_sockets": 1,
+      "new_media_sockets": 0,
+      "observed_udp_drops": 0
+    },
+    "viewer-5": {
+      "initial_media_sockets": 1,
+      "new_media_sockets": 0,
+      "observed_udp_drops": 0
+    },
+    "viewer-6": {
+      "initial_media_sockets": 1,
+      "new_media_sockets": 0,
+      "observed_udp_drops": 0
+    },
+    "viewer-7": {
+      "initial_media_sockets": 1,
+      "new_media_sockets": 0,
+      "observed_udp_drops": 0
+    },
+    "viewer-8": {
+      "initial_media_sockets": 1,
+      "new_media_sockets": 0,
+      "observed_udp_drops": 0
+    },
+    "viewer-9": {
+      "initial_media_sockets": 1,
+      "new_media_sockets": 0,
+      "observed_udp_drops": 0
+    },
+    "viewer-10": {
+      "initial_media_sockets": 1,
+      "new_media_sockets": 0,
+      "observed_udp_drops": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "profile": "host",
+    "package": "lancast_0.2.6~dev1_amd64.deb",
+    "package_sha256": "31f1ca01ecd669b882e14ca54427e92880542dc7e888250d99c204d5da9cf50c",
+    "binary_matches_final_build": true,
+    "desktop_and_icon_sizes_match": true
+  },
+  {
+    "profile": "viewer",
+    "package": "lancast-viewer_0.2.6~dev1_amd64.deb",
+    "package_sha256": "b24fba3053b4050d5738ce1e46b2413c6f2d5e7c4c5b63130df7e066874bf511",
+    "binary_matches_final_build": true,
+    "desktop_and_icon_sizes_match": true
+  }
+]

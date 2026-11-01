@@ -1,0 +1,9 @@
+{
+  "observer_exit_code": 1,
+  "reason": "A /proc/PID/fd PermissionError occurred as a viewer exited; the observer saved its collected data in finally. The main soak and resource sampler completed successfully.",
+  "observation_duration_seconds": 1686.4497076779994,
+  "approx_start_after_host_ready_seconds": 114.1,
+  "observed_udp_drops": 0,
+  "observed_new_media_sockets": 0,
+  "future_helper_fix": "Skip transient PermissionError/ProcessLookupError/FileNotFoundError while processes exit."
+}

@@ -1,0 +1,486 @@
+{
+  "duration_seconds": 60,
+  "viewers": 10,
+  "quality": "balanced",
+  "viewer_path": "production Backend",
+  "topology": "same Ubuntu machine; separate processes; selected physical IPv4 address; private source Xvfb and independent viewer Xvfb displays (unless shared diagnostic mode); traffic stays local to this machine",
+  "binary_sha256": "437d73b1b587ebb91b2dc5cef16cd5cbb62c6f485f77d4e05a9964a120619099",
+  "os": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "delay_method": "inverse 48-bit epoch-ms cells painted in the owned source; sampled after decoded iced handle update; excludes physical display scanout",
+  "cpu_units": "one logical CPU = 100%",
+  "sample_interval_seconds": 1,
+  "slow_viewer": null,
+  "slow_ui_delay_ms": 0,
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-1245U",
+  "system_load_before": [
+    4.15576171875,
+    3.94140625,
+    2.50244140625
+  ],
+  "returncodes": {
+    "host": 0,
+    "viewer-1": 0,
+    "viewer-2": 0,
+    "viewer-3": 0,
+    "viewer-4": 0,
+    "viewer-5": 0,
+    "viewer-6": 0,
+    "viewer-7": 0,
+    "viewer-8": 0,
+    "viewer-9": 0,
+    "viewer-10": 0
+  },
+  "metrics": {
+    "host": {
+      "elapsed_seconds": 72.336554642,
+      "encoded": 1298,
+      "fps": 17.94390134315792,
+      "payload_mbps": 1.0608924406173268,
+      "quality": "Balanced",
+      "role": "host"
+    },
+    "viewer-1": {
+      "decoded_callbacks": 1064,
+      "elapsed_seconds": 60.060634426,
+      "first_frame_seconds": 0.962744957,
+      "maximum_ui_frame_gap_ms": 162.68010999999998,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 268,
+        "p50": 92,
+        "p95": 154,
+        "p99": 210
+      },
+      "ui_updates": 1041,
+      "visual_timestamp_samples": 1041,
+      "steady_ui_fps": 17.597921166804706,
+      "profile_target_fps": 18,
+      "ui_is_deliberately_slow": false
+    },
+    "viewer-2": {
+      "decoded_callbacks": 1032,
+      "elapsed_seconds": 60.061197309,
+      "first_frame_seconds": 0.903255642,
+      "maximum_ui_frame_gap_ms": 901.422009,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 247,
+        "p50": 91,
+        "p95": 156,
+        "p99": 206
+      },
+      "ui_updates": 1009,
+      "visual_timestamp_samples": 1009,
+      "steady_ui_fps": 17.039132390271977,
+      "profile_target_fps": 18,
+      "ui_is_deliberately_slow": false
+    },
+    "viewer-3": {
+      "decoded_callbacks": 1033,
+      "elapsed_seconds": 60.060648716,
+      "first_frame_seconds": 0.877081124,
+      "maximum_ui_frame_gap_ms": 913.782291,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 268,
+        "p50": 90,
+        "p95": 151,
+        "p99": 196
+      },
+      "ui_updates": 1012,
+      "visual_timestamp_samples": 1012,
+      "steady_ui_fps": 17.08244435296022,
+      "profile_target_fps": 18,
+      "ui_is_deliberately_slow": false
+    },
+    "viewer-4": {
+      "decoded_callbacks": 1034,
+      "elapsed_seconds": 60.061012801,
+      "first_frame_seconds": 0.812882741,
+      "maximum_ui_frame_gap_ms": 928.175025,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 292,
+        "p50": 91,
+        "p95": 158,
+        "p99": 203
+      },
+      "ui_updates": 1020,
+      "visual_timestamp_samples": 1020,
+      "steady_ui_fps": 17.19885503505459,
+      "profile_target_fps": 18,
+      "ui_is_deliberately_slow": false
+    },
+    "viewer-5": {
+      "decoded_callbacks": 1068,
+      "elapsed_seconds": 60.061611268,
+      "first_frame_seconds": 0.792661797,
+      "maximum_ui_frame_gap_ms": 172.67966,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 257,
+        "p50": 91,
+        "p95": 154,
+        "p99": 198
+      },
+      "ui_updates": 1044,
+      "visual_timestamp_samples": 1044,
+      "steady_ui_fps": 17.597747375467396,
+      "profile_target_fps": 18,
+      "ui_is_deliberately_slow": false
+    },
+    "viewer-6": {
+      "decoded_callbacks": 1069,
+      "elapsed_seconds": 60.06091505,
+      "first_frame_seconds": 0.726811189,
+      "maximum_ui_frame_gap_ms": 135.881494,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 253,
+        "p50": 91,
+        "p95": 150,
+        "p99": 192
+      },
+      "ui_updates": 1049,
+      "visual_timestamp_samples": 1049,
+      "steady_ui_fps": 17.662691973154498,
+      "profile_target_fps": 18,
+      "ui_is_deliberately_slow": false
+    },
+    "viewer-7": {
+      "decoded_callbacks": 1070,
+      "elapsed_seconds": 60.061668518,
+      "first_frame_seconds": 0.663569134,
+      "maximum_ui_frame_gap_ms": 169.05530399999998,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 263,
+        "p50": 91,
+        "p95": 154,
+        "p99": 199
+      },
+      "ui_updates": 1048,
+      "visual_timestamp_samples": 1048,
+      "steady_ui_fps": 17.62682663011317,
+      "profile_target_fps": 18,
+      "ui_is_deliberately_slow": false
+    },
+    "viewer-8": {
+      "decoded_callbacks": 1053,
+      "elapsed_seconds": 60.06142057,
+      "first_frame_seconds": 0.633044988,
+      "maximum_ui_frame_gap_ms": 927.406207,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 274,
+        "p50": 90,
+        "p95": 151,
+        "p99": 202
+      },
+      "ui_updates": 1031,
+      "visual_timestamp_samples": 1031,
+      "steady_ui_fps": 17.33178788605442,
+      "profile_target_fps": 18,
+      "ui_is_deliberately_slow": false
+    },
+    "viewer-9": {
+      "decoded_callbacks": 1054,
+      "elapsed_seconds": 60.06156663,
+      "first_frame_seconds": 0.573768645,
+      "maximum_ui_frame_gap_ms": 900.555416,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 287,
+        "p50": 90,
+        "p95": 153,
+        "p99": 202
+      },
+      "ui_updates": 1033,
+      "visual_timestamp_samples": 1033,
+      "steady_ui_fps": 17.348095491116034,
+      "profile_target_fps": 18,
+      "ui_is_deliberately_slow": false
+    },
+    "viewer-10": {
+      "decoded_callbacks": 1055,
+      "elapsed_seconds": 60.031352646,
+      "first_frame_seconds": 0.550396812,
+      "maximum_ui_frame_gap_ms": 919.845559,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 241,
+        "p50": 90,
+        "p95": 155,
+        "p99": 207
+      },
+      "ui_updates": 1032,
+      "visual_timestamp_samples": 1032,
+      "steady_ui_fps": 17.33327895532352,
+      "profile_target_fps": 18,
+      "ui_is_deliberately_slow": false
+    }
+  },
+  "resources": {
+    "source-xvfb": {
+      "cpu_mean": 13.744806013662553,
+      "cpu_peak": 15.656590289992206,
+      "rss_peak_kib": 67744,
+      "rss_first_window_kib": 67744.0,
+      "rss_last_window_kib": 67744.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 12.0,
+      "fd_last": 12.0
+    },
+    "source": {
+      "cpu_mean": 3.0377060349892466,
+      "cpu_peak": 3.9699466345591996,
+      "rss_peak_kib": 12796,
+      "rss_first_window_kib": 12628.0,
+      "rss_last_window_kib": 12700.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 5.0,
+      "fd_last": 5.0
+    },
+    "host": {
+      "cpu_mean": 37.165462299030224,
+      "cpu_peak": 71.78893330288501,
+      "rss_peak_kib": 81296,
+      "rss_first_window_kib": 81284.0,
+      "rss_last_window_kib": 81296.0,
+      "threads_first": 9.0,
+      "threads_last": 9.0,
+      "fd_first": 38.0,
+      "fd_last": 38.0
+    },
+    "viewer-1-xvfb": {
+      "cpu_mean": 5.162017809212048,
+      "cpu_peak": 6.969261424345925,
+      "rss_peak_kib": 63612,
+      "rss_first_window_kib": 63612.0,
+      "rss_last_window_kib": 63612.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 14.0,
+      "fd_last": 14.0
+    },
+    "viewer-1": {
+      "cpu_mean": 64.94156064829369,
+      "cpu_peak": 74.09625680345124,
+      "rss_peak_kib": 98756,
+      "rss_first_window_kib": 98484.0,
+      "rss_last_window_kib": 98556.0,
+      "threads_first": 29.0,
+      "threads_last": 29.0,
+      "fd_first": 39.0,
+      "fd_last": 39.0
+    },
+    "viewer-2-xvfb": {
+      "cpu_mean": 4.943397245618271,
+      "cpu_peak": 5.974539047783729,
+      "rss_peak_kib": 63668,
+      "rss_first_window_kib": 63668.0,
+      "rss_last_window_kib": 63668.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 15.0,
+      "fd_last": 15.0
+    },
+    "viewer-2": {
+      "cpu_mean": 61.598093531718995,
+      "cpu_peak": 74.14908447315617,
+      "rss_peak_kib": 98640,
+      "rss_first_window_kib": 96768.0,
+      "rss_last_window_kib": 98568.0,
+      "threads_first": 29.0,
+      "threads_last": 29.0,
+      "fd_first": 39.0,
+      "fd_last": 39.0
+    },
+    "viewer-3-xvfb": {
+      "cpu_mean": 5.136094569743846,
+      "cpu_peak": 6.97696410180946,
+      "rss_peak_kib": 63688,
+      "rss_first_window_kib": 63688.0,
+      "rss_last_window_kib": 63688.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 16.0,
+      "fd_last": 16.0
+    },
+    "viewer-3": {
+      "cpu_mean": 62.589050074933326,
+      "cpu_peak": 70.15591607899661,
+      "rss_peak_kib": 102148,
+      "rss_first_window_kib": 98488.0,
+      "rss_last_window_kib": 98548.0,
+      "threads_first": 29.0,
+      "threads_last": 29.0,
+      "fd_first": 39.0,
+      "fd_last": 39.0
+    },
+    "viewer-4-xvfb": {
+      "cpu_mean": 5.112203419821724,
+      "cpu_peak": 6.9572991797161325,
+      "rss_peak_kib": 63700,
+      "rss_first_window_kib": 63700.0,
+      "rss_last_window_kib": 63700.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 17.0,
+      "fd_last": 17.0
+    },
+    "viewer-4": {
+      "cpu_mean": 62.834350831743215,
+      "cpu_peak": 76.21687950429764,
+      "rss_peak_kib": 96628,
+      "rss_first_window_kib": 93016.0,
+      "rss_last_window_kib": 96604.0,
+      "threads_first": 29.0,
+      "threads_last": 29.0,
+      "fd_first": 39.0,
+      "fd_last": 39.0
+    },
+    "viewer-5-xvfb": {
+      "cpu_mean": 5.088160882829922,
+      "cpu_peak": 6.866492951064962,
+      "rss_peak_kib": 63624,
+      "rss_first_window_kib": 63624.0,
+      "rss_last_window_kib": 63624.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 18.0,
+      "fd_last": 18.0
+    },
+    "viewer-5": {
+      "cpu_mean": 63.33542774147524,
+      "cpu_peak": 76.24656990754023,
+      "rss_peak_kib": 102172,
+      "rss_first_window_kib": 98496.0,
+      "rss_last_window_kib": 100328.0,
+      "threads_first": 29.0,
+      "threads_last": 29.0,
+      "fd_first": 39.0,
+      "fd_last": 39.0
+    },
+    "viewer-6-xvfb": {
+      "cpu_mean": 5.159622876367794,
+      "cpu_peak": 7.9243358500481405,
+      "rss_peak_kib": 63612,
+      "rss_first_window_kib": 63612.0,
+      "rss_last_window_kib": 63612.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 19.0,
+      "fd_last": 19.0
+    },
+    "viewer-6": {
+      "cpu_mean": 64.39546690222933,
+      "cpu_peak": 75.3020360755109,
+      "rss_peak_kib": 103976,
+      "rss_first_window_kib": 100292.0,
+      "rss_last_window_kib": 100364.0,
+      "threads_first": 29.0,
+      "threads_last": 29.0,
+      "fd_first": 39.0,
+      "fd_last": 39.0
+    },
+    "viewer-7-xvfb": {
+      "cpu_mean": 5.015368861199861,
+      "cpu_peak": 6.913477080764507,
+      "rss_peak_kib": 63636,
+      "rss_first_window_kib": 63636.0,
+      "rss_last_window_kib": 63636.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 20.0,
+      "fd_last": 20.0
+    },
+    "viewer-7": {
+      "cpu_mean": 63.19112334223163,
+      "cpu_peak": 71.70754781911707,
+      "rss_peak_kib": 96832,
+      "rss_first_window_kib": 93196.0,
+      "rss_last_window_kib": 96796.0,
+      "threads_first": 29.0,
+      "threads_last": 29.0,
+      "fd_first": 39.0,
+      "fd_last": 39.0
+    },
+    "viewer-8-xvfb": {
+      "cpu_mean": 5.0149961327614285,
+      "cpu_peak": 5.974672074547667,
+      "rss_peak_kib": 63548,
+      "rss_first_window_kib": 63548.0,
+      "rss_last_window_kib": 63548.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 21.0,
+      "fd_last": 21.0
+    },
+    "viewer-8": {
+      "cpu_mean": 63.96292897481253,
+      "cpu_peak": 76.96867441065184,
+      "rss_peak_kib": 100340,
+      "rss_first_window_kib": 93244.0,
+      "rss_last_window_kib": 96716.0,
+      "threads_first": 29.0,
+      "threads_last": 29.0,
+      "fd_first": 39.0,
+      "fd_last": 39.0
+    },
+    "viewer-9-xvfb": {
+      "cpu_mean": 5.159360820120426,
+      "cpu_peak": 6.949207664395931,
+      "rss_peak_kib": 63652,
+      "rss_first_window_kib": 63652.0,
+      "rss_last_window_kib": 63652.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 22.0,
+      "fd_last": 22.0
+    },
+    "viewer-9": {
+      "cpu_mean": 64.3507387723508,
+      "cpu_peak": 73.48409447995888,
+      "rss_peak_kib": 98688,
+      "rss_first_window_kib": 98564.0,
+      "rss_last_window_kib": 98652.0,
+      "threads_first": 29.0,
+      "threads_last": 29.0,
+      "fd_first": 39.0,
+      "fd_last": 39.0
+    },
+    "viewer-10-xvfb": {
+      "cpu_mean": 5.137029087104784,
+      "cpu_peak": 6.948363990374359,
+      "rss_peak_kib": 63756,
+      "rss_first_window_kib": 63756.0,
+      "rss_last_window_kib": 63756.0,
+      "threads_first": 1.0,
+      "threads_last": 1.0,
+      "fd_first": 23.0,
+      "fd_last": 23.0
+    },
+    "viewer-10": {
+      "cpu_mean": 63.39020658269248,
+      "cpu_peak": 73.5888508483712,
+      "rss_peak_kib": 98676,
+      "rss_first_window_kib": 96744.0,
+      "rss_last_window_kib": 98618.0,
+      "threads_first": 29.0,
+      "threads_last": 29.0,
+      "fd_first": 39.0,
+      "fd_last": 39.0
+    }
+  },
+  "passed": true,
+  "runner_seconds": 74.1179063010004,
+  "system_load_after": [
+    12.287109375,
+    6.82080078125,
+    3.63134765625
+  ],
+  "wall_clock_drift_seconds": 8.375665856874548e-06
+}

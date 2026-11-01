@@ -1,0 +1,176 @@
+{
+  "duration_seconds": 60,
+  "viewers": 5,
+  "quality": "balanced",
+  "viewer_path": "production Backend",
+  "topology": "same Ubuntu machine; separate processes; selected physical IPv4 address; private source and viewer Xvfb displays; traffic stays local to this machine",
+  "binary_sha256": "de3c8f382673fe6af9ebb8275b6691400053d8cc0f673156a3b133a03f29e4d2",
+  "os": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "delay_method": "inverse 48-bit epoch-ms cells painted in the owned source; sampled after decoded iced handle update; excludes physical display scanout",
+  "cpu_units": "one logical CPU = 100%",
+  "sample_interval_seconds": 1,
+  "returncodes": {
+    "host": 0,
+    "viewer-1": 0,
+    "viewer-2": 0,
+    "viewer-3": 0,
+    "viewer-4": 0,
+    "viewer-5": 0
+  },
+  "metrics": {
+    "host": {
+      "elapsed_seconds": 72.3430551,
+      "encoded": 1298,
+      "fps": 17.942288975849458,
+      "payload_mbps": 1.0599744770801087,
+      "quality": "Balanced",
+      "role": "host"
+    },
+    "viewer-1": {
+      "decoded_callbacks": 1047,
+      "elapsed_seconds": 60.061445522,
+      "first_frame_seconds": 0.992762314,
+      "maximum_ui_frame_gap_ms": 989.697627,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 128,
+        "p50": 78,
+        "p95": 116,
+        "p99": 124
+      },
+      "ui_updates": 1047,
+      "visual_timestamp_samples": 1047
+    },
+    "viewer-2": {
+      "decoded_callbacks": 1047,
+      "elapsed_seconds": 60.061051334,
+      "first_frame_seconds": 0.992936202,
+      "maximum_ui_frame_gap_ms": 1019.2794919999999,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 134,
+        "p50": 80,
+        "p95": 118,
+        "p99": 126
+      },
+      "ui_updates": 1047,
+      "visual_timestamp_samples": 1047
+    },
+    "viewer-3": {
+      "decoded_callbacks": 1064,
+      "elapsed_seconds": 60.06109946,
+      "first_frame_seconds": 0.993358353,
+      "maximum_ui_frame_gap_ms": 93.53447700000001,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 137,
+        "p50": 80,
+        "p95": 118,
+        "p99": 126
+      },
+      "ui_updates": 1064,
+      "visual_timestamp_samples": 1064
+    },
+    "viewer-4": {
+      "decoded_callbacks": 1047,
+      "elapsed_seconds": 60.061813317,
+      "first_frame_seconds": 0.994463932,
+      "maximum_ui_frame_gap_ms": 986.1574079999999,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 136,
+        "p50": 82,
+        "p95": 119,
+        "p99": 129
+      },
+      "ui_updates": 1047,
+      "visual_timestamp_samples": 1047
+    },
+    "viewer-5": {
+      "decoded_callbacks": 1047,
+      "elapsed_seconds": 60.061026004,
+      "first_frame_seconds": 0.992650793,
+      "maximum_ui_frame_gap_ms": 988.969198,
+      "role": "viewer",
+      "source_to_ui_update_delay_ms": {
+        "max": 127,
+        "p50": 79,
+        "p95": 116,
+        "p99": 124
+      },
+      "ui_updates": 1047,
+      "visual_timestamp_samples": 1047
+    }
+  },
+  "resources": {
+    "host": {
+      "cpu_mean": 19.629854488345977,
+      "cpu_peak": 22.963191427850795,
+      "rss_peak_kib": 78392,
+      "rss_first_window_kib": 77800.0,
+      "rss_last_window_kib": 78112.0,
+      "threads_first": 19,
+      "threads_last": 16,
+      "fd_first": 28,
+      "fd_last": 13
+    },
+    "viewer-1": {
+      "cpu_mean": 29.978034673982968,
+      "cpu_peak": 33.93966189937444,
+      "rss_peak_kib": 98404,
+      "rss_first_window_kib": 98332.0,
+      "rss_last_window_kib": 98392.0,
+      "threads_first": 42,
+      "threads_last": 41,
+      "fd_first": 39,
+      "fd_last": 39
+    },
+    "viewer-2": {
+      "cpu_mean": 30.77700766929139,
+      "cpu_peak": 35.932520164431885,
+      "rss_peak_kib": 98432,
+      "rss_first_window_kib": 94764.0,
+      "rss_last_window_kib": 94800.0,
+      "threads_first": 42,
+      "threads_last": 41,
+      "fd_first": 39,
+      "fd_last": 39
+    },
+    "viewer-3": {
+      "cpu_mean": 33.817047559125,
+      "cpu_peak": 37.93459707498391,
+      "rss_peak_kib": 96700,
+      "rss_first_window_kib": 89620.0,
+      "rss_last_window_kib": 93088.0,
+      "threads_first": 42,
+      "threads_last": 41,
+      "fd_first": 39,
+      "fd_last": 39
+    },
+    "viewer-4": {
+      "cpu_mean": 30.629454418083174,
+      "cpu_peak": 34.96344047846651,
+      "rss_peak_kib": 93320,
+      "rss_first_window_kib": 93212.0,
+      "rss_last_window_kib": 93276.0,
+      "threads_first": 42,
+      "threads_last": 4,
+      "fd_first": 39,
+      "fd_last": 15
+    },
+    "viewer-5": {
+      "cpu_mean": 33.018638825544336,
+      "cpu_peak": 38.934550980877205,
+      "rss_peak_kib": 94972,
+      "rss_first_window_kib": 91340.0,
+      "rss_last_window_kib": 91340.0,
+      "threads_first": 42,
+      "threads_last": 41,
+      "fd_first": 39,
+      "fd_last": 39
+    }
+  },
+  "passed": true,
+  "runner_seconds": 74.02010998600008,
+  "wall_clock_drift_seconds": 1.0979842954839114e-06
+}

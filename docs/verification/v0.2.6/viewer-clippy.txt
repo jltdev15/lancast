@@ -1,0 +1,2 @@
+    Checking lancast v0.2.6 (/home/jltdev/Desktop/web-apps/lancast/apps/desktop)
+    Finished `dev` profile [unoptimized] target(s) in 0.84s

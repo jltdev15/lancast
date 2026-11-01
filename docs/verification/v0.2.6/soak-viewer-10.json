@@ -1,0 +1,15 @@
+{
+  "decoded_callbacks": 32393,
+  "elapsed_seconds": 1800.311266373,
+  "first_frame_seconds": 0.755204052,
+  "maximum_ui_frame_gap_ms": 340.958258,
+  "role": "viewer",
+  "source_to_ui_update_delay_ms": {
+    "max": 526,
+    "p50": 398,
+    "p95": 436,
+    "p99": 452
+  },
+  "ui_updates": 5945,
+  "visual_timestamp_samples": 5945
+}

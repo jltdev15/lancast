@@ -261,12 +261,53 @@ impl Engine {
     async fn run(mut self, mut commands: mpsc::Receiver<Command>) {
         self.publish();
         let mut tick = tokio::time::interval(Duration::from_millis(40));
+        tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
         loop {
+            // Wake on encoded media as well as housekeeping. Sampling only every
+            // 40 ms loses frames at the 25 FPS profile when timers drift, forcing
+            // VP8 to wait for another keyframe despite a healthy connection.
+            let mut media = self
+                .client
+                .as_ref()
+                .map_or_else(|| self.encoded_rx.clone(), |client| client.frames.clone());
+            let receive_media = media.has_changed().is_ok()
+                && (self.capture.is_some()
+                    || self.client.as_ref().is_some_and(|client| {
+                        let status = client.status.borrow();
+                        status.admitted && status.state == MediaState::Sharing
+                    }));
             tokio::select! {
-                            cmd=commands.recv()=>{let Some(cmd)=cmd else{break;};let quit=matches!(cmd,Command::Quit);self.state.notice.clear();if let Err(e)=self.command(cmd).await {let _=self.store.event("command_failed");self.state.notice=e.to_string();self.state.busy=false;}
-            if quit{break;}self.publish();},
-                            _=tick.tick()=>{if let Err(e)=self.poll().await {self.state.notice=e.to_string();}self.publish();}
+                cmd = commands.recv() => {
+                    let Some(cmd) = cmd else { break };
+                    let quit = matches!(cmd, Command::Quit);
+                    self.state.notice.clear();
+                    if let Err(e) = self.command(cmd).await {
+                        let _ = self.store.event("command_failed");
+                        self.state.notice = e.to_string();
+                        self.state.busy = false;
+                    }
+                    if quit { break; }
+                    self.publish();
+                },
+                _ = tick.tick() => {
+                    if let Err(e) = self.poll().await { self.state.notice = e.to_string(); }
+                    self.publish();
+                },
+                _ = media.changed(), if receive_media => {
+                    if let Err(e) = self.poll().await {
+                        // A housekeeping failure may precede frame ingestion.
+                        // Acknowledge its wake so an unread version cannot spin
+                        // the actor; the latest value remains available to retry.
+                        if let Some(client) = &mut self.client {
+                            let _ = client.frames.borrow_and_update();
+                        } else {
+                            let _ = self.encoded_rx.borrow_and_update();
                         }
+                        self.state.notice = e.to_string();
+                    }
+                    self.publish();
+                },
+            }
         }
         let _ = self.end().await;
         if let Some(c) = self.client.take() {

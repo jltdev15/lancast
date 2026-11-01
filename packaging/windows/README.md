@@ -1,5 +1,7 @@
 # Windows x64 offline packages
 
+Version 0.2.6 updates the shared media actor to ingest frames on arrival and refreshes the UI at a cadence suitable for the 25 FPS profile. [Ubuntu service benchmarks](../../docs/PERFORMANCE.md) measure this fix; Windows 0.2.6 performance remains unmeasured on native hardware. Both 0.2.6 installer profiles passed MSVC builds, archive CRC and all payload-manifest hashes per profile.
+
 The 0.2.5 installers add role-specific executable, setup, uninstall and shortcut icons. They retain the 0.2.4 viewer ICE adapter-name fix. See [the reconnect fix report](../../docs/WINDOWS_VIEWER_FIX.md) and [branding checks](../../docs/BRANDING.md). The user confirmed playback using Ubuntu 0.2.3 and Windows viewer 0.2.4, then reported successful Ubuntu reinstallation and basic playback in both Ubuntu→Windows and Windows→Ubuntu directions in the 0.2.5 installer context. [Latest user reports and scope](../../docs/verification/v0.2.5/native-host-viewer-confirmation.json). Protocol 2 is unchanged; native Windows 0.2.5 appearance and broader native acceptance remain pending.
 
 The native application uses MSVC, GStreamer MSVC x64 and Windows Graphics Capture

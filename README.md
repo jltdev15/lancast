@@ -2,7 +2,7 @@
 
 A native Rust + iced application for view-only screen sharing on a selected private LAN. Hosts authenticate locally, open a lobby, approve named viewers, preview a source, and explicitly start broadcasting. The app has no internet account, remote input, microphone, camera, recording, file transfer, telemetry or update service.
 
-**Status: working development build, not a completed cross-platform MVP.** Ubuntu 0.2.5 is installed on the development desktop with role-specific branding and corrected desktop/window identity. It retains the paused permission-revocation cleanup from 0.2.3. See the [branding checks](docs/BRANDING.md) and [physical Ubuntu resilience results and limits](docs/UBUNTU_RESILIENCE.md). The earlier installed-app GUI walkthrough, real X11/Wayland → VP8 → LAN-only WebRTC → iced runs, and disconnected installation/upgrade/repair checks are recorded in the [Ubuntu walkthrough](docs/GUI_WALKTHROUGH.md) and [verification reports](docs/UBUNTU_VERIFICATION.md). The user has confirmed basic Ubuntu→Windows and Windows→Ubuntu playback, including a fresh Ubuntu reinstall and native Windows hosting reported on 2026-11-01. See [the confirmation scope](docs/verification/v0.2.5/native-host-viewer-confirmation.json). Remaining platform/lifecycle acceptance, physical lab capacity and the other [release gates](docs/LIMITATIONS.md) remain pending.
+**Status: functional development build; broader release acceptance remains in progress.** Version 0.2.6 fixes frame skipping in the media actor and gives the UI enough refresh headroom for the 25 FPS profile. The ten-viewer, 30-minute same-machine candidate soak passed with nine normal viewers and one deliberately slow UI consumer. See [performance results and measurement scope](docs/PERFORMANCE.md). The user has confirmed basic Ubuntu→Windows and Windows→Ubuntu playback, including a fresh Ubuntu reinstall and native Windows hosting in the 0.2.5 installer context. [Confirmation scope](docs/verification/v0.2.5/native-host-viewer-confirmation.json). Physical lab capacity, remaining platform/fault checks and clean-machine offline acceptance are tracked in [release gates](docs/LIMITATIONS.md).
 
 ![Native Ubuntu welcome window, version 0.2.5](docs/verification/v0.2.5/welcome-host.png)
 
@@ -19,7 +19,7 @@ For a source build, `cargo run --release --locked -p lancast` selects and runs t
 
 Use `--data-dir /absolute/path` only for an intentionally separate installation/test profile. Two processes cannot use the same data directory. A second viewer process must have its own directory.
 
-The complete Ubuntu 26.04 amd64 offline bundle is in `dist/LANCast-0.2.5-Ubuntu26.04-amd64-offline.tar.gz`. Extract it on a compatible Ubuntu GNOME desktop, then run:
+The complete Ubuntu 26.04 amd64 offline bundle is in `dist/LANCast-0.2.6-Ubuntu26.04-amd64-offline.tar.gz`. Extract it on a compatible Ubuntu GNOME desktop, then run:
 
 ```bash
 sudo ./install.sh host
@@ -29,9 +29,9 @@ sudo ./install.sh viewer
 
 The bundle supplies both app profiles and 472 matching, SHA-256-verified Ubuntu packages. Its installer uses a temporary, file-only APT index and `--no-download --no-remove`, installing only the app and missing dependencies while retaining compatible OS packages. Preview changes with `./install.sh host --simulate`. It preserves user records and changes no firewall rules. The `.deb` files alone still require their declared OS dependencies. See the [offline build/test procedure](packaging/ubuntu/README.md).
 
-Ubuntu 0.2.3 fixes permission revocation while sharing is paused and adds physical Ubuntu revocation, system-lock and suspend/resume checks. See the [resilience report and its limits](docs/UBUNTU_RESILIENCE.md). Ubuntu 0.2.2 added desktop-friendly offline dependency selection, hexadecimal X11 IDs, responsive controls, complete image clearing and local history timestamps. Ubuntu 0.2.1 fixed X11 window-close crashes and join-denial message timing. The distribution folder retains the latest 0.2.5 artifacts after the requested cleanup.
+Ubuntu 0.2.3 fixes permission revocation while sharing is paused and adds physical Ubuntu revocation, system-lock and suspend/resume checks. See the [resilience report and its limits](docs/UBUNTU_RESILIENCE.md). Ubuntu 0.2.2 added desktop-friendly offline dependency selection, hexadecimal X11 IDs, responsive controls, complete image clearing and local history timestamps. Ubuntu 0.2.1 fixed X11 window-close crashes and join-denial message timing. The distribution folder retains only the latest release essentials after cleanup.
 
-The Windows 0.2.5 installers add distinct host/viewer executable, setup and shortcut icons. The viewer retains the confirmed 0.2.4 ICE adapter-name fix and protocol-2 compatibility; the user confirmed playback with 0.2.4 on the Windows laptop. See [the fix and update instructions](docs/WINDOWS_VIEWER_FIX.md). Basic Windows-host→Ubuntu-viewer operation is now user-confirmed. Native Windows 0.2.5 branding and broader Windows acceptance remain pending. All project installers are **unsigned**. [SVG, PNG, ICO and logo assets](assets/branding/README.md) are supplied separately.
+The Windows 0.2.6 installers include the shared media-wakeup/UI-cadence fix and retain the distinct host/viewer executable, setup and shortcut icons. The viewer retains the confirmed 0.2.4 ICE adapter-name fix and protocol-2 compatibility; the user confirmed playback with 0.2.4 on the Windows laptop. See [the fix and update instructions](docs/WINDOWS_VIEWER_FIX.md). Basic Windows-host→Ubuntu-viewer operation is now user-confirmed. Native Windows 0.2.5 branding and broader Windows acceptance remain pending. All project installers are **unsigned**. [SVG, PNG, ICO and logo assets](assets/branding/README.md) are supplied separately.
 
 ## Build
 

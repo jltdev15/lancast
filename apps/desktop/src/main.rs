@@ -1,6 +1,7 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 mod backend;
 mod branding;
+mod timing;
 mod ui;
 #[cfg(target_os = "windows")]
 mod windows_runtime;
@@ -51,7 +52,7 @@ fn main() -> iced::Result {
         .window(branding::window_settings())
         .subscription(|_: &ui::App| {
             Subscription::batch([
-                iced::time::every(std::time::Duration::from_millis(50)).map(|_| ui::Message::Tick),
+                iced::time::every(timing::UI_TICK).map(|_| ui::Message::Tick),
                 iced::window::close_requests().map(|_| ui::Message::CloseRequested),
                 iced::event::listen_with(|event, _, _| match event {
                     iced::Event::Keyboard(iced::keyboard::Event::KeyPressed {

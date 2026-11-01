@@ -1,0 +1,16 @@
+{
+  "duration_seconds": 60,
+  "viewers": 10,
+  "quality": "balanced",
+  "viewer_path": "production Backend",
+  "topology": "same Ubuntu machine; separate processes; selected physical IPv4 address; private source and viewer Xvfb displays; traffic stays local to this machine",
+  "binary_sha256": "de3c8f382673fe6af9ebb8275b6691400053d8cc0f673156a3b133a03f29e4d2",
+  "os": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "delay_method": "inverse 48-bit epoch-ms cells painted in the owned source; sampled after decoded iced handle update; excludes physical display scanout",
+  "cpu_units": "one logical CPU = 100%",
+  "sample_interval_seconds": 1,
+  "passed": false,
+  "error": "viewer-3 failed; see its log",
+  "runner_seconds": 14.098335181000039,
+  "wall_clock_drift_seconds": 4.853484824707266e-06
+}

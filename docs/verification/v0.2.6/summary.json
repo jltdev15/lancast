@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-01",
+  "timezone": "Asia/Kuala_Lumpur",
+  "version": "0.2.6",
+  "sustained_candidate_passed": true,
+  "sustained_viewers": 10,
+  "duration_seconds_per_viewer": 1800,
+  "normal_viewers": 9,
+  "slow_ui_viewers": 1,
+  "candidate_probe_sha256": "59e508edda15110a8a22734f1e734b797c0900434833fadcbf8503e6f87c3acd",
+  "normal_ui_fps_range": [
+    17.876667879279744,
+    17.95134050849737
+  ],
+  "slow_ui_fps": 3.303036856953293,
+  "scope": "Same Ubuntu machine, separate native processes and private X11 displays; production viewer Backend; source-to-UI-handle timing. No physical LAN capacity, scanout latency or Windows performance claim.",
+  "final_shipping_regressions": {
+    "workspace_tests": 19,
+    "viewer_profile_tests": 2,
+    "real_lan_network_tests": 3,
+    "private_namespace_fault_tests": 4,
+    "capture_cycles": 8,
+    "cycle_fd_thread_before": [
+      33,
+      11
+    ],
+    "cycle_fd_thread_after": [
+      33,
+      11
+    ],
+    "offline_ipv4_destination_references": 1235,
+    "unexpected_offline_destinations": 0,
+    "final_high_1_passed": true,
+    "final_balanced_10_passed": true,
+    "host_and_viewer_clippy": "passed",
+    "windows_profiles": "MSVC cross builds and installer payloads passed; native 0.2.6 performance unmeasured"
+  },
+  "final_binaries": {
+    "Ubuntu host": {
+      "sha256": "3770660139fa3ef8b52ebaba8d8434a162fd1bf6e8173ba3c9d14c02ad4b4efe"
+    },
+    "Windows host": {
+      "sha256": "8b43a22feb6ace931a216d47dcd2dd1a8132c8e3d954512eea419cfdcf7e0482"
+    },
+    "Ubuntu viewer": {
+      "sha256": "fa2ce091cb72bc64250cfa14ec2d790189b2dda8d2b4b6d7123739bdeb0ae5a0"
+    },
+    "Windows viewer": {
+      "sha256": "2bdba4c5545fa7e62c9904f43158136a13c9670729450521c656beaf6135d52f"
+    }
+  }
+}
