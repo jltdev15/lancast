@@ -1,11 +1,11 @@
 # Windows x64 offline packages
 
-The 0.2.5 installers add role-specific executable, setup, uninstall and shortcut icons. They retain the 0.2.4 viewer ICE adapter-name fix. See [the reconnect fix report](../../docs/WINDOWS_VIEWER_FIX.md) and [branding checks](../../docs/BRANDING.md). The user confirmed playback using Ubuntu 0.2.3 and Windows viewer 0.2.4 on a separate laptop. Protocol 2 is unchanged; native Windows 0.2.5 appearance and broader native acceptance remain pending.
+The 0.2.5 installers add role-specific executable, setup, uninstall and shortcut icons. They retain the 0.2.4 viewer ICE adapter-name fix. See [the reconnect fix report](../../docs/WINDOWS_VIEWER_FIX.md) and [branding checks](../../docs/BRANDING.md). The user confirmed playback using Ubuntu 0.2.3 and Windows viewer 0.2.4, then reported successful Ubuntu reinstallation and basic playback in both Ubuntu→Windows and Windows→Ubuntu directions in the 0.2.5 installer context. [Latest user reports and scope](../../docs/verification/v0.2.5/native-host-viewer-confirmation.json). Protocol 2 is unchanged; native Windows 0.2.5 appearance and broader native acceptance remain pending.
 
 The native application uses MSVC, GStreamer MSVC x64 and Windows Graphics Capture
 through `d3d11screencapturesrc`. Monitor capture is exposed; application-window
 capture remains disabled pending native verification. Use a supported Windows
-10/11 x64 desktop with WGC/D3D11 capability. Native Windows acceptance is pending.
+10/11 x64 desktop with WGC/D3D11 capability. Basic native Windows hosting with Ubuntu playback is user-confirmed; remaining Windows lifecycle, fault and security acceptance is pending.
 
 Separate `host-and-viewer` and `viewer-only` NSIS installers use the same codebase.
 The latter enforces host denial in the application service, not a UI preference.

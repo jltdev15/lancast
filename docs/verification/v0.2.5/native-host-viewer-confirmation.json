@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-01",
+  "timezone": "Asia/Kuala_Lumpur",
+  "source": "User-operated tests reported in this chat",
+  "version_context": "The current Ubuntu reinstall and the referenced Windows Host & Viewer installer are 0.2.5. Native binary hashes and exact Windows OS version were not inspected during these reports.",
+  "reports": [
+    {
+      "statement": "I already tested the host and viewer side and its working fine.",
+      "context": "After removing the default Ubuntu data directory, reinstalling LANCast and discussing Ubuntu hosting with the existing Windows laptop viewer",
+      "host": "Ubuntu",
+      "viewer": "Windows laptop",
+      "result": "User-confirmed basic hosting and screen playback after reinstall"
+    },
+    {
+      "statement": "I already tested this ... and its work fine.",
+      "context": "The user explicitly quoted the proposed Windows laptop as host and Ubuntu as viewer test, including the LANCast-0.2.5-Windows-x64-host-and-viewer-Setup.exe link",
+      "host": "Windows laptop",
+      "viewer": "Ubuntu",
+      "result": "User-confirmed basic native Windows hosting and screen playback on Ubuntu"
+    }
+  ],
+  "limits": [
+    "These are user-confirmed functional tests; no new agent-operated native test was run.",
+    "No full discover/pair/approve/pause/resume/leave/end checklist is inferred from the brief confirmations.",
+    "Duration, latency, quality, capacity, hardware and WAN connectivity were not measured or reported.",
+    "Windows-to-Windows, remaining physical X11/Wayland variants, OS interruption and network fault cases remain pending.",
+    "Clean-machine offline installation, app-attributed traffic audits and Windows ACL/interface enforcement remain pending.",
+    "Windows 0.2.5 icon and shortcut appearance were not explicitly confirmed."
+  ]
+}

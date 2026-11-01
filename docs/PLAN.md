@@ -4,11 +4,17 @@ The parent `LAN_Screen_Sharing_Complete_Agent_Prompt.md` is the product specific
 
 | Milestone | Current evidence | Remaining gate |
 | --- | --- | --- |
-| 1. Feasibility/media | Toolchain provisioned locally; official APIs checked; dependencies locked; real X11/physical Wayland → VP8 → WebRTC → separate-process decoder → iced demonstrated | Ubuntu-to-Windows viewer playback user-confirmed; Windows hosting, remaining interoperability matrix and latency measurements pending |
+| 1. Feasibility/media | Toolchain provisioned locally; official APIs checked; dependencies locked; real X11/physical Wayland → VP8 → WebRTC → separate-process decoder → iced demonstrated; basic Ubuntu→Windows and Windows→Ubuntu playback user-confirmed | Windows→Windows, remaining physical compatibility/lifecycle matrix and latency measurements pending |
 | 2. Authentication/sessions | Admin/password change; compiled viewer-only gate; service lifecycle; name/code/approval/cap/lock/revocation; pinned TLS | Broader hostile/prolonged integration; credential renewal |
-| 3. Discovery/participants | Selected physical subnet; scoped mDNS discover/unregister test; manual numeric endpoint; heartbeats/reconnect/removal | Windows networking cross-compiles; native interface verification pending; optional presence omitted |
+| 3. Discovery/participants | Selected physical subnet; scoped mDNS discover/unregister test; manual numeric endpoint; heartbeats/reconnect/removal; native Windows host and viewer playback user-confirmed | Windows interface-isolation enforcement and remaining discovery/fault acceptance pending; optional presence omitted |
 | 4. Broadcasting | Local preview then explicit broadcast; pause/resume/stop/end; generation/image clearing; fit/zoom/fullscreen; X11 sustained video path | WebRTC implemented; optimized 1/5/10 local probes and a 30-minute two-viewer run passed; physical edge cases/latency pending |
 | 5. Records/diagnostics | Schema migrations; interrupted recovery; transition-timed intervals; safe CSV; retention; fixed-code rotating logs; truthful metrics | Eight capture cycles retained fd/thread counts; additional physical crash/retention privacy audit |
-| 6. Distribution | Ubuntu 0.2.5 installed with host/viewer branding and matching desktop/window IDs; paused-revocation fix physically retested; system lock path and kernel-confirmed suspend/resume safety checks; disconnected upgrade/repair/profile switch/purge; Windows viewer-only 0.2.4 ICE fix and user-confirmed Ubuntu-to-Windows playback; Windows 0.2.5 profile installers built with embedded icons (native branding acceptance pending) | Native Windows/clean graphical installations; independent physical lock polling and unexplained early portal closure; full physical acceptance matrix |
+| 6. Distribution | Ubuntu 0.2.5 installed with host/viewer branding and matching desktop/window IDs; paused-revocation fix physically retested; system lock path and kernel-confirmed suspend/resume safety checks; disconnected upgrade/repair/profile switch/purge; user-confirmed Ubuntu reinstall and basic Windows↔Ubuntu playback; Windows 0.2.5 profile installers built with embedded icons (native branding acceptance pending) | Clean-machine offline graphical installations and Windows upgrade/uninstall; independent physical lock polling and unexplained early portal closure; remaining physical acceptance matrix |
 
 The MVP remains **in progress**. Completion requires the specification's physical interoperability, 30-minute lab, offline network audit and clean offline package tests. A Linux compile or local-process load check cannot satisfy those gates.
+
+The [2026-11-01 user confirmations](verification/v0.2.5/native-host-viewer-confirmation.json)
+close basic playback in both Windows/Ubuntu directions. Next priorities are
+measured sustained multi-viewer performance, remaining platform/fault behavior
+and clean-machine offline verification. Do not repeat the two basic playback
+tests without a regression or another specific reason.

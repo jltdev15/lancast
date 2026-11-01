@@ -17,10 +17,12 @@ uninstall, the Start menu shortcut and the installed-app entry. Building on
 Windows now requires the Windows SDK resource compiler, normally supplied with
 the C/C++ build tools; `RC` can select its path.
 
+Subsequent [user confirmations](verification/v0.2.5/native-host-viewer-confirmation.json) establish basic Windows-host→Ubuntu-viewer playback. They do not explicitly confirm icon/shortcut appearance. The later distribution cleanup retains only 0.2.5 release files.
+
 This update changes branding, window identity and packaging. Protocol 2 and the
 working Windows 0.2.4 ICE fix are retained. It does not establish new Windows
-hosting or broader interoperability acceptance. The existing 0.2.4 viewer
-installer and all earlier release artifacts are preserved.
+hosting or broader interoperability acceptance. Earlier release artifacts were preserved during the branding build; older files
+were subsequently removed from `dist` at the user's request.
 
 Ubuntu host 0.2.5 was installed through the offline installer. The reviewed and
 actual package changes contained only `lancast` (0.2.3 → 0.2.5). APT manual flags

@@ -1,5 +1,7 @@
 # Verification report — 2026-10-31, LANCast 0.2.0 / protocol 2
 
+For current basic Windows/Ubuntu playback results in both hosting directions, see the [2026-11-01 user confirmations](verification/v0.2.5/native-host-viewer-confirmation.json). The platform-pending statements below describe the earlier 0.2.0 evidence.
+
 For the subsequent Ubuntu 0.2.1 fixes and offline/edge-case checks, see [the Ubuntu continuation report](UBUNTU_VERIFICATION.md). This report retains the exact earlier build evidence, including Windows 0.2.0 archive inspection and the 30-minute run.
 
 LANCast 0.2.0 is a working development build. WebRTC, real Wayland/X11 media, and Ubuntu disconnected dependency installation have concrete evidence below. Native Windows and mixed-device release acceptance remain pending. Historical protocol-1 results are archived in [the previous report](verification/protocol-1-report.md) and do not validate protocol 2.
