@@ -120,3 +120,65 @@ mod tests {
         task.await.unwrap();
     }
 }
+
+#[cfg(test)]
+mod stress_tests {
+    use super::*;
+    #[tokio::test]
+    async fn hostile_headers_are_rejected_without_waiting_for_payload() {
+        for (kind, len) in [
+            (255, u32::MAX),
+            (0, (MAX_CONTROL + 1) as u32),
+            (1, 30),
+            (1, u32::MAX),
+        ] {
+            let (mut a, mut b) = tokio::io::duplex(16);
+            a.write_u8(kind).await.unwrap();
+            a.write_u32(len).await.unwrap();
+            assert!(
+                tokio::time::timeout(std::time::Duration::from_millis(100), read(&mut b, false))
+                    .await
+                    .unwrap()
+                    .is_err()
+            );
+        }
+    }
+    #[tokio::test]
+    async fn a_thousand_fragmented_packets_survive_read_cancellation() {
+        let (mut writer, stream) = tokio::io::duplex(32);
+        let packets: Vec<_> = (0..1000)
+            .map(|i| {
+                lancast_protocol::encode(&Envelope::new(
+                    Some(lancast_core::SessionId(uuid::Uuid::from_u128(i + 1))),
+                    lancast_protocol::ClientMessage::Heartbeat {},
+                ))
+                .unwrap()
+            })
+            .collect();
+        let expected = packets.clone();
+        let sender = tokio::spawn(async move {
+            for bytes in packets {
+                let mut packet = vec![0];
+                packet.extend_from_slice(&(bytes.len() as u32).to_be_bytes());
+                packet.extend_from_slice(&bytes);
+                for chunk in packet.chunks(3) {
+                    writer.write_all(chunk).await.unwrap();
+                    tokio::task::yield_now().await;
+                }
+            }
+        });
+        let mut reader = Reader::new(stream, false);
+        let mut cancellations = 0;
+        tokio::time::timeout(std::time::Duration::from_secs(10),async {
+            for bytes in expected {
+                let packet=loop {tokio::select!{biased;packet=reader.next()=>break packet.unwrap(),_=tokio::task::yield_now()=>{cancellations+=1;}}};
+                let Packet::Control(actual)=packet else{panic!("Unexpected media")};assert_eq!(actual,bytes);
+            }
+        }).await.unwrap();
+        sender.await.unwrap();
+        assert!(cancellations > 0);
+        println!(
+            "PASS 1000 fragmented packets with {cancellations} cancelled receive waits and no framing loss"
+        );
+    }
+}

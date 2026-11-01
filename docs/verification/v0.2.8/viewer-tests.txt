@@ -1,0 +1,11 @@
+   Compiling lancast v0.2.8 (<project>/apps/desktop)
+    Finished `test` profile [unoptimized] target(s) in 4.34s
+     Running unittests src/main.rs (target/debug/deps/lancast-2e6dcfbc6c86e4ef)
+
+running 3 tests
+test backend::live_tests::real_capture_session_preview_pause_resume_stop_and_attendance ... ignored, requires a real private LAN and isolated X11 DISPLAY or interactive Wayland permission
+test ui::tests::x11_resource_ids_accept_standard_hex_and_decimal_but_never_root_default ... ok
+test backend::tests::service_enforces_admin_profile_and_password_change ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.06s
+

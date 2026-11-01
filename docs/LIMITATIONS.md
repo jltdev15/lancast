@@ -6,7 +6,7 @@ This is a functional development implementation, not the specification's complet
 
 - Native Rust/iced application, full and compiled viewer-only profiles.
 - Local Argon2id admin setup/login/password changes and service authorization.
-- Typed session lifecycle, bounded join/approval/cap/lock/revocation/reconnect logic.
+- Typed session lifecycle, bounded join/approval/cap/lock/revocation/reconnect logic; 0.2.8 control-rate limits and strict protocol/deadline checks verified under deterministic mutation, fragmented reads, live TLS flooding and concurrent admission. [Stress evidence](PROTOCOL_STRESS.md).
 - Numeric private-subnet validation and unprivileged Linux interface-bound TCP.
 - TLS inspection/pinning, changed-pin failure, encrypted media and control.
 - Scoped mDNS discovery and explicit unregistering, plus manual-IP support.

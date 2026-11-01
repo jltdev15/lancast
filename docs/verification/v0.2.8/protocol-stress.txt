@@ -1,0 +1,15 @@
+
+running 6 tests
+test concurrent_join_and_approval_caps_are_atomic ... PASS 48 concurrent joins bounded at 32 pending and 32 concurrent approvals bounded at 3 admitted
+ok
+test connection_rate_and_handshake_slots_are_bounded_and_recover ... PASS 20/IP connection budget, 64 concurrent slots, healthy control traffic and recovery; process FDs baseline=10 saturated=138 final=10
+ok
+test excessive_control_messages_close_only_the_offender ... PASS signaling flood disconnected; existing healthy viewer and subsequent admission remain usable
+ok
+test incompatible_version_gets_an_explicit_reply ... ok
+test malformed_packets_and_slow_readers_do_not_break_the_listener ... PASS 77 malformed live TLS packets, partial-header/body deadlines, and a healthy concurrent join
+ok
+test viewer_reports_initial_compatibility_errors_and_rejects_mismatched_summary ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 33.22s
+

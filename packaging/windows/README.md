@@ -1,5 +1,7 @@
 # Windows x64 offline packages
 
+Version 0.2.8 includes shared [protocol stress fixes](../../docs/PROTOCOL_STRESS.md). Cross-build and archive-integrity checks are separate from native Windows testing, which remains pending. Protocol 2 compatibility is retained.
+
 Version 0.2.7 carries the shared [storage/crash hardening](../../docs/STORAGE_AND_OFFLINE_AUDIT.md). Both MSVC profile builds and Clippy checks passed on Ubuntu; both NSIS archives passed CRC and all 1,374 payload hashes per profile; native Windows storage failures, ACLs and broader acceptance remain pending. Protocol 2 and the working viewer ICE path are unchanged.
 
 Version 0.2.6 updates the shared media actor to ingest frames on arrival and refreshes the UI at a cadence suitable for the 25 FPS profile. [Ubuntu service benchmarks](../../docs/PERFORMANCE.md) measure this fix; Windows 0.2.6 performance remains unmeasured on native hardware. Both 0.2.6 installer profiles passed MSVC builds, archive CRC and all payload-manifest hashes per profile.

@@ -1,0 +1,45 @@
+   Compiling lancast-network v0.2.7 (<project>/crates/network)
+warning: unused import: `sync::Arc`
+ --> crates/network/tests/protocol_stress.rs:5:43
+  |
+5 | use std::{path::PathBuf,net::SocketAddrV4,sync::Arc,time::Duration};
+  |                                           ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `ReadHalf` and `sleep`
+ --> crates/network/tests/protocol_stress.rs:6:32
+  |
+6 | use tokio::{io::{AsyncWriteExt,ReadHalf,WriteHalf},sync::watch,time::{timeout,sleep}};
+  |                                ^^^^^^^^                                       ^^^^^
+
+warning: field `permit` is never read
+  --> crates/network/tests/protocol_stress.rs:19:56
+   |
+19 | struct Fixture { dir:PathBuf, host:Option<HostHandle>, permit:AdminPermit, scope:LanScope, identity:Identity }
+   |        ------- field in this struct                    ^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `lancast-network` (test "protocol_stress") generated 3 warnings (run `cargo fix --test "protocol_stress" -p lancast-network` to apply 2 suggestions)
+    Finished `test` profile [unoptimized] target(s) in 1.37s
+     Running unittests src/lib.rs (target/debug/deps/lancast_network-2b4c396b2ce255e1)
+
+running 1 test
+test rtc::direction_stress_tests::contradictory_directions_are_rejected_before_webrtc ... FAILED
+
+failures:
+
+---- rtc::direction_stress_tests::contradictory_directions_are_rejected_before_webrtc stdout ----
+
+thread 'rtc::direction_stress_tests::contradictory_directions_are_rejected_before_webrtc' (938) panicked at crates/network/src/rtc.rs:776:9:
+assertion failed: validate_sdp(&(base.clone() + "a=sendonly\r\n"), &scope, peer, false).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rtc::direction_stress_tests::contradictory_directions_are_rejected_before_webrtc
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p lancast-network --lib`

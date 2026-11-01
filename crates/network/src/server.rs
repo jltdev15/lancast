@@ -20,6 +20,27 @@ use tokio::{
 use tokio_rustls::TlsAcceptor;
 use uuid::Uuid;
 
+/// Signaling carries occasional heartbeats/SDP, never high-rate media.
+struct ControlBudget {
+    tokens: f64,
+    at: Instant,
+}
+impl ControlBudget {
+    fn new(at: Instant) -> Self {
+        Self { tokens: 32.0, at }
+    }
+    fn allow(&mut self, at: Instant) -> bool {
+        self.tokens =
+            (self.tokens + at.saturating_duration_since(self.at).as_secs_f64() * 8.0).min(32.0);
+        self.at = at;
+        if self.tokens < 1.0 {
+            return false;
+        }
+        self.tokens -= 1.0;
+        true
+    }
+}
+
 pub struct AttendanceEvent {
     pub summary: SessionSummary,
     pub people: Vec<Participant>,
@@ -152,6 +173,39 @@ async fn receive(r: &mut wire::Reader) -> Result<Envelope<ClientMessage>> {
         _ => bail!("Viewer-originated media is forbidden."),
     }
 }
+async fn report_protocol_error<W: tokio::io::AsyncWrite + Unpin>(
+    w: &mut W,
+    session: Option<SessionId>,
+    error: &anyhow::Error,
+) {
+    if matches!(
+        error.downcast_ref::<lancast_protocol::ProtocolError>(),
+        Some(lancast_protocol::ProtocolError::Version)
+    ) {
+        let response = Envelope::new(
+            session,
+            ServerMessage::Error {
+                code: "Version".into(),
+                message: lancast_protocol::ProtocolError::Version.to_string(),
+            },
+        );
+        let _ = timeout(Duration::from_millis(500), wire::control(w, &response)).await;
+    }
+}
+async fn handshake_message<W: tokio::io::AsyncWrite + Unpin>(
+    r: &mut wire::Reader,
+    w: &mut W,
+    session: Option<SessionId>,
+    deadline: Duration,
+) -> Result<Envelope<ClientMessage>> {
+    match timeout(deadline, receive(r)).await? {
+        Ok(message) => Ok(message),
+        Err(error) => {
+            report_protocol_error(w, session, &error).await;
+            Err(error)
+        }
+    }
+}
 async fn serve(
     stream: tokio_rustls::server::TlsStream<tokio::net::TcpStream>,
     ip: Ipv4Addr,
@@ -163,7 +217,7 @@ async fn serve(
     let conn = Uuid::new_v4();
     let (r, mut w) = tokio::io::split(stream);
     let mut r = wire::Reader::new(r, false);
-    let first = timeout(Duration::from_secs(5), receive(&mut r)).await??;
+    let first = handshake_message(&mut r, &mut w, None, Duration::from_secs(5)).await?;
     if !matches!(first.payload, ClientMessage::Summary {}) || first.session.is_some() {
         bail!("Request a summary first.");
     }
@@ -174,7 +228,7 @@ async fn serve(
         .summary();
     let sid = summary.id;
     send(&mut w, sid, ServerMessage::Summary { summary }).await?;
-    let join = timeout(Duration::from_secs(10), receive(&mut r)).await??;
+    let join = handshake_message(&mut r, &mut w, Some(sid), Duration::from_secs(10)).await?;
     if join.session != Some(sid) {
         bail!("The intended session no longer exists.");
     }
@@ -231,13 +285,19 @@ async fn serve(
         }
     };
     let mut media: Option<crate::rtc::Peer> = None;
+    let mut budget = ControlBudget::new(Instant::now());
     let result=async {
         if let Some(c)=&credential {send(&mut w,sid,ServerMessage::Accepted{credential:c.clone()}).await?;} else {send(&mut w,sid,ServerMessage::Pending {}).await?;}
         let mut tick=interval(Duration::from_millis(100));let mut last_state=None;let mut announced=Instant::now()-Duration::from_secs(3);let mut last_sequence=None;let mut await_key=true;let mut heartbeat=Instant::now();let pending_since=Instant::now();let mut answered=false;
         loop {
             tokio::select! {biased;
                 value=receive(&mut r)=>{
-                    let msg=value?;if msg.session!=Some(sid) {bail!("Wrong session.");}
+                    let msg=match value {Ok(message)=>message,Err(error)=>{report_protocol_error(&mut w,Some(sid),&error).await;return Err(error);}};
+                    if !budget.allow(Instant::now()) {
+                        send(&mut w,sid,ServerMessage::Error{code:"RateLimited".into(),message:"Too many control messages. Submit a new join request to continue.".into()}).await?;
+                        bail!("Control message rate limit exceeded.");
+                    }
+                    if msg.session!=Some(sid) {bail!("Wrong session.");}
                     match msg.payload {
                         ClientMessage::Heartbeat {}=>{if let Some(c)=&credential {shared.lock().map_err(|_|anyhow::anyhow!("Session lock failed"))?.session.heartbeat(c,conn)?;}heartbeat=Instant::now();},
                         ClientMessage::WebRtcAnswer{generation,sdp}=>{
@@ -299,5 +359,27 @@ impl Drop for HostHandle {
     fn drop(&mut self) {
         self.stop.send_replace(true);
         self.task.abort();
+    }
+}
+
+#[cfg(test)]
+mod rate_tests {
+    use super::*;
+    #[test]
+    fn control_budget_is_bounded_and_refills_without_a_window_burst() {
+        let at = Instant::now();
+        let mut budget = ControlBudget::new(at);
+        for _ in 0..32 {
+            assert!(budget.allow(at));
+        }
+        assert!(!budget.allow(at));
+        assert!(!budget.allow(at + Duration::from_millis(100)));
+        assert!(budget.allow(at + Duration::from_millis(125)));
+        assert!(!budget.allow(at + Duration::from_millis(125)));
+        let later = at + Duration::from_secs(1000);
+        for _ in 0..32 {
+            assert!(budget.allow(later));
+        }
+        assert!(!budget.allow(later));
     }
 }

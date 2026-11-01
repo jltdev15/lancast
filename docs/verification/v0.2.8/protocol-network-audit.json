@@ -1,0 +1,61 @@
+{
+  "method": "strace -f outgoing connect/sendto/sendmsg/sendmmsg of test executable and children; excludes build tools and unrelated OS traffic",
+  "scope": "service",
+  "wan": "absent",
+  "routes": [
+    {
+      "dst": "10.77.0.0/24",
+      "dev": "enp0s31f6",
+      "protocol": "kernel",
+      "scope": "link",
+      "prefsrc": "10.77.0.1",
+      "flags": []
+    }
+  ],
+  "selected_lan_address": "10.77.0.1",
+  "ipv4_destination_references": 222,
+  "destinations": [
+    {
+      "address": "10.77.0.1",
+      "port": 36815,
+      "references": 3
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 38589,
+      "references": 66
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 39937,
+      "references": 22
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 40009,
+      "references": 48
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 41567,
+      "references": 80
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 43087,
+      "references": 1
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 45305,
+      "references": 1
+    },
+    {
+      "address": "10.77.0.1",
+      "port": 55517,
+      "references": 1
+    }
+  ],
+  "violations": [],
+  "limits": "Same-machine service/decoder workflow; private veth for WAN-absent mode. A default route is route availability, not a public connectivity probe. No physical two-device or Wayland traffic audit is inferred."
+}

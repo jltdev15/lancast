@@ -190,11 +190,25 @@ pub fn validate_sdp(sdp: &str, scope: &LanScope, peer: Ipv4Addr, sending: bool) 
         bail!("Audio, data channels, and unencrypted media are forbidden.");
     }
     let wanted = if sending { "sendonly" } else { "recvonly" };
-    if !m.attributes.iter().any(|a| a.key == wanted)
-        || m.attributes
-            .iter()
-            .any(|a| matches!(a.key.as_str(), "sendrecv" | "inactive" | "ice-lite"))
-    {
+    // RFC 8866 permits one direction per level; a media value overrides
+    // the session default. Conflicting/duplicate property attributes are invalid.
+    let mut effective = None;
+    for attributes in [&parsed.attributes, &m.attributes] {
+        let mut direction = None;
+        for attribute in attributes {
+            if matches!(
+                attribute.key.as_str(),
+                "sendonly" | "recvonly" | "sendrecv" | "inactive"
+            ) {
+                if direction.is_some() || attribute.value.is_some() {
+                    bail!("Ambiguous WebRTC video direction.");
+                }
+                direction = Some(attribute.key.as_str());
+            }
+        }
+        effective = direction.or(effective);
+    }
+    if effective != Some(wanted) || m.attributes.iter().any(|a| a.key == "ice-lite") {
         bail!("The peer requested an invalid video direction.");
     }
     let attrs = parsed.attributes.iter().chain(m.attributes.iter());
@@ -761,5 +775,42 @@ mod tests {
             a.push(packet(8, 6, true, true, &vec![0; MAX_FRAME + 1]))
                 .is_err()
         );
+    }
+}
+
+#[cfg(test)]
+mod direction_stress_tests {
+    use super::*;
+    #[test]
+    fn contradictory_directions_are_rejected_before_webrtc() {
+        let scope = LanScope {
+            name: "fixture".into(),
+            address: "192.168.1.10".parse().unwrap(),
+            netmask: "255.255.255.0".parse().unwrap(),
+        };
+        let base = format!(
+            "v=0\r\no=- 1 1 IN IP4 0.0.0.0\r\ns=-\r\nt=0 0\r\nm=video 9 UDP/TLS/RTP/SAVPF 96\r\nc=IN IP4 0.0.0.0\r\na=recvonly\r\na=rtcp-mux\r\na=rtpmap:96 VP8/90000\r\na=fingerprint:sha-256 {}\r\na=candidate:1 1 udp 2130706431 192.168.1.20 49152 typ host\r\n",
+            ["AA"; 32].join(":")
+        );
+        let peer = "192.168.1.20".parse().unwrap();
+        validate_sdp(&base, &scope, peer, false).unwrap();
+        assert!(validate_sdp(&(base.clone() + "a=sendonly\r\n"), &scope, peer, false).is_err());
+        assert!(
+            validate_sdp(
+                &base.replace("t=0 0\r\n", "t=0 0\r\na=sendonly\r\na=recvonly\r\n"),
+                &scope,
+                peer,
+                false
+            )
+            .is_err()
+        );
+        // A single media direction legitimately overrides a single session default.
+        validate_sdp(
+            &base.replace("t=0 0\r\n", "t=0 0\r\na=sendonly\r\n"),
+            &scope,
+            peer,
+            false,
+        )
+        .unwrap();
     }
 }

@@ -1,0 +1,22 @@
+   Compiling lancast-core v0.2.7 (<project>/crates/core)
+    Finished `test` profile [unoptimized] target(s) in 0.38s
+     Running unittests src/lib.rs (target/debug/deps/lancast_core-eae1f7091431d836)
+
+running 1 test
+test session::stress_tests::pending_deadline_is_enforced_even_before_housekeeping ... FAILED
+
+failures:
+
+---- session::stress_tests::pending_deadline_is_enforced_even_before_housekeeping stdout ----
+
+thread 'session::stress_tests::pending_deadline_is_enforced_even_before_housekeeping' (558) panicked at crates/core/src/session_stress_tests.rs:18:5:
+A stale pending request cannot be admitted between housekeeping ticks
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    session::stress_tests::pending_deadline_is_enforced_even_before_housekeeping
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 3.19s
+
+error: test failed, to rerun pass `-p lancast-core --lib`

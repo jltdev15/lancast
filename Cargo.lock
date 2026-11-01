@@ -2331,7 +2331,7 @@ dependencies = [
 
 [[package]]
 name = "lancast"
-version = "0.2.7"
+version = "0.2.8"
 dependencies = [
  "anyhow",
  "chrono",
@@ -2351,7 +2351,7 @@ dependencies = [
 
 [[package]]
 name = "lancast-core"
-version = "0.2.7"
+version = "0.2.8"
 dependencies = [
  "argon2",
  "chrono",
@@ -2366,7 +2366,7 @@ dependencies = [
 
 [[package]]
 name = "lancast-media"
-version = "0.2.7"
+version = "0.2.8"
 dependencies = [
  "anyhow",
  "ashpd",
@@ -2382,7 +2382,7 @@ dependencies = [
 
 [[package]]
 name = "lancast-network"
-version = "0.2.7"
+version = "0.2.8"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2409,7 +2409,7 @@ dependencies = [
 
 [[package]]
 name = "lancast-protocol"
-version = "0.2.7"
+version = "0.2.8"
 dependencies = [
  "lancast-core",
  "serde",
@@ -2420,7 +2420,7 @@ dependencies = [
 
 [[package]]
 name = "lancast-storage"
-version = "0.2.7"
+version = "0.2.8"
 dependencies = [
  "anyhow",
  "chrono",

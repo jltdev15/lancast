@@ -1,0 +1,120 @@
+
+running 5 tests
+test backend::ubuntu_tests::desktop_lock_signal_stops_capture_without_auto_resume ... PASS named pending request
+PASS host approval received
+PASS local source preview
+PASS real decoded WebRTC image
+PASS D-Bus lock state releases source and clears viewer
+PASS local source preview
+PASS real decoded WebRTC image
+PASS controlled private D-Bus lock signal; no physical desktop lock was performed
+ok
+test backend::ubuntu_tests::offline_firewall_reconnect_and_adapter_loss ... PASS rejected join: incorrect
+PASS pending viewer
+PASS disconnect while awaiting approval
+PASS named pending request
+PASS host approval received
+PASS rejected join: full
+PASS manual numeric IP pairing/admission with multicast blocked
+PASS rejected join: locked
+PASS signaling loss detected
+PASS host reserves reconnecting admission
+PASS same participant reconnects to locked lobby
+PASS local source preview
+PASS real decoded WebRTC image
+PASS blocked media clears decoded image
+PASS blocked UDP retries terminate
+PASS no signaling-media fallback, bounded failure with UDP blocked
+PASS named pending request
+PASS host approval received
+PASS explicit rejoin restores real decoded video
+PASS adapter down ends session and clears both images
+ok
+test backend::ubuntu_tests::service_workflow_with_transport_reconnect_and_export ... PASS scoped session discovery
+PASS named pending request
+PASS host approval received
+PASS local source preview
+PASS real decoded WebRTC image
+PASS broken transport clears stale image
+PASS locked-session reconnect retains participant and decodes
+PASS pause clears image
+PASS resume decodes fresh media
+PASS stop clears image
+PASS setup/login/discovery/pair/join/approval/share/reconnect/pause/resume/stop/end/export/delete/logout
+ok
+test backend::ubuntu_tests::storage_failure_stops_media_and_releases_listener ... PASS named pending request
+PASS host approval received
+PASS local source preview
+PASS real decoded WebRTC image
+PASS attendance failure clears both images, stops capture, releases listener, and permits an explicit new lobby after repair
+ok
+test backend::ubuntu_tests::x11_resize_source_close_suspend_gap_and_cleanup ... PASS named pending request
+PASS host approval received
+PASS local source preview
+PASS real decoded WebRTC image
+PASS window resize renegotiates and decodes
+PASS window stop clears image
+PASS local source preview
+PASS real decoded WebRTC image
+PASS unmapped/minimized window stops sharing
+PASS local source preview
+PASS real decoded WebRTC image
+PASS source closure releases capture and returns to lobby
+PASS local source preview
+PASS real decoded WebRTC image
+PASS suspension/time-gap guard stops sharing
+PASS closed XID rejected without desktop fallback
+PASS injected wall-clock gap; actual OS suspend remains a physical test
+PASS local source preview
+PASS real decoded WebRTC image
+PASS paused image cleared
+PASS resumed image decoded
+PASS stopped image cleared
+PASS capture cycle 1
+PASS local source preview
+PASS real decoded WebRTC image
+PASS paused image cleared
+PASS resumed image decoded
+PASS stopped image cleared
+PASS capture cycle 2
+PASS local source preview
+PASS real decoded WebRTC image
+PASS paused image cleared
+PASS resumed image decoded
+PASS stopped image cleared
+PASS capture cycle 3
+PASS local source preview
+PASS real decoded WebRTC image
+PASS paused image cleared
+PASS resumed image decoded
+PASS stopped image cleared
+PASS capture cycle 4
+PASS local source preview
+PASS real decoded WebRTC image
+PASS paused image cleared
+PASS resumed image decoded
+PASS stopped image cleared
+PASS capture cycle 5
+PASS local source preview
+PASS real decoded WebRTC image
+PASS paused image cleared
+PASS resumed image decoded
+PASS stopped image cleared
+PASS capture cycle 6
+PASS local source preview
+PASS real decoded WebRTC image
+PASS paused image cleared
+PASS resumed image decoded
+PASS stopped image cleared
+PASS capture cycle 7
+PASS local source preview
+PASS real decoded WebRTC image
+PASS paused image cleared
+PASS resumed image decoded
+PASS stopped image cleared
+PASS capture cycle 8
+RESOURCE COUNTS fd/thread before=(33, 11) after=(33, 11)
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 131.23s
+

@@ -1,0 +1,2 @@
+Captured LANCast window 1180x780
+Installed startup GUI closed with status zero.

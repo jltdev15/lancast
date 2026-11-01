@@ -1,0 +1,2 @@
+   Compiling lancast v0.2.8 (<project>/apps/desktop)
+    Finished `dev` profile [unoptimized] target(s) in 0.97s

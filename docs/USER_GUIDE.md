@@ -34,6 +34,7 @@ When the host pauses/stops, the picture is cleared and a neutral message appears
 - **Approval pending:** the host must approve your request. Pending requests expire after two minutes.
 - **Full or locked:** the host must raise the safe cap, free a slot or unlock new admission.
 - **Capture denied / source unavailable:** cancel safely, select again and grant the OS permission. Missing portal/PipeWire/codec elements are reported in diagnostics; the app does not install them online.
+- **Too many control messages:** the offending connection is closed. Use matching official LANCast builds and submit a new join request; other viewers can continue.
 - **Unsupported/incompatible protocol:** use matching LANCast builds with VP8 support. This development version does not negotiate alternate codecs.
 - **Host identity changed:** inspect the old/new fingerprints and investigate with the host before reapproving.
 - **Attendance could not be saved / storage unavailable:** sharing stops safely. Free disk space or repair access to the protected data folder, then restart LANCast and create a new session. History retains only activity saved before the error. An unsuccessful CSV export preserves the previous report.

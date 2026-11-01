@@ -177,9 +177,14 @@ async fn run(
         bail!("Media was sent before admission.");
     };
     let e = lancast_protocol::decode::<ServerMessage>(&bytes)?;
-    let ServerMessage::Summary { summary } = e.payload else {
-        bail!("Invalid session summary.");
+    let summary = match e.payload {
+        ServerMessage::Summary { summary } => summary,
+        ServerMessage::Error { message, .. } => bail!("{message}"),
+        _ => bail!("Invalid session summary."),
     };
+    if e.session != Some(summary.id) {
+        bail!("Wrong session in the host summary.");
+    }
     if session.is_some_and(|id| id != summary.id) {
         bail!("The previous session ended. Join the new session explicitly.");
     }

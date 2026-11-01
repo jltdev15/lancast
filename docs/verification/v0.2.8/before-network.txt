@@ -1,0 +1,20 @@
+
+running 2 tests
+test excessive_control_messages_close_only_the_offender ...
+thread 'excessive_control_messages_close_only_the_offender' (32) panicked at crates/network/tests/protocol_stress.rs:57:2:
+A heartbeat flood must be disconnected instead of consuming control processing indefinitely
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test incompatible_version_gets_an_explicit_reply ...
+thread 'incompatible_version_gets_an_explicit_reply' (33) panicked at crates/network/tests/protocol_stress.rs:69:36:
+An incompatible peer needs an explicit compatibility message: peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof
+FAILED
+
+failures:
+
+failures:
+    excessive_control_messages_close_only_the_offender
+    incompatible_version_gets_an_explicit_reply
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.46s
+

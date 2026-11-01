@@ -1,5 +1,7 @@
 # Ubuntu 26.04 amd64 offline distribution
 
+Current 0.2.8 adds [protocol stress fixes](../../docs/PROTOCOL_STRESS.md) and passed a disconnected 0.2.7→0.2.8 upgrade, missing-binary repair, profile switch and purge with fixture data preserved.
+
 Current 0.2.7: [storage, crash recovery and installed-GUI offline verification](../../docs/STORAGE_AND_OFFLINE_AUDIT.md), including a disconnected 0.2.6→0.2.7 upgrade, repair, explicit profile switch and purge with fixture data preserved. Clean graphical GNOME installation remains a separate pending check.
 
 The offline archive includes both compiled app profiles and a manifest of 472

@@ -1,0 +1,42 @@
+   Compiling libc v0.2.191
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling chrono v0.4.45
+   Compiling getrandom v0.2.17
+   Compiling getrandom v0.4.3
+   Compiling uuid v1.29.0
+   Compiling rand_core v0.6.4
+   Compiling rand_chacha v0.3.1
+   Compiling password-hash v0.5.0
+   Compiling argon2 v0.5.3
+   Compiling rand v0.8.8
+   Compiling lancast-core v0.2.7 (<project>/crates/core)
+   Compiling lancast-protocol v0.2.7 (<project>/crates/protocol)
+    Finished `test` profile [unoptimized] target(s) in 1.90s
+     Running unittests src/lib.rs (target/debug/deps/lancast_protocol-88db8d6a27a9edb4)
+
+running 2 tests
+test strict_stress_tests::nested_credential_fields_are_strict ... FAILED
+test strict_stress_tests::future_version_is_reported_before_its_unknown_payload ... FAILED
+
+failures:
+
+---- strict_stress_tests::nested_credential_fields_are_strict stdout ----
+
+thread 'strict_stress_tests::nested_credential_fields_are_strict' (412) panicked at crates/protocol/src/lib.rs:137:9:
+assertion failed: matches!(decode::<ClientMessage>(raw), Err(ProtocolError::Malformed))
+
+---- strict_stress_tests::future_version_is_reported_before_its_unknown_payload stdout ----
+
+thread 'strict_stress_tests::future_version_is_reported_before_its_unknown_payload' (411) panicked at crates/protocol/src/lib.rs:142:9:
+assertion failed: matches!(decode::<ClientMessage>(raw), Err(ProtocolError::Version))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    strict_stress_tests::future_version_is_reported_before_its_unknown_payload
+    strict_stress_tests::nested_credential_fields_are_strict
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p lancast-protocol --lib`

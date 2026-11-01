@@ -56,6 +56,7 @@ impl std::fmt::Display for Quality {
     }
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SessionConfig {
     pub title: String,
     pub description: String,
@@ -102,6 +103,7 @@ struct Admission {
     connection: Uuid,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SessionSummary {
     pub id: SessionId,
     pub config: SessionConfig,
@@ -113,6 +115,7 @@ pub struct SessionSummary {
 }
 /// Debug deliberately redacts the bearer secret.
 #[derive(Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Credential {
     pub participant: ParticipantId,
     pub token: String,
@@ -371,6 +374,9 @@ impl Session {
         if a.public.status != ParticipantStatus::Pending {
             return Err(SessionError::NotPending);
         }
+        if a.issued.elapsed() > Duration::from_secs(120) {
+            return Err(SessionError::NotPending);
+        }
         let token = random_secret();
         a.token_hash = Some(digest(&token));
         a.public.status = ParticipantStatus::Connected;
@@ -478,9 +484,11 @@ impl Session {
                     a.seen.elapsed() > Duration::from_secs(12)
                         || a.issued.elapsed() > Duration::from_secs(7200)
                 }
-                ParticipantStatus::Reconnecting => a
-                    .disconnected
-                    .is_none_or(|t| t.elapsed() > Duration::from_secs(30)),
+                ParticipantStatus::Reconnecting => {
+                    a.disconnected
+                        .is_none_or(|t| t.elapsed() > Duration::from_secs(30))
+                        || a.issued.elapsed() > Duration::from_secs(7200)
+                }
                 ParticipantStatus::Pending => a.issued.elapsed() > Duration::from_secs(120),
                 _ => false,
             };
@@ -624,3 +632,7 @@ mod expiry_tests {
         assert!(s.check(&c, connection).is_err());
     }
 }
+
+#[cfg(test)]
+#[path = "session_stress_tests.rs"]
+mod stress_tests;
