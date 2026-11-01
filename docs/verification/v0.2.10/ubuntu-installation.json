@@ -1,0 +1,34 @@
+{
+  "utc": "2026-11-01T11:42:58.580130+00:00",
+  "changes": {
+    "lancast": [
+      [
+        "ii ",
+        "0.2.9~dev1"
+      ],
+      [
+        "ii ",
+        "0.2.10~dev1"
+      ]
+    ]
+  },
+  "manual_packages_unchanged": true,
+  "normal_profile_unchanged": true,
+  "normal_profile_exists": false,
+  "binary_sha256": "7d93a29e673101696f3fea7496a7d9f9314a7daa1c859f2619ec80afadc7d646",
+  "diagnostics": {
+    "app": "LANCast",
+    "capture": "XDG ScreenCast portal + PipeWire \u00b7 GStreamer 1.28.2",
+    "media": "WebRTC DTLS-SRTP / VP8",
+    "missing_elements": [],
+    "protocol": 2,
+    "udp_ports": [
+      49152,
+      49215
+    ],
+    "version": "0.2.10",
+    "viewer_only": false
+  },
+  "method": "Ubuntu pkexec authentication then dpkg install of exact tested host package; APT simulation showed only LANCast upgrade; package set compared before/after",
+  "published_dist_unchanged": true
+}

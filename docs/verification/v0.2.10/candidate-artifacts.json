@@ -1,0 +1,10 @@
+{
+  "version": "0.2.10",
+  "status": "Ubuntu candidates; Windows pending; sealed published 0.2.8 retained",
+  "payload_files_verified": 1682,
+  "sha256": {
+    "LANCast-0.2.10-Ubuntu26.04-amd64-offline.tar.gz": "27afbc3ac46f247174523caf28f4b94d5e4e51522630fa481a51ad9ef1e8e53f",
+    "lancast-viewer_0.2.10~dev1_amd64.deb": "ae3b6049e9c899d73bae7d120c657e88184b9547b91486a481da6b672ac91b3f",
+    "lancast_0.2.10~dev1_amd64.deb": "fd69964bf304bf51bc7d3e2721d02cfb40e30e9b2db06b63f1ae5b0e1a599004"
+  }
+}

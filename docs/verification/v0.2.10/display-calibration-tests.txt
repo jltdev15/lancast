@@ -1,0 +1,10 @@
+   Compiling lancast v0.2.10 (/home/jltdev/Desktop/web-apps/lancast/apps/desktop)
+    Finished `test` profile [unoptimized] target(s) in 1.55s
+     Running unittests src/main.rs (target/debug/deps/lancast-1e4bd08268c79176)
+
+running 2 tests
+test backend::ubuntu_tests::physical::display_observer::calibration_tests::hidden_cursor_does_not_inherit_marker_pixels ... ok
+test backend::ubuntu_tests::physical::display_observer::calibration_tests::unique_border_locates_cursor_despite_same_color_elsewhere ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.04s
+

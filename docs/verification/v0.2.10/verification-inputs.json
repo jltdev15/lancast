@@ -1,0 +1,24 @@
+{
+  "version": "0.2.10",
+  "binaries": {
+    "host": {
+      "path": ".build/wayland-0210/bin/lancast-host",
+      "sha256": "7d93a29e673101696f3fea7496a7d9f9314a7daa1c859f2619ec80afadc7d646"
+    },
+    "viewer": {
+      "path": ".build/wayland-0210/bin/lancast-viewer",
+      "sha256": "8dc5c56209d02cadae0c9dc32e0c713ab85d040a7380f2504ec456676e008796"
+    }
+  },
+  "published_dist": {
+    "LANCast-0.2.8-Ubuntu26.04-amd64-offline.tar.gz": "14038c81f23a9b128fc89ef9886be189c45b35e2665bb442a6b85f101d4624d7",
+    "LANCast-0.2.8-Windows-x64-host-and-viewer-Setup.exe": "3c5ad74ddfc5bc09186344654a3a29bd6637577aec56c468b048a1457d059569",
+    "LANCast-0.2.8-Windows-x64-viewer-only-Setup.exe": "ed984598f2b7d7fc9a55fdf3202be132a93a3090b03f4f317260be7846a21aa3",
+    "LANCast-0.2.8-branding.zip": "866f712eef732296b8d9186505a00b4764bb432238a9be3badaf110e2de7a1ed",
+    "LANCast-0.2.8-source.tar.gz": "d60fd74ca4b877c87b21e4ab76824ccf63a7d09986d5393424a23478bfae7ad3",
+    "SHA256SUMS-0.2.8.txt": "044b04998fb1d9b59d3cdb8a19ef828fee75321034b2364d44c6d7ea7c5f82ae",
+    "lancast-viewer_0.2.8~dev1_amd64.deb": "6dd85546e9730d332bb65c57bb4d9b5668624f6e7cc460470032fda0ea3a9654",
+    "lancast_0.2.8~dev1_amd64.deb": "8dc497292ffeab6ed9f365da48c344b45b01442354471b16239c2373be4c151f"
+  },
+  "installed_binary_before_sha256": "168cb22d21611a4435c0ba8ec0b82d46719e1ec3947d25022e9286ffbba4cba3"
+}

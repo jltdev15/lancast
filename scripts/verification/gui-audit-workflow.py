@@ -14,11 +14,15 @@ p = argparse.ArgumentParser()
 p.add_argument('mode', choices=['absent', 'route-present'])
 p.add_argument('stage')
 p.add_argument('--tag', choices=['final'], default='')
+p.add_argument('--output', type=Path)
 a = p.parse_args()
 project = Path(__file__).resolve().parents[2]
 os.chdir(project)
 os.environ['DISPLAY'] = ':95'
 out = project / '.build/gui-walkthrough' / ('hardening027-' + a.mode + ('-' + a.tag if a.tag else ''))
+if a.output:
+    out=a.output.resolve()
+    assert out.is_relative_to(project / '.build/gui-walkthrough')
 helper = project / 'scripts/verification/gui-x11.py'
 
 def gui(role, action, *values):

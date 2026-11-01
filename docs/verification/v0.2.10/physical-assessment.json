@@ -1,0 +1,58 @@
+{
+  "version": "0.2.10",
+  "scope": "Production capture/VP8/TLS-WebRTC/decoder components on actual Ubuntu Wayland; temporary generated window; same-machine private-LAN peer, not installed GUI or separate-device acceptance",
+  "window_crop_geometry_passed": true,
+  "minimize_and_restore_passed": true,
+  "hidden_pointer_passed": true,
+  "visible_pointer_observed": [
+    {
+      "file": "window-minimize-restore.json",
+      "array": "minimized",
+      "index": 0,
+      "source_pointer": [
+        511,
+        108
+      ],
+      "age_ms": 61,
+      "cursor_patch": {
+        "black": 0,
+        "point": [
+          535,
+          170
+        ],
+        "source_pointer": [
+          511.0,
+          108.0
+        ],
+        "white": 30
+      }
+    },
+    {
+      "file": "window-minimize-restore.json",
+      "array": "restored",
+      "index": 12,
+      "source_pointer": [
+        502,
+        109
+      ],
+      "age_ms": 216,
+      "cursor_patch": {
+        "black": 0,
+        "point": [
+          526,
+          171
+        ],
+        "source_pointer": [
+          502.0,
+          109.0
+        ],
+        "white": 31
+      }
+    }
+  ],
+  "visible_pointer_initial_sampling_passed": false,
+  "visible_pointer_limit": "Initial moving-pointer samples missed the embedded pointer. Two later fresh frames from the same Embedded session show it over the blank target before minimization and after restoration. This establishes visible-pointer observation, not a sustained stationary-pointer run. Original failed aggregate receipt is retained.",
+  "monitor_previous_version": "0.2.9 monitor capture/pause/resume passed; crop-free pass-through is covered by 0.2.10 regression",
+  "saved_images_or_video": false,
+  "windows_testing": "pending"
+}

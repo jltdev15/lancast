@@ -1,0 +1,38 @@
+{
+  "minimize": {
+    "size": [
+      640,
+      360
+    ],
+    "pointer": [
+      -197,
+      41
+    ],
+    "inside": false,
+    "marker_rgb": [
+      255,
+      0,
+      255
+    ],
+    "frame": 2,
+    "wm_state": 3
+  },
+  "restore": {
+    "size": [
+      640,
+      360
+    ],
+    "pointer": [
+      -197,
+      41
+    ],
+    "inside": false,
+    "marker_rgb": [
+      255,
+      0,
+      255
+    ],
+    "frame": 4,
+    "wm_state": 1
+  }
+}

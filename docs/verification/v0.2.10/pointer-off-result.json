@@ -1,0 +1,595 @@
+{
+  "median_cursor_pixels": 0,
+  "pointer_verified": true,
+  "samples": [
+    {
+      "age_ms": 29,
+      "decoded": 2,
+      "generated": {
+        "blue": 9900,
+        "blue_x": 443.0,
+        "cursor_patch": {
+          "black": 0,
+          "point": [
+            555,
+            166
+          ],
+          "source_pointer": [
+            531.0,
+            104.0
+          ],
+          "white": 0
+        },
+        "dark_bbox": [
+          26,
+          62,
+          663,
+          421
+        ],
+        "marker_pixels": 37040
+      },
+      "image": true,
+      "size": [
+        690,
+        447
+      ],
+      "source_state": {
+        "frame": 264,
+        "inside": true,
+        "marker_rgb": [
+          255,
+          0,
+          255
+        ],
+        "pointer": [
+          531,
+          104
+        ],
+        "size": [
+          640,
+          360
+        ],
+        "wm_state": 1
+      }
+    },
+    {
+      "age_ms": 29,
+      "decoded": 6,
+      "generated": {
+        "blue": 10000,
+        "blue_x": 449.5,
+        "cursor_patch": {
+          "black": 0,
+          "point": [
+            563,
+            169
+          ],
+          "source_pointer": [
+            539.0,
+            107.0
+          ],
+          "white": 0
+        },
+        "dark_bbox": [
+          26,
+          62,
+          663,
+          421
+        ],
+        "marker_pixels": 37040
+      },
+      "image": true,
+      "size": [
+        690,
+        447
+      ],
+      "source_state": {
+        "frame": 265,
+        "inside": true,
+        "marker_rgb": [
+          255,
+          0,
+          255
+        ],
+        "pointer": [
+          539,
+          107
+        ],
+        "size": [
+          640,
+          360
+        ],
+        "wm_state": 1
+      }
+    },
+    {
+      "age_ms": 285,
+      "decoded": 6,
+      "generated": {
+        "blue": 10000,
+        "blue_x": 449.5,
+        "cursor_patch": {
+          "black": 0,
+          "point": [
+            549,
+            165
+          ],
+          "source_pointer": [
+            525.0,
+            103.0
+          ],
+          "white": 0
+        },
+        "dark_bbox": [
+          26,
+          62,
+          663,
+          421
+        ],
+        "marker_pixels": 37040
+      },
+      "image": true,
+      "size": [
+        690,
+        447
+      ],
+      "source_state": {
+        "frame": 266,
+        "inside": true,
+        "marker_rgb": [
+          255,
+          0,
+          255
+        ],
+        "pointer": [
+          525,
+          103
+        ],
+        "size": [
+          640,
+          360
+        ],
+        "wm_state": 1
+      }
+    },
+    {
+      "age_ms": 540,
+      "decoded": 6,
+      "generated": {
+        "blue": 10000,
+        "blue_x": 449.5,
+        "cursor_patch": {
+          "black": 0,
+          "point": [
+            559,
+            168
+          ],
+          "source_pointer": [
+            535.0,
+            106.0
+          ],
+          "white": 0
+        },
+        "dark_bbox": [
+          26,
+          62,
+          663,
+          421
+        ],
+        "marker_pixels": 37040
+      },
+      "image": true,
+      "size": [
+        690,
+        447
+      ],
+      "source_state": {
+        "frame": 267,
+        "inside": true,
+        "marker_rgb": [
+          255,
+          0,
+          255
+        ],
+        "pointer": [
+          535,
+          106
+        ],
+        "size": [
+          640,
+          360
+        ],
+        "wm_state": 1
+      }
+    },
+    {
+      "age_ms": 59,
+      "decoded": 8,
+      "generated": {
+        "blue": 9900,
+        "blue_x": 471.0,
+        "cursor_patch": {
+          "black": 0,
+          "point": [
+            574,
+            173
+          ],
+          "source_pointer": [
+            550.0,
+            111.0
+          ],
+          "white": 0
+        },
+        "dark_bbox": [
+          26,
+          62,
+          663,
+          421
+        ],
+        "marker_pixels": 37040
+      },
+      "image": true,
+      "size": [
+        690,
+        447
+      ],
+      "source_state": {
+        "frame": 268,
+        "inside": true,
+        "marker_rgb": [
+          255,
+          0,
+          255
+        ],
+        "pointer": [
+          550,
+          111
+        ],
+        "size": [
+          640,
+          360
+        ],
+        "wm_state": 1
+      }
+    },
+    {
+      "age_ms": 62,
+      "decoded": 12,
+      "generated": {
+        "blue": 10000,
+        "blue_x": 477.5,
+        "cursor_patch": {
+          "black": 0,
+          "point": [
+            559,
+            170
+          ],
+          "source_pointer": [
+            535.0,
+            108.0
+          ],
+          "white": 0
+        },
+        "dark_bbox": [
+          26,
+          62,
+          663,
+          421
+        ],
+        "marker_pixels": 37040
+      },
+      "image": true,
+      "size": [
+        690,
+        447
+      ],
+      "source_state": {
+        "frame": 269,
+        "inside": true,
+        "marker_rgb": [
+          255,
+          0,
+          255
+        ],
+        "pointer": [
+          535,
+          108
+        ],
+        "size": [
+          640,
+          360
+        ],
+        "wm_state": 1
+      }
+    },
+    {
+      "age_ms": 317,
+      "decoded": 12,
+      "generated": {
+        "blue": 10000,
+        "blue_x": 477.5,
+        "cursor_patch": {
+          "black": 0,
+          "point": [
+            545,
+            168
+          ],
+          "source_pointer": [
+            521.0,
+            106.0
+          ],
+          "white": 0
+        },
+        "dark_bbox": [
+          26,
+          62,
+          663,
+          421
+        ],
+        "marker_pixels": 37040
+      },
+      "image": true,
+      "size": [
+        690,
+        447
+      ],
+      "source_state": {
+        "frame": 270,
+        "inside": true,
+        "marker_rgb": [
+          255,
+          0,
+          255
+        ],
+        "pointer": [
+          521,
+          106
+        ],
+        "size": [
+          640,
+          360
+        ],
+        "wm_state": 1
+      }
+    },
+    {
+      "age_ms": 572,
+      "decoded": 12,
+      "generated": {
+        "blue": 10000,
+        "blue_x": 477.5,
+        "cursor_patch": {
+          "black": 0,
+          "point": [
+            544,
+            160
+          ],
+          "source_pointer": [
+            520.0,
+            98.0
+          ],
+          "white": 0
+        },
+        "dark_bbox": [
+          26,
+          62,
+          663,
+          421
+        ],
+        "marker_pixels": 37040
+      },
+      "image": true,
+      "size": [
+        690,
+        447
+      ],
+      "source_state": {
+        "frame": 271,
+        "inside": true,
+        "marker_rgb": [
+          255,
+          0,
+          255
+        ],
+        "pointer": [
+          520,
+          98
+        ],
+        "size": [
+          640,
+          360
+        ],
+        "wm_state": 1
+      }
+    },
+    {
+      "age_ms": 29,
+      "decoded": 15,
+      "generated": {
+        "blue": 9900,
+        "blue_x": 499.0,
+        "dark_bbox": [
+          26,
+          62,
+          663,
+          421
+        ],
+        "marker_pixels": 37040
+      },
+      "image": true,
+      "size": [
+        690,
+        447
+      ],
+      "source_state": {
+        "frame": 273,
+        "inside": false,
+        "marker_rgb": [
+          255,
+          0,
+          255
+        ],
+        "pointer": [
+          531,
+          104
+        ],
+        "size": [
+          640,
+          360
+        ],
+        "wm_state": 1
+      }
+    },
+    {
+      "age_ms": 156,
+      "decoded": 17,
+      "generated": {
+        "blue": 10000,
+        "blue_x": 505.5,
+        "cursor_patch": {
+          "black": 0,
+          "point": [
+            606,
+            176
+          ],
+          "source_pointer": [
+            582.0,
+            114.0
+          ],
+          "white": 0
+        },
+        "dark_bbox": [
+          26,
+          62,
+          663,
+          421
+        ],
+        "marker_pixels": 37040
+      },
+      "image": true,
+      "size": [
+        690,
+        447
+      ],
+      "source_state": {
+        "frame": 274,
+        "inside": true,
+        "marker_rgb": [
+          255,
+          0,
+          255
+        ],
+        "pointer": [
+          582,
+          114
+        ],
+        "size": [
+          640,
+          360
+        ],
+        "wm_state": 1
+      }
+    },
+    {
+      "age_ms": 414,
+      "decoded": 17,
+      "generated": {
+        "blue": 10000,
+        "blue_x": 505.5,
+        "cursor_patch": {
+          "black": 0,
+          "point": [
+            635,
+            175
+          ],
+          "source_pointer": [
+            611.0,
+            113.0
+          ],
+          "white": 0
+        },
+        "dark_bbox": [
+          26,
+          62,
+          663,
+          421
+        ],
+        "marker_pixels": 37040
+      },
+      "image": true,
+      "size": [
+        690,
+        447
+      ],
+      "source_state": {
+        "frame": 275,
+        "inside": true,
+        "marker_rgb": [
+          255,
+          0,
+          255
+        ],
+        "pointer": [
+          611,
+          113
+        ],
+        "size": [
+          640,
+          360
+        ],
+        "wm_state": 1
+      }
+    },
+    {
+      "age_ms": 669,
+      "decoded": 17,
+      "generated": {
+        "blue": 10000,
+        "blue_x": 505.5,
+        "cursor_patch": {
+          "black": 0,
+          "point": [
+            604,
+            166
+          ],
+          "source_pointer": [
+            580.0,
+            104.0
+          ],
+          "white": 0
+        },
+        "dark_bbox": [
+          26,
+          62,
+          663,
+          421
+        ],
+        "marker_pixels": 37040
+      },
+      "image": true,
+      "size": [
+        690,
+        447
+      ],
+      "source_state": {
+        "frame": 276,
+        "inside": true,
+        "marker_rgb": [
+          255,
+          0,
+          255
+        ],
+        "pointer": [
+          580,
+          104
+        ],
+        "size": [
+          640,
+          360
+        ],
+        "wm_state": 1
+      }
+    }
+  ],
+  "source_verified": true
+}

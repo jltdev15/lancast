@@ -1,0 +1,51 @@
+{
+  "method": "strace -f -s 0 outgoing destinations for the actual Wayland capture/VP8/pinned TLS-WebRTC/decoder fixture; no payload bytes recorded",
+  "scope": "physical-wayland-components",
+  "wan": "route-present",
+  "routes": [
+    {
+      "dst": "default",
+      "gateway": "192.168.100.1",
+      "dev": "wlp0s20f3",
+      "protocol": "dhcp",
+      "prefsrc": "192.168.100.68",
+      "metric": 600,
+      "flags": []
+    },
+    {
+      "dst": "192.168.100.0/24",
+      "dev": "wlp0s20f3",
+      "protocol": "kernel",
+      "scope": "link",
+      "prefsrc": "192.168.100.68",
+      "metric": 600,
+      "flags": []
+    }
+  ],
+  "selected_lan_address": "192.168.100.68",
+  "ipv4_destination_references": 1803,
+  "destinations": [
+    {
+      "address": "192.168.100.68",
+      "port": 37157,
+      "references": 4
+    },
+    {
+      "address": "192.168.100.68",
+      "port": 38347,
+      "references": 1
+    },
+    {
+      "address": "192.168.100.68",
+      "port": 49152,
+      "references": 212
+    },
+    {
+      "address": "192.168.100.68",
+      "port": 49153,
+      "references": 1586
+    }
+  ],
+  "violations": [],
+  "limits": "Same-machine private-LAN component test. Default route indicates route availability; no public connectivity probe. No separate-device, installed-GUI or Windows traffic acceptance is inferred."
+}

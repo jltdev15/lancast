@@ -2,7 +2,7 @@
 
 A native Rust + iced application for view-only screen sharing on a selected private LAN. Hosts authenticate locally, open a lobby, approve named viewers, preview a source, and explicitly start broadcasting. The app has no internet account, remote input, microphone, camera, recording, file transfer, telemetry or update service.
 
-**Status: functional development build; broader release acceptance remains in progress.** The 0.2.9 Ubuntu candidate fixes compact-window controls, portal pointer-mode handling and recovery after successive source resizes. Automated display checks are documented in [Wayland/display verification](docs/WAYLAND_DISPLAY.md); physical checks and installation on the desktop remain pending while the user is unavailable. Published installers remain 0.2.8.
+**Status: functional development build; broader release acceptance remains in progress.** Ubuntu 0.2.10 is installed with fixes for compact-window controls, pointer-mode negotiation, resize recovery and PipeWire window cropping. Physical window resize/minimize/restore and 125% scale recovery were exercised; reliable visible-pointer and detected physical-hotplug acceptance remain open. See [Wayland/display verification](docs/WAYLAND_DISPLAY.md). Published installers remain the sealed 0.2.8 set; the tested 0.2.10 Ubuntu candidates are staged separately.
 
 Version 0.2.8 adds protocol stress fixes: control-message flood limits, strict nested fields, useful compatibility errors, unambiguous WebRTC directions and independent admission/credential deadlines. [Stress results and scope](docs/PROTOCOL_STRESS.md). Version 0.2.7 hardened attendance rollback/retry, CSV replacement, retention, private files and crash recovery. The 0.2.7 installed Ubuntu X11 GUI passed full offline workflows with WAN absent and with a default route present; no public/DNS/IPv6 destinations were observed. See [storage fixes and audit scope](docs/STORAGE_AND_OFFLINE_AUDIT.md). It retains the 0.2.6 media-wakeup fix and UI cadence for the 25 FPS profile. The ten-viewer, 30-minute same-machine candidate soak passed with nine normal viewers and one deliberately slow UI consumer. See [performance results and measurement scope](docs/PERFORMANCE.md). The user has confirmed basic Ubuntu→Windows and Windows→Ubuntu playback, including a fresh Ubuntu reinstall and native Windows hosting in the 0.2.5 installer context. [Confirmation scope](docs/verification/v0.2.5/native-host-viewer-confirmation.json). Physical lab capacity, remaining platform/fault checks and clean-machine offline acceptance are tracked in [release gates](docs/LIMITATIONS.md).
 
@@ -17,7 +17,7 @@ After installing the Ubuntu offline package, use the LANCast desktop shortcut or
 ./.build/release-profiles/lancast-viewer
 ```
 
-Those workspace paths retain the published 0.2.8 profiles. The tested 0.2.9 Ubuntu candidate packages and binaries are staged under `.build/display-20261101/`; see the [candidate report](docs/WAYLAND_DISPLAY.md).
+Those workspace paths retain the published 0.2.8 profiles. The latest tested Ubuntu candidates are 0.2.10 under `.build/wayland-0210/installers/` (both roles and complete offline bundle); the earlier 0.2.9 candidates remain under `.build/display-20261101/`; see the [candidate report](docs/WAYLAND_DISPLAY.md).
 
 For a source build, `cargo run --release --locked -p lancast` selects and runs the host-enabled profile. Building with `--features viewer-only` selects the restricted profile.
 

@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "actual_source": [
+        900,
+        500
+      ],
+      "adapted": true,
+      "content_bbox": [
+        26,
+        62,
+        923,
+        561
+      ],
+      "decoded": [
+        950,
+        587
+      ],
+      "source": [
+        900,
+        500
+      ]
+    },
+    {
+      "actual_source": [
+        480,
+        760
+      ],
+      "adapted": true,
+      "content_bbox": [
+        22,
+        54,
+        427,
+        697
+      ],
+      "decoded": [
+        450,
+        720
+      ],
+      "source": [
+        480,
+        760
+      ]
+    },
+    {
+      "actual_source": [
+        640,
+        360
+      ],
+      "adapted": true,
+      "content_bbox": [
+        26,
+        62,
+        663,
+        421
+      ],
+      "decoded": [
+        690,
+        447
+      ],
+      "source": [
+        640,
+        360
+      ]
+    }
+  ]
+}

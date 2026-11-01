@@ -1,0 +1,97 @@
+   Compiling lancast-core v0.2.10 (/home/jltdev/Desktop/web-apps/lancast/crates/core)
+   Compiling lancast-media v0.2.10 (/home/jltdev/Desktop/web-apps/lancast/crates/media)
+    Finished `test` profile [unoptimized] target(s) in 0.75s
+     Running unittests src/lib.rs (target/debug/deps/lancast_media-a5c17fb68be247cb)
+
+running 6 tests
+test cursor_tests::pointer_choice_is_honored_or_rejected ... ok
+test scaling_tests::preserve_aspect_and_never_upscale ... ok
+test session_tests::xwayland_ui_does_not_force_x11_capture_in_a_wayland_session ... ok
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.553: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstgsm.so': libgsm.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.555: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstresindvd.so': libdvdnav.so.4: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.555: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstdc1394.so': libdc1394.so.25: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.572: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstladspa.so': liblrdf.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.572: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmplex.so': libmjpegutils-2.2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.572: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstbs2b.so': libbs2b.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.572: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstfaad.so': libfaad.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.577: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsvtav1.so': libSvtAv1Enc.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.582: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsrtp.so': libsrtp2.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.582: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstx265.so': libx265.so.215: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.585: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgsttimecode.so': libltc.so.11: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.585: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstchromaprint.so': libchromaprint.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.610: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstteletext.so': libzvbi.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.610: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstspandsp.so': libspandsp.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.611: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstzbar.so': libzbar.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.611: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstzxing.so': libZXing.so.3: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.613: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenexr.so': libOpenEXR-3_1.so.30: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.613: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstavtp.so': libavtp.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.613: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstwildmidi.so': libWildMidi.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.613: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstvoaacenc.so': libvo-aacenc.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.614: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstneonhttpsrc.so': libneon.so.27: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.615: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgsttflite.so': libtensorflow-lite.so.2.14.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.616: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstqroverlay.so': libqrencode.so.4: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.616: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsoundtouch.so': libSoundTouch.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.616: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsrt.so': libsrt-gnutls.so.1.5: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.616: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmusepack.so': libmpcdec.so.6: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.617: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstdtsdec.so': libdca.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.617: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstgme.so': libgme.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.617: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenni2.so': libOpenNI2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.618: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstde265.so': libde265.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.618: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstvoamrwbenc.so': libvo-amrwbenc.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.618: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstonnx.so': libonnxruntime.so.1.23: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.618: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenal.so': libopenal.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.619: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenmpt.so': libopenmpt.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.619: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmpeg2enc.so': libmjpegutils-2.2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.620: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstassrender.so': libass.so.9: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.621: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenh264.so': libopenh264.so.8: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.621: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstfluidsynthmidi.so': libfluidsynth.so.3: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.622: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstlv2.so': liblilv-0.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.623: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmodplug.so': libmodplug.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:281): GStreamer-WARNING **: 19:32:31.624: Failed to load plugin '/home/jltdev/Desktop/web-apps/lancast/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstflite.so': libflite.so.1: cannot open shared object file: No such file or directory
+test capture_region::tests::rejects_invalid_crop_and_preserves_uncropped_frames ... ok
+test capture_region::tests::honors_native_stride_instead_of_assuming_tightly_packed_planes ... ok
+test capture_region::tests::crops_window_and_tracks_changed_region_with_unchanged_native_caps ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+

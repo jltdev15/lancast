@@ -1,0 +1,44 @@
+{
+  "version": "0.2.10",
+  "scope": "Real Ubuntu GNOME Wayland production Engine, pinned TLS/WebRTC and decoder, same-machine admitted service fixture; not installed GUI acceptance",
+  "scaling": {
+    "passed_with_transient_recovery": true,
+    "scale_before": 1.0,
+    "temporary_scale": 1.25,
+    "scale_after": 1.0,
+    "temporary_duration_seconds": 8.305849075317383,
+    "samples_during_scale": 31,
+    "visible_samples": 23,
+    "cleared_samples_during_dimension_change": 8,
+    "max_visible_frame_age_ms": 550,
+    "decoded_sizes": [
+      [
+        1111,
+        720
+      ],
+      [
+        690,
+        447
+      ]
+    ],
+    "capture_continued_after_recovery": true,
+    "original_layout_restored": true,
+    "persistent_changes": false,
+    "seamless_video_claimed": false
+  },
+  "stationary_pointer": {
+    "event": "stationary-pointer",
+    "passed": false,
+    "samples": []
+  },
+  "hotplug": {
+    "passed": false,
+    "status": "unverified",
+    "user_reported_monitor_blank": true,
+    "os_disconnect_observed": false,
+    "reason": "Two user-confirmed unplug/reconnect attempts did not yield a GNOME or sampled kernel DRM connector disconnect. Test was stopped rather than counting unsupported source-loss acceptance."
+  },
+  "method": "Temporary GNOME ApplyMonitorsConfig method 1; verify method 0 first; independent 25-second restore guard. External monitor stream verified before user cable action. Numeric measurements only.",
+  "saved_images_or_video": false,
+  "test_exit": "terminated owned test after unverified physical cable action; no full test pass claimed"
+}

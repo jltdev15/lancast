@@ -11,6 +11,7 @@ use std::sync::{
     atomic::{AtomicU64, Ordering},
 };
 use tokio::sync::watch;
+mod capture_region;
 #[cfg(target_os = "linux")]
 mod x11;
 
@@ -330,10 +331,14 @@ impl Capture {
             .downcast::<AppSink>()
             .map_err(|_| anyhow::anyhow!("Source output invalid."))?;
         let mut previous = None;
+        let mut region = capture_region::CaptureRegion::default();
         raw_sink.set_callbacks(
             AppSinkCallbacks::builder()
                 .new_sample(move |sink| {
                     let sample = sink.pull_sample().map_err(|_| gst::FlowError::Eos)?;
+                    let sample = region
+                        .normalize(sample)
+                        .map_err(|_| gst::FlowError::Error)?;
                     let caps = sample.caps().ok_or(gst::FlowError::Error)?;
                     let info = VideoInfo::from_caps(caps).map_err(|_| gst::FlowError::Error)?;
                     let size = (info.width(), info.height());

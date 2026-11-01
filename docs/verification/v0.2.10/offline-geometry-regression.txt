@@ -1,0 +1,35 @@
+
+running 1 test
+test backend::ubuntu_tests::source_geometry_and_repeated_resize ... PASS named pending request
+PASS host approval received
+PASS local source preview
+PASS real decoded WebRTC image
+PASS source 641x359 -> decoded 641x359
+PASS real media marks the connection healthy
+PASS fresh frames continue after geometry change
+PASS source 480x900 -> decoded 384x720
+PASS real media marks the connection healthy
+PASS fresh frames continue after geometry change
+PASS source 1920x480 -> decoded 1280x320
+PASS real media marks the connection healthy
+PASS fresh frames continue after geometry change
+PASS source 2560x1440 -> decoded 1280x720
+PASS real media marks the connection healthy
+PASS fresh frames continue after geometry change
+PASS source 320x240 -> decoded 320x240
+PASS real media marks the connection healthy
+PASS fresh frames continue after geometry change
+PASS source 801x603 -> decoded 801x603
+PASS real media marks the connection healthy
+PASS fresh frames continue after geometry change
+PASS source 480x900 -> decoded 384x720
+PASS real media marks the connection healthy
+PASS fresh frames continue after geometry change
+PASS source 641x359 -> decoded 641x359
+PASS real media marks the connection healthy
+PASS fresh frames continue after geometry change
+PASS geometry test stop clears viewer
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 22.81s
+

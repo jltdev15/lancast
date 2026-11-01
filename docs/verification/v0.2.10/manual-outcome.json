@@ -1,0 +1,10 @@
+{
+  "status": "partial",
+  "scale_passed": true,
+  "original_layout_restored": true,
+  "hotplug_verified": false,
+  "hotplug_reason": "User reported two unplug/reconnect attempts, second with external monitor blank; neither GNOME connected-monitor inventory nor sampled Linux DRM connector status exposed a disconnection. Do not infer source-loss acceptance from these attempts.",
+  "stationary_pointer_passed": false,
+  "action": "Stopped owned test process to release its temporary monitor share; no user app process stopped.",
+  "saved_images_or_video": false
+}

@@ -1,0 +1,24 @@
+{
+  "changes": {
+    "lancast": [
+      "0.2.8~dev1",
+      "0.2.9~dev1"
+    ]
+  },
+  "manual_unchanged": true,
+  "profile_unchanged": true,
+  "binary_sha256": "168cb22d21611a4435c0ba8ec0b82d46719e1ec3947d25022e9286ffbba4cba3",
+  "diagnostics": {
+    "app": "LANCast",
+    "capture": "XDG ScreenCast portal + PipeWire \u00b7 GStreamer 1.28.2",
+    "media": "WebRTC DTLS-SRTP / VP8",
+    "missing_elements": [],
+    "protocol": 2,
+    "udp_ports": [
+      49152,
+      49215
+    ],
+    "version": "0.2.9",
+    "viewer_only": false
+  }
+}

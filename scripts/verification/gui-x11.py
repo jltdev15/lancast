@@ -14,7 +14,7 @@ import time
 
 p = argparse.ArgumentParser()
 p.add_argument('--pid', type=int, required=True)
-p.add_argument('action', choices=['locate', 'screenshot', 'click', 'key', 'type', 'resize', 'scroll', 'close'])
+p.add_argument('action', choices=['locate', 'screenshot', 'click', 'key', 'type', 'resize', 'scroll', 'close', 'measure'])
 p.add_argument('values', nargs='*')
 p.add_argument('--text-file', type=Path)
 a = p.parse_args()
@@ -91,7 +91,7 @@ assert d, 'No X11 connection'
 attrs = Attributes()
 assert x.XGetWindowAttributes(d,window,c.byref(attrs)) and attrs.map_state == 2
 
-if a.action == 'screenshot':
+if a.action in ('screenshot','measure'):
     from PIL import Image
     x.XRaiseWindow(d,window)
     x.XSync(d,0)
@@ -100,10 +100,32 @@ if a.action == 'screenshot':
     assert image and image.contents.bits_per_pixel == 32 and image.contents.byte_order == 0
     info = image.contents
     raw = c.string_at(info.data, info.bytes_per_line * info.height)
-    Image.frombytes('RGB',(info.width,info.height),raw,'raw','BGRX',info.bytes_per_line).save(a.values[0])
-    os.chmod(a.values[0],0o600)
+    frame=Image.frombytes('RGB',(info.width,info.height),raw,'raw','BGRX',info.bytes_per_line)
+    if a.action=='screenshot':
+        frame.save(a.values[0]);os.chmod(a.values[0],0o600)
+    else:
+        # Metadata-only analysis of the owned GUI. Never persist its pixels.
+        import json
+        from PIL import ImageChops
+        left,top,width,height=map(int,a.values[:4]);assert left>=0 and top>=0 and left+width<=info.width and top+height<=info.height
+        frame=frame.crop((left,top,left+width,top+height))
+        if len(a.values)>4 and a.values[4]=='generated':
+            r,g,b=frame.split()
+            mask=ImageChops.multiply(r.point(lambda v:255 if 60<v<115 else 0),g.point(lambda v:255 if 125<v<185 else 0))
+            mask=ImageChops.multiply(mask,b.point(lambda v:255 if 205<v else 0))
+            result={'pixels':mask.histogram()[255],'bbox':mask.getbbox()}
+        elif len(a.values)>4 and a.values[4]=='empty':
+            background=Image.new('RGB',frame.size,(11,15,24))
+            difference=ImageChops.difference(frame,background).convert('L').point(lambda v:255 if v>3 else 0)
+            result={'empty_fraction':1-difference.histogram()[255]/(width*height)}
+        else:
+            background=Image.new('RGB',frame.size,(14,18,28))
+            difference=ImageChops.difference(frame,background)
+            result={'content_bbox':difference.getbbox()}
+        result['roi']=[left,top,width,height]
+        print(json.dumps(result))
     x.XDestroyImage(image)
-    print(f'Captured LANCast window {attrs.width}x{attrs.height}')
+    if a.action=='screenshot': print(f'Captured LANCast window {attrs.width}x{attrs.height}')
 else:
     x.XRaiseWindow(d,window)
     x.XSetInputFocus(d,window,2,0)

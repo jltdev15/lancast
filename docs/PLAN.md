@@ -24,9 +24,15 @@ and clean-machine offline verification. Do not repeat the two basic playback
 tests without a regression or another specific reason.
 
 
-The 0.2.9 Ubuntu candidate addresses compact-window control clipping, unsupported
-portal pointer modes and the recovery budget after quick source resizes. See
-[Wayland/display verification](WAYLAND_DISPLAY.md). It is staged separately while
-the user is unavailable; the desktop installation and published dist remain 0.2.8.
-Synthetic virtual-display checks do not close physical Wayland scaling/hotplug,
-monitor/cursor appearance, clean graphical installation or Windows release gates.
+Ubuntu 0.2.9 fixed compact-window control clipping, unsupported portal pointer
+modes and recovery after quick source resizes. Physical testing then found an
+ignored PipeWire crop rectangle, fixed in the now-installed 0.2.10 build.
+See [Wayland/display verification](WAYLAND_DISPLAY.md) and the
+[installation receipt](verification/v0.2.10/ubuntu-installation.json).
+Window crop/resize/minimize/restore and monitor pause/resume were exercised.
+Actual 125% scaling recovered video after a brief dimension-change reconnect,
+then restored the original 100% layout. Physical hotplug remains unverified
+because Ubuntu exposed no disconnect during user-confirmed cable attempts;
+reliable visible-pointer acceptance is also open. Additional compositors,
+hardware/DPI variants, clean graphical installation and Windows release gates
+remain pending. Published dist remains the sealed 0.2.8 set.

@@ -1,0 +1,5 @@
+PORTAL Stream { pipewire_node_id: 84, position: None, size: Some((2560, 1440)), source_type: Some(Window), id: Some("0") }
+METADATA_READY
+METADATA native caps=Some(Caps(video/x-raw(memory:SystemMemory) { format: (gchararray) "BGRA", interlace-mode: (gchararray) "progressive", width: (gint) 2560, height: (gint) 1440, framerate: (GstFraction) 0/1, max-framerate: (GstFraction) 60/1, colorimetry: (gchararray) "0:0:4:1" })) crop=Some((0, 0, 690, 447)) video=Some((2560, 1440, [10240]))
+METADATA convert caps=Some(Caps(video/x-raw(memory:SystemMemory) { interlace-mode: (gchararray) "progressive", width: (gint) 2560, height: (gint) 1440, framerate: (GstFraction) 0/1, max-framerate: (GstFraction) 60/1, format: (gchararray) "I420", colorimetry: (gchararray) "2:3:4:1" })) crop=Some((0, 0, 690, 447)) video=Some((2560, 1440, [2560, 1280, 1280]))
+METADATA_CLOSED

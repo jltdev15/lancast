@@ -1,0 +1,28 @@
+{
+  "unix_time": 1793533740.0450792,
+  "connected": [
+    "DP-1",
+    "eDP-1"
+  ],
+  "configuration": {
+    "logical": [
+      [
+        0,
+        0,
+        1.0,
+        0,
+        true,
+        [
+          [
+            "DP-1",
+            "2560x1440@59.951",
+            {
+              "color-mode": 0
+            }
+          ]
+        ]
+      ]
+    ],
+    "layout_mode": 1
+  }
+}
