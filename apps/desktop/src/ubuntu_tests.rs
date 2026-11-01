@@ -735,3 +735,72 @@ async fn x11_resize_source_close_suspend_gap_and_cleanup() {
     );
     f.close().await;
 }
+
+#[tokio::test]
+#[ignore = "storage faults on real capture/WebRTC in the runner's private namespace"]
+async fn storage_failure_stops_media_and_releases_listener() {
+    isolated();
+    let mut f = Fixture::new().await;
+    f.pair().await;
+    f.request("Ubuntu viewer").await;
+    f.admit("Ubuntu viewer").await;
+    f.share(Source::Desktop, true).await;
+    let db = rusqlite::Connection::open(f.root.join("host/lancast.sqlite3")).unwrap();
+    db.execute_batch("CREATE TRIGGER fail_storage BEFORE UPDATE ON intervals BEGIN SELECT RAISE(ABORT,'injected attendance failure'); END;").unwrap();
+    f.host.save_at = Instant::now() - Duration::from_secs(2);
+    let error = f.host.poll().await.unwrap_err();
+    assert!(error.to_string().contains("Attendance could not be saved"));
+    assert!(f.host.host.is_none() && f.host.capture.is_none() && f.host.capture_task.is_none());
+    assert!(f.host.output.borrow().is_none() && f.host.encoded.borrow().is_none());
+    assert!(f.host.state.host.is_none() && f.host.state.participants.is_empty());
+    assert!(f.host.state.code.is_none() && !f.host.state.preview);
+    let deadline = Instant::now() + Duration::from_secs(5);
+    while f.viewer.output.borrow().is_some() {
+        f.viewer.poll().await.unwrap();
+        assert!(
+            Instant::now() < deadline,
+            "Viewer kept an old image after storage failure"
+        );
+        tokio::time::sleep(Duration::from_millis(40)).await;
+    }
+    // A storage failure during Create must also leave the port immediately reusable.
+    db.execute_batch("CREATE TRIGGER fail_create BEFORE INSERT ON sessions BEGIN SELECT RAISE(ABORT,'injected startup failure'); END;").unwrap();
+    assert!(
+        f.host
+            .command(Command::Create {
+                config: SessionConfig {
+                    title: "Storage recovery".into(),
+                    ..Default::default()
+                },
+                code: false
+            })
+            .await
+            .is_err()
+    );
+    assert!(f.host.host.is_none());
+    db.execute_batch("DROP TRIGGER fail_create; DROP TRIGGER fail_storage;")
+        .unwrap();
+    f.viewer.command(Command::Leave).await.unwrap();
+    f.host
+        .command(Command::Create {
+            config: SessionConfig {
+                title: "Storage recovery".into(),
+                ..Default::default()
+            },
+            code: false,
+        })
+        .await
+        .unwrap();
+    assert!(
+        f.host.capture.is_none(),
+        "Recovery must require explicit source selection"
+    );
+    f.host.command(Command::End).await.unwrap();
+    drop(db);
+    drop(f.host);
+    drop(f.viewer);
+    std::fs::remove_dir_all(f.root).unwrap();
+    println!(
+        "PASS attendance failure clears both images, stops capture, releases listener, and permits an explicit new lobby after repair"
+    );
+}

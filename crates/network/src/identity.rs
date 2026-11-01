@@ -35,6 +35,11 @@ impl Identity {
         protect_dir(dir)?;
         let cert_path = dir.join("host-cert.der");
         let key_path = dir.join("host-key.der");
+        if cert_path.exists() != key_path.exists() {
+            bail!(
+                "The host identity is incomplete. Restore its protected backup or reprovision deliberately; LANCast will not replace an existing identity."
+            );
+        }
         if !cert_path.exists() && !key_path.exists() {
             let key = rcgen::generate_simple_self_signed(vec!["lancast.local".into()])?;
             private_write(&key_path, &key.signing_key.serialize_der())?;
@@ -178,4 +183,34 @@ pub async fn connect(
     pin: String,
 ) -> Result<TlsStream<TcpStream>> {
     tls(scope, address, Some(pin), Arc::new(Mutex::new(None))).await
+}
+
+#[cfg(test)]
+mod storage_identity_tests {
+    use super::*;
+    #[test]
+    fn incomplete_or_corrupt_identity_is_never_replaced() {
+        let dir = std::env::temp_dir().join(format!("lancast-identity-{}", uuid::Uuid::new_v4()));
+        protect_dir(&dir).unwrap();
+        private_write(&dir.join("host-key.der"), b"existing private material").unwrap();
+        assert!(
+            Identity::load(&dir)
+                .err()
+                .unwrap()
+                .to_string()
+                .contains("incomplete")
+        );
+        assert!(!dir.join("host-cert.der").exists());
+        private_write(&dir.join("host-cert.der"), b"corrupt certificate").unwrap();
+        assert!(Identity::load(&dir).is_err());
+        assert_eq!(
+            fs::read(dir.join("host-key.der")).unwrap(),
+            b"existing private material"
+        );
+        assert_eq!(
+            fs::read(dir.join("host-cert.der")).unwrap(),
+            b"corrupt certificate"
+        );
+        fs::remove_dir_all(dir).unwrap();
+    }
 }

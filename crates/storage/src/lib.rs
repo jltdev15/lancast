@@ -78,7 +78,9 @@ impl Store {
                 protect_file(&path)?;
             }
         }
-        let db = Connection::open(dir.join("lancast.sqlite3"))?;
+        let mut db = Connection::open(dir.join("lancast.sqlite3"))?;
+        // SQLite derives the WAL/SHM modes from the main file when creating them.
+        protect_file(&dir.join("lancast.sqlite3"))?;
         let version: u32 = db.pragma_query_value(None, "user_version", |r| r.get(0))?;
         if version > 2 {
             bail!(
@@ -98,15 +100,30 @@ INSERT OR IGNORE INTO settings VALUES ('retention_days',0);
 PRAGMA user_version=2;
 COMMIT;")?;
         let now = Utc::now().to_rfc3339();
-        db.execute(
+        let recovery = db.transaction()?;
+        recovery.execute(
+            "UPDATE participants SET status='Interrupted' WHERE status IN ('Pending','Connected','Reconnecting') AND session IN (SELECT id FROM sessions WHERE ended IS NULL OR status='Interrupted')",
+            [],
+        )?;
+        recovery.execute(
             "UPDATE sessions SET status='Interrupted',ended=?1 WHERE ended IS NULL",
             [&now],
         )?;
-        db.execute(
+        recovery.execute(
             "UPDATE intervals SET ended=?1,reason='Interrupted' WHERE ended IS NULL",
             [&now],
         )?;
-        protect_file(&dir.join("lancast.sqlite3"))?;
+        recovery.commit()?;
+        for name in [
+            "lancast.sqlite3",
+            "lancast.sqlite3-wal",
+            "lancast.sqlite3-shm",
+        ] {
+            let path = dir.join(name);
+            if path.exists() {
+                protect_file(&path)?;
+            }
+        }
         Ok(Self {
             db,
             dir,
@@ -167,6 +184,8 @@ COMMIT;")?;
     ) -> Result<()> {
         let now = time.to_rfc3339();
         let sid = s.id.0.to_string();
+        // A rolled-back write must also roll back the monotonic timing state.
+        let mut intervals = self.intervals.clone();
         let tx = self.db.transaction()?;
         tx.execute(
             "INSERT OR IGNORE INTO sessions (id,title,started,status) VALUES (?1,?2,?3,'Open')",
@@ -177,17 +196,17 @@ COMMIT;")?;
             let status = format!("{:?}", p.status);
             tx.execute("INSERT INTO participants VALUES (?1,?2,?3,?4,?5,?6,?7) ON CONFLICT(id) DO UPDATE SET ip=excluded.ip,status=excluded.status",params![id,sid,p.name,p.computer,p.ip.to_string(),p.joined.to_rfc3339(),status])?;
             if p.status == ParticipantStatus::Connected {
-                if !self.intervals.contains_key(&id) {
+                if !intervals.contains_key(&id) {
                     tx.execute(
                         "INSERT INTO intervals (participant,started) VALUES (?1,?2)",
                         params![id, now],
                     )?;
-                    self.intervals.insert(id.clone(), at);
+                    intervals.insert(id.clone(), at);
                 }
-            } else if let Some(start) = self.intervals.remove(&id) {
+            } else if let Some(start) = intervals.remove(&id) {
                 tx.execute("UPDATE intervals SET ended=?1,seconds=?2,reason=?3 WHERE participant=?4 AND ended IS NULL",params![now,at.saturating_duration_since(start).as_secs_f64(),status,id])?;
             }
-            if let Some(start) = self.intervals.get(&id) {
+            if let Some(start) = intervals.get(&id) {
                 tx.execute(
                     "UPDATE intervals SET seconds=?1 WHERE participant=?2 AND ended IS NULL",
                     params![at.saturating_duration_since(*start).as_secs_f64(), id],
@@ -201,6 +220,7 @@ COMMIT;")?;
             )?;
         }
         tx.commit()?;
+        self.intervals = intervals;
         Ok(())
     }
     pub fn history(&self) -> Result<Vec<History>> {
@@ -218,19 +238,21 @@ COMMIT;")?;
         .collect::<rusqlite::Result<Vec<_>>>()?)
     }
     pub fn export_csv(&self, path: &Path) -> Result<()> {
+        let parent = path
+            .parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or(Path::new("."));
+        let temporary = parent.join(format!(".lancast-export-{}.tmp", uuid::Uuid::new_v4()));
         let mut options = fs::OpenOptions::new();
-        options.create(true).truncate(true).write(true);
+        options.create_new(true).write(true);
         #[cfg(unix)]
         {
             use std::os::unix::fs::OpenOptionsExt;
             options.mode(0o600);
         }
-        let file = options.open(path)?;
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            file.set_permissions(fs::Permissions::from_mode(0o600))?;
-        }
+        let file = options.open(&temporary)?;
+        let cleanup = TemporaryExport(temporary);
+        protect_file(&cleanup.0)?;
         let mut w = csv::Writer::from_writer(file);
         w.write_record([
             "Session ID",
@@ -261,6 +283,10 @@ COMMIT;")?;
             w.write_record(row?.iter().map(|s| csv_safe(s)))?;
         }
         w.flush()?;
+        w.get_ref().sync_all()?;
+        drop(w);
+        // Same-directory rename preserves the old report until every write succeeds.
+        fs::rename(&cleanup.0, path)?;
         Ok(())
     }
     pub fn retention_days(&self) -> Result<u32> {
@@ -274,11 +300,20 @@ COMMIT;")?;
         if ![0, 30, 90].contains(&days) {
             bail!("Choose manual retention, 30 days or 90 days.");
         }
-        self.db.execute(
+        let tx = self.db.transaction()?;
+        tx.execute(
             "UPDATE settings SET value=?1 WHERE key='retention_days'",
             [days],
         )?;
-        self.apply_retention()
+        if days > 0 {
+            let cutoff = (Utc::now() - chrono::Duration::days(i64::from(days))).to_rfc3339();
+            tx.execute(
+                "DELETE FROM sessions WHERE ended IS NOT NULL AND ended<?1",
+                [cutoff],
+            )?;
+        }
+        tx.commit()?;
+        Ok(())
     }
     pub fn apply_retention(&mut self) -> Result<()> {
         let days = self.retention_days()?;
@@ -295,6 +330,12 @@ COMMIT;")?;
     pub fn event(&self, code: &'static str) -> Result<()> {
         use std::io::Write;
         let path = self.dir.join("diagnostics.log");
+        for name in ["diagnostics.log", "diagnostics.log.1", "diagnostics.log.2"] {
+            let existing = self.dir.join(name);
+            if existing.exists() {
+                protect_file(&existing)?;
+            }
+        }
         if fs::metadata(&path).is_ok_and(|m| m.len() > 1_048_576) {
             let _ = fs::remove_file(self.dir.join("diagnostics.log.2"));
             let old = self.dir.join("diagnostics.log.1");
@@ -310,8 +351,10 @@ COMMIT;")?;
             use std::os::unix::fs::OpenOptionsExt;
             options.mode(0o600);
         }
+        let mut file = options.open(&path)?;
+        protect_file(&path)?;
         writeln!(
-            options.open(path)?,
+            file,
             "{{\"utc\":\"{}\",\"event\":\"{}\"}}",
             Utc::now().to_rfc3339(),
             code
@@ -326,6 +369,12 @@ COMMIT;")?;
         self.db
             .execute_batch("PRAGMA wal_checkpoint(TRUNCATE); VACUUM;")?;
         Ok(())
+    }
+}
+struct TemporaryExport(PathBuf);
+impl Drop for TemporaryExport {
+    fn drop(&mut self) {
+        let _ = fs::remove_file(&self.0);
     }
 }
 pub fn csv_safe(s: &str) -> String {
@@ -456,6 +505,437 @@ mod attendance_tests {
         assert!(content.contains("'="));
         assert!(content.contains("15.000"));
         assert!(content.contains("\"Lab, PC\""));
+        drop(store);
+        fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod failure_tests {
+    use super::*;
+    use lancast_core::*;
+    fn fixture() -> (Store, SessionSummary, Participant) {
+        let dir =
+            std::env::temp_dir().join(format!("lancast-storage-failure-{}", uuid::Uuid::new_v4()));
+        let store = Store::open(dir).unwrap();
+        let summary = SessionSummary {
+            id: SessionId(uuid::Uuid::new_v4()),
+            config: SessionConfig {
+                title: "Failure fixture".into(),
+                ..Default::default()
+            },
+            state: MediaState::Lobby,
+            locked: false,
+            code_required: false,
+            admitted: 1,
+            generation: 1,
+        };
+        let person = Participant {
+            id: ParticipantId(uuid::Uuid::new_v4()),
+            name: "Private fixture participant".into(),
+            computer: "Fixture computer".into(),
+            os: "Linux".into(),
+            ip: "192.168.1.2".parse().unwrap(),
+            joined: Utc::now(),
+            status: ParticipantStatus::Connected,
+        };
+        (store, summary, person)
+    }
+    fn fail_updates(store: &Store) {
+        store.db.execute_batch("CREATE TRIGGER failed_write BEFORE UPDATE ON intervals BEGIN SELECT RAISE(ABORT, 'injected storage write failure'); END;").unwrap();
+    }
+    fn cleanup(store: Store) {
+        let dir = store.dir.clone();
+        drop(store);
+        fs::remove_dir_all(dir).unwrap();
+    }
+    #[test]
+    fn rolled_back_admission_can_retry_without_losing_attendance() {
+        let (mut store, summary, person) = fixture();
+        let at = Instant::now();
+        let utc = Utc::now();
+        fail_updates(&store);
+        assert!(
+            store
+                .sync_session_at(&summary, std::slice::from_ref(&person), at, utc)
+                .is_err()
+        );
+        store
+            .db
+            .execute_batch("DROP TRIGGER failed_write;")
+            .unwrap();
+        store
+            .sync_session_at(&summary, std::slice::from_ref(&person), at, utc)
+            .unwrap();
+        let mut left = person;
+        left.status = ParticipantStatus::Left;
+        store
+            .sync_session_at(
+                &summary,
+                &[left],
+                at + std::time::Duration::from_secs(5),
+                utc + chrono::Duration::seconds(5),
+            )
+            .unwrap();
+        let result: (i64, f64) = store
+            .db
+            .query_row(
+                "SELECT COUNT(*),COALESCE(SUM(seconds),0) FROM intervals",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            result,
+            (1, 5.0),
+            "Retry must persist the person and one complete interval after rollback"
+        );
+        cleanup(store);
+    }
+    #[test]
+    fn rolled_back_disconnect_preserves_the_active_interval() {
+        let (mut store, summary, mut person) = fixture();
+        let at = Instant::now();
+        let utc = Utc::now();
+        store
+            .sync_session_at(&summary, std::slice::from_ref(&person), at, utc)
+            .unwrap();
+        fail_updates(&store);
+        person.status = ParticipantStatus::Left;
+        assert!(
+            store
+                .sync_session_at(
+                    &summary,
+                    std::slice::from_ref(&person),
+                    at + std::time::Duration::from_secs(5),
+                    utc + chrono::Duration::seconds(5)
+                )
+                .is_err()
+        );
+        store
+            .db
+            .execute_batch("DROP TRIGGER failed_write;")
+            .unwrap();
+        store
+            .sync_session_at(
+                &summary,
+                &[person],
+                at + std::time::Duration::from_secs(5),
+                utc + chrono::Duration::seconds(5),
+            )
+            .unwrap();
+        let result: (i64, f64) = store
+            .db
+            .query_row(
+                "SELECT COUNT(*) FILTER(WHERE ended IS NULL),SUM(seconds) FROM intervals",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            result,
+            (0, 5.0),
+            "Retry must close the original interval, retaining its duration"
+        );
+        cleanup(store);
+    }
+    #[test]
+    fn failed_export_preserves_the_previous_csv() {
+        let (store, _, _) = fixture();
+        let path = store.dir.join("attendance.csv");
+        fs::write(&path, b"previous valid export\n").unwrap();
+        store
+            .db
+            .execute_batch("ALTER TABLE participants RENAME TO unavailable_participants;")
+            .unwrap();
+        assert!(store.export_csv(&path).is_err());
+        assert_eq!(
+            fs::read(&path).unwrap(),
+            b"previous valid export\n",
+            "An export failure must not destroy the previous report"
+        );
+        cleanup(store);
+    }
+    #[test]
+    fn failed_retention_change_does_not_save_an_unapplied_policy() {
+        let (mut store, summary, _) = fixture();
+        store.sync_session(&summary, &[]).unwrap();
+        store
+            .db
+            .execute("UPDATE sessions SET ended='2000-01-01T00:00:00+00:00'", [])
+            .unwrap();
+        store.db.execute_batch("CREATE TRIGGER failed_retention BEFORE DELETE ON sessions BEGIN SELECT RAISE(ABORT, 'injected deletion failure'); END;").unwrap();
+        assert!(store.set_retention(30).is_err());
+        assert_eq!(
+            store.retention_days().unwrap(),
+            0,
+            "The saved policy must match the failed operation's visible result"
+        );
+        cleanup(store);
+    }
+}
+
+#[cfg(all(test, target_os = "linux"))]
+mod kernel_failure_tests {
+    use super::*;
+    use std::io::Write;
+    #[test]
+    #[ignore = "requires a bounded tmpfs in a private mount namespace"]
+    fn read_only_startup_preserves_existing_data() {
+        let root = PathBuf::from(std::env::var("LANCAST_STORAGE_TMPFS").unwrap());
+        let mounts = fs::read_to_string("/proc/self/mountinfo").unwrap();
+        assert!(
+            mounts
+                .lines()
+                .any(|l| l.contains(&format!(" {} ", root.display())) && l.contains(" - tmpfs "))
+        );
+        let dir = root.join("read-only-profile");
+        let store = Store::open(dir.clone()).unwrap();
+        store
+            .setup_admin("existing fixture account", "existing protected hash")
+            .unwrap();
+        store
+            .remember("10.77.0.1:47100", "existing protected pin")
+            .unwrap();
+        drop(store);
+        let before = fs::read(dir.join("lancast.sqlite3")).unwrap();
+        assert!(
+            std::process::Command::new("mount")
+                .arg("--bind")
+                .arg(&dir)
+                .arg(&dir)
+                .status()
+                .unwrap()
+                .success()
+        );
+        assert!(
+            std::process::Command::new("mount")
+                .args(["-o", "remount,bind,ro"])
+                .arg(&dir)
+                .status()
+                .unwrap()
+                .success()
+        );
+        let error = Store::open(dir.clone()).err().unwrap();
+        assert!(error.to_string().contains("Read-only"), "{error:#}");
+        assert_eq!(fs::read(dir.join("lancast.sqlite3")).unwrap(), before);
+        assert!(
+            std::process::Command::new("umount")
+                .arg(&dir)
+                .status()
+                .unwrap()
+                .success()
+        );
+        let reopened = Store::open(dir).unwrap();
+        assert_eq!(
+            reopened.admin().unwrap().unwrap().0,
+            "existing fixture account"
+        );
+        assert_eq!(
+            reopened.trusted("10.77.0.1:47100").unwrap().unwrap(),
+            "existing protected pin"
+        );
+        println!(
+            "PASS actual EROFS startup refuses writes and preserves the existing account and trust"
+        );
+    }
+    #[test]
+    #[ignore = "requires a bounded tmpfs in a private mount namespace"]
+    fn disk_full_rolls_back_and_preserves_export() {
+        let root = PathBuf::from(std::env::var("LANCAST_STORAGE_TMPFS").unwrap());
+        let mounts = fs::read_to_string("/proc/self/mountinfo").unwrap();
+        assert!(
+            mounts
+                .lines()
+                .any(|l| l.contains(&format!(" {} ", root.display())) && l.contains(" - tmpfs "))
+        );
+        let store = Store::open(root.join("profile")).unwrap();
+        store.setup_admin("fixture", "fixture hash").unwrap();
+        let report = root.join("attendance.csv");
+        fs::write(&report, b"previous report\n").unwrap();
+        let mut filler = fs::File::create(root.join("filler")).unwrap();
+        let bytes = [0u8; 4096];
+        loop {
+            if let Err(error) = filler.write_all(&bytes) {
+                assert_eq!(error.raw_os_error(), Some(28));
+                break;
+            }
+        }
+        let error = store
+            .remember("10.77.0.1:47100", &"A".repeat(400_000))
+            .unwrap_err();
+        assert!(
+            error.to_string().contains("full"),
+            "Expected SQLite FULL, got {error:#}"
+        );
+        assert!(store.export_csv(&report).is_err());
+        assert_eq!(fs::read(&report).unwrap(), b"previous report\n");
+        fs::remove_file(root.join("filler")).unwrap();
+        drop(filler);
+        store
+            .remember("10.77.0.1:47100", &"A".repeat(400_000))
+            .unwrap();
+        assert_eq!(store.admin().unwrap().unwrap().0, "fixture");
+        store.export_csv(&report).unwrap();
+        assert!(
+            fs::read_to_string(&report)
+                .unwrap()
+                .starts_with("Session ID")
+        );
+        assert!(!fs::read_dir(&root).unwrap().any(|p| {
+            p.unwrap()
+                .file_name()
+                .to_string_lossy()
+                .starts_with(".lancast-export-")
+        }));
+        println!(
+            "PASS actual ENOSPC preserves prior CSV and account; writes resume after freeing the bounded test volume"
+        );
+    }
+}
+
+#[cfg(all(test, unix))]
+mod privacy_tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+    #[test]
+    fn logs_rotate_privately_and_history_deletion_preserves_account_and_trust() {
+        let dir = std::env::temp_dir().join(format!("lancast-privacy-{}", uuid::Uuid::new_v4()));
+        let mut store = Store::open(dir.clone()).unwrap();
+        for name in [
+            "lancast.sqlite3",
+            "lancast.sqlite3-wal",
+            "lancast.sqlite3-shm",
+        ] {
+            assert_eq!(
+                fs::metadata(dir.join(name)).unwrap().permissions().mode() & 0o777,
+                0o600,
+                "{name}"
+            );
+        }
+
+        store
+            .setup_admin("private account", "private password hash")
+            .unwrap();
+        store
+            .remember("192.168.1.2:47100", "private fingerprint")
+            .unwrap();
+        store.db.execute("INSERT INTO sessions VALUES ('fixture','private session title','2026-01-01','2026-01-02','Ended')", []).unwrap();
+        store.event("application_started").unwrap();
+        for _ in 0..3 {
+            let log = dir.join("diagnostics.log");
+            fs::OpenOptions::new()
+                .write(true)
+                .open(&log)
+                .unwrap()
+                .set_len(1_048_577)
+                .unwrap();
+            fs::set_permissions(&log, fs::Permissions::from_mode(0o644)).unwrap();
+            store.event("command_failed").unwrap();
+        }
+        for name in ["diagnostics.log", "diagnostics.log.1", "diagnostics.log.2"] {
+            let path = dir.join(name);
+            assert_eq!(
+                fs::metadata(&path).unwrap().permissions().mode() & 0o777,
+                0o600
+            );
+            let bytes = fs::read(path).unwrap();
+            assert!(bytes.len() < 1_049_000);
+            for secret in [
+                "private account",
+                "private password hash",
+                "private fingerprint",
+                "private session title",
+                "192.168.1.2",
+            ] {
+                assert!(!bytes.windows(secret.len()).any(|w| w == secret.as_bytes()));
+            }
+        }
+        store.delete_history().unwrap();
+        assert!(store.history().unwrap().is_empty());
+        assert_eq!(store.admin().unwrap().unwrap().0, "private account");
+        assert_eq!(
+            store.trusted("192.168.1.2:47100").unwrap().unwrap(),
+            "private fingerprint"
+        );
+        drop(store);
+        fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod startup_failure_tests {
+    use super::*;
+    #[test]
+    fn corrupt_or_newer_database_is_not_reset() {
+        let root = std::env::temp_dir().join(format!("lancast-bad-db-{}", uuid::Uuid::new_v4()));
+        protect_dir(&root).unwrap();
+        let path = root.join("lancast.sqlite3");
+        fs::write(&path, b"unreadable existing database fixture").unwrap();
+        assert!(Store::open(root.clone()).is_err());
+        assert_eq!(
+            fs::read(&path).unwrap(),
+            b"unreadable existing database fixture"
+        );
+        fs::remove_file(&path).unwrap();
+        let db = Connection::open(&path).unwrap();
+        db.execute_batch("PRAGMA user_version=999; CREATE TABLE preserved(value TEXT); INSERT INTO preserved VALUES ('fixture');").unwrap();
+        drop(db);
+        let before = fs::read(&path).unwrap();
+        assert!(
+            Store::open(root.clone())
+                .err()
+                .unwrap()
+                .to_string()
+                .contains("newer LANCast")
+        );
+        assert_eq!(fs::read(&path).unwrap(), before);
+        fs::remove_dir_all(root).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod interrupted_status_tests {
+    use super::*;
+    #[test]
+    fn recovery_marks_only_unfinished_participants_interrupted() {
+        let dir = std::env::temp_dir().join(format!(
+            "lancast-interrupted-status-{}",
+            uuid::Uuid::new_v4()
+        ));
+        let store = Store::open(dir.clone()).unwrap();
+        store.db.execute_batch("INSERT INTO sessions VALUES ('crash','Fixture','2026-01-01',NULL,'Open');
+INSERT INTO participants VALUES ('active','crash','Active','Fixture','192.168.1.2','2026-01-01','Connected');
+INSERT INTO participants VALUES ('left','crash','Left','Fixture','192.168.1.2','2026-01-01','Left');
+INSERT INTO intervals(participant,started,seconds) VALUES ('active','2026-01-01',12.5);
+INSERT INTO intervals(participant,started,ended,seconds,reason) VALUES ('left','2026-01-01','2026-01-02',7.0,'Left');").unwrap();
+        drop(store);
+        let store = Store::open(dir.clone()).unwrap();
+        let statuses = store
+            .db
+            .prepare("SELECT id,status FROM participants ORDER BY id")
+            .unwrap()
+            .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))
+            .unwrap()
+            .collect::<rusqlite::Result<Vec<_>>>()
+            .unwrap();
+        assert_eq!(
+            statuses,
+            vec![
+                ("active".into(), "Interrupted".into()),
+                ("left".into(), "Left".into())
+            ]
+        );
+        store.export_csv(&dir.join("recovered.csv")).unwrap();
+        let rows = csv::Reader::from_path(dir.join("recovered.csv"))
+            .unwrap()
+            .records()
+            .collect::<std::result::Result<Vec<_>, _>>()
+            .unwrap();
+        assert!(
+            rows.iter()
+                .any(|r| &r[2] == "Active" && &r[7] == "12.500" && &r[8] == "Interrupted")
+        );
         drop(store);
         fs::remove_dir_all(dir).unwrap();
     }

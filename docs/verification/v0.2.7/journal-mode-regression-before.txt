@@ -1,0 +1,24 @@
+   Compiling lancast-storage v0.2.7 (<project>/crates/storage)
+    Finished `test` profile [unoptimized] target(s) in 0.82s
+     Running unittests src/lib.rs (target/debug/deps/lancast_storage-6f726cdd6a29a189)
+
+running 1 test
+test privacy_tests::logs_rotate_privately_and_history_deletion_preserves_account_and_trust ... FAILED
+
+failures:
+
+---- privacy_tests::logs_rotate_privately_and_history_deletion_preserves_account_and_trust stdout ----
+
+thread 'privacy_tests::logs_rotate_privately_and_history_deletion_preserves_account_and_trust' (234) panicked at crates/storage/src/lib.rs:731:13:
+assertion `left == right` failed: lancast.sqlite3-wal
+  left: 420
+ right: 384
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    privacy_tests::logs_rotate_privately_and_history_deletion_preserves_account_and_trust
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p lancast-storage --lib`

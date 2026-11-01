@@ -1,0 +1,151 @@
+lo               DOWN
+Ign:1 file:/mnt/lancast-previous ./ InRelease
+Ign:2 file:/mnt/lancast-previous ./ Release
+Get:3 file:/mnt/lancast-previous ./ Packages
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following NEW packages will be installed:
+  lancast
+0 upgraded, 1 newly installed, 0 to remove and 29 not upgraded.
+After this operation, 0 B of additional disk space will be used.
+Selecting previously unselected package lancast.
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 12830 files and directories currently installed.)
+Preparing to unpack .../lancast_0.2.6~dev1_amd64.deb ...
+Unpacking lancast (0.2.6~dev1) ...
+Setting up lancast (0.2.6~dev1) ...
+
+Installed LANCast (host). Start it as your normal desktop user.
+Existing per-user credentials, identity and attendance are retained.
+LANCast 0.2.6 · protocol 2 · host and viewer
+Ign:1 file:/mnt/lancast-offline ./ InRelease
+Ign:2 file:/mnt/lancast-offline ./ Release
+Get:3 file:/mnt/lancast-offline ./ Packages
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following packages will be upgraded:
+  lancast
+1 upgraded, 0 newly installed, 0 to remove and 29 not upgraded.
+After this operation, 0 B of additional disk space will be used.
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 14490 files and directories currently installed.)
+Preparing to unpack .../lancast_0.2.7~dev1_amd64.deb ...
+Unpacking lancast (0.2.7~dev1) over (0.2.6~dev1) ...
+Setting up lancast (0.2.7~dev1) ...
+
+Installed LANCast (host). Start it as your normal desktop user.
+Existing per-user credentials, identity and attendance are retained.
+LANCast 0.2.7 · protocol 2 · host and viewer
+{"app":"LANCast","capture":"XDG ScreenCast portal + PipeWire · GStreamer 1.28.2","media":"WebRTC DTLS-SRTP / VP8","missing_elements":[],"protocol":2,"udp_ports":[49152,49215],"version":"0.2.7","viewer_only":false}
+Ign:1 file:/mnt/lancast-offline ./ InRelease
+Ign:2 file:/mnt/lancast-offline ./ Release
+Get:3 file:/mnt/lancast-offline ./ Packages
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+lancast is already the newest version (0.2.7~dev1).
+Solving dependencies...
+0 upgraded, 0 newly installed, 0 to remove and 29 not upgraded.
+(Reading database ... 14493 files and directories currently installed.)
+Preparing to unpack .../lancast-offline/apps/host.deb ...
+Unpacking lancast (0.2.7~dev1) over (0.2.7~dev1) ...
+Setting up lancast (0.2.7~dev1) ...
+
+Installed LANCast (host). Start it as your normal desktop user.
+Existing per-user credentials, identity and attendance are retained.
+(Reading database ... 14493 files and directories currently installed.)
+Removing lancast (0.2.7~dev1) ...
+Ign:1 file:/mnt/lancast-offline ./ InRelease
+Ign:2 file:/mnt/lancast-offline ./ Release
+Get:3 file:/mnt/lancast-offline ./ Packages
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following NEW packages will be installed:
+  lancast-viewer
+0 upgraded, 1 newly installed, 0 to remove and 29 not upgraded.
+After this operation, 0 B of additional disk space will be used.
+Selecting previously unselected package lancast-viewer.
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 12830 files and directories currently installed.)
+Preparing to unpack .../lancast-viewer_0.2.7~dev1_amd64.deb ...
+Unpacking lancast-viewer (0.2.7~dev1) ...
+Setting up lancast-viewer (0.2.7~dev1) ...
+
+Installed LANCast (viewer). Start it as your normal desktop user.
+Existing per-user credentials, identity and attendance are retained.
+LANCast 0.2.7 · protocol 2 · viewer-only
+{"app":"LANCast","capture":"XDG ScreenCast portal + PipeWire · GStreamer 1.28.2","media":"WebRTC DTLS-SRTP / VP8","missing_elements":[],"protocol":2,"udp_ports":[49152,49215],"version":"0.2.7","viewer_only":true}
+(Reading database ... 14493 files and directories currently installed.)
+Removing lancast-viewer (0.2.7~dev1) ...
+
+OFFLINE ROOT TEST PASSED: host, missing-binary repair reinstall, explicit viewer profile switch, purge; supplied profile retained byte-for-byte with private modes. Optional previous-version upgrade checked when supplied. Network namespace had no usable LAN interface/routes.

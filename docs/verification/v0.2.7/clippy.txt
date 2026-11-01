@@ -1,0 +1,4 @@
+    Checking lancast-storage v0.2.7 (<project>/crates/storage)
+    Checking lancast-network v0.2.7 (<project>/crates/network)
+    Checking lancast v0.2.7 (<project>/apps/desktop)
+    Finished `dev` profile [unoptimized] target(s) in 0.95s

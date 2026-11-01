@@ -412,7 +412,10 @@ impl Engine {
                     self.encoded_rx.clone(),
                 )
                 .await?;
-                self.store.sync_session(&summary, &[])?;
+                if let Err(error) = self.store.sync_session(&summary, &[]) {
+                    host.stop().await;
+                    return Err(error.context("Cannot save attendance. The lobby was not opened. Free disk space or repair storage before retrying."));
+                }
                 if let Some(d) = &mut self.discovery
                     && let Err(e) = d.advertise(&summary, host.port)
                 {
@@ -576,9 +579,10 @@ impl Engine {
                 let p = self
                     .state
                     .pairing
-                    .take()
+                    .as_ref()
                     .context("Inspect a host fingerprint first.")?;
                 self.store.remember(&p.endpoint, &p.fingerprint)?;
+                self.state.pairing = None;
                 self.state.notice =
                     "Host identity approved. You can now submit a join request.".into();
             }
@@ -677,31 +681,32 @@ impl Engine {
         Ok(())
     }
     async fn end(&mut self) -> Result<()> {
-        self.stop_sharing().await?;
+        // Storage and capture errors must never skip listener/media teardown.
+        let mut result = self.stop_sharing().await;
         if let Some(h) = self.host.take() {
-            let events = {
-                let mut inner = h
-                    .state
-                    .lock()
-                    .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
-                inner.events.drain(..).collect::<Vec<_>>()
-            };
-            for e in events {
-                self.store
-                    .sync_session_at(&e.summary, &e.people, e.at, e.utc)?;
-            }
-            let (summary, people) = {
-                let mut inner = h
-                    .state
-                    .lock()
-                    .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
-                inner.session.fail_closed();
-                (inner.session.summary(), inner.session.participants())
-            };
-            self.store.sync_session(&summary, &people)?;
+            let final_state = h
+                .state
+                .lock()
+                .map(|mut inner| {
+                    inner.session.fail_closed();
+                    (
+                        inner.session.summary(),
+                        inner.session.participants(),
+                        inner.events.drain(..).collect::<Vec<_>>(),
+                    )
+                })
+                .map_err(|_| anyhow::anyhow!("Session lock failed"));
             h.changed();
             tokio::time::sleep(Duration::from_millis(300)).await;
             h.stop().await;
+            let saved = final_state.and_then(|(summary, people, events)| {
+                for e in events {
+                    self.store
+                        .sync_session_at(&e.summary, &e.people, e.at, e.utc)?;
+                }
+                self.store.sync_session(&summary, &people)
+            });
+            result = result.and(saved);
         }
         if let Some(d) = &mut self.discovery {
             d.remove_advertisement();
@@ -710,8 +715,11 @@ impl Engine {
         self.state.peer_error = None;
         self.state.participants.clear();
         self.state.code = None;
-        self.state.history = self.store.history()?;
-        Ok(())
+        match self.store.history() {
+            Ok(history) => self.state.history = history,
+            Err(error) => result = result.and(Err(error)),
+        }
+        result
     }
     async fn poll(&mut self) -> Result<()> {
         let now = chrono::Utc::now();
@@ -785,25 +793,32 @@ impl Engine {
                 .borrow()
                 .as_ref()
                 .map(|s| s.chars().take(300).collect());
-            let (summary, people, events) = {
+            let saved = (|| -> Result<_> {
                 let mut inner = h
                     .state
                     .lock()
                     .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
-                (
-                    inner.session.summary(),
-                    inner.session.participants(),
-                    inner.events.drain(..).collect::<Vec<_>>(),
-                )
+                while let Some(e) = inner.events.front() {
+                    self.store
+                        .sync_session_at(&e.summary, &e.people, e.at, e.utc)?;
+                    inner.events.pop_front();
+                }
+                let summary = inner.session.summary();
+                let people = inner.session.participants();
+                if self.save_at.elapsed() > Duration::from_secs(1) {
+                    self.store.sync_session(&summary, &people)?;
+                    self.save_at = Instant::now();
+                }
+                Ok((summary, people))
+            })();
+            let (summary, people) = match saved {
+                Ok(saved) => saved,
+                Err(error) => {
+                    let _ = self.end().await;
+                    return Err(error.context("Attendance could not be saved. Sharing and the session were stopped. Free disk space or repair storage, then restart LANCast; history includes only successfully saved activity."));
+                }
             };
-            for e in events {
-                self.store
-                    .sync_session_at(&e.summary, &e.people, e.at, e.utc)?;
-            }
-            if self.save_at.elapsed() > Duration::from_secs(1) {
-                self.store.sync_session(&summary, &people)?;
-                self.save_at = Instant::now();
-            }
+            let h = self.host.as_ref().context("Session stopped")?;
             let advertise = self
                 .state
                 .host

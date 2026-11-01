@@ -297,6 +297,7 @@ async fn serve(
 
 impl Drop for HostHandle {
     fn drop(&mut self) {
-        let _ = self.stop.send(true);
+        self.stop.send_replace(true);
+        self.task.abort();
     }
 }

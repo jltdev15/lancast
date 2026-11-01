@@ -1,0 +1,21 @@
+{
+  "integrity": "ok",
+  "saved_durations_unchanged": true,
+  "account_unchanged": true,
+  "identity_unchanged": true,
+  "open_intervals": 0,
+  "session_statuses": [
+    [
+      "Ended"
+    ],
+    [
+      "Interrupted"
+    ]
+  ],
+  "participant_statuses": [
+    [
+      "Connected"
+    ]
+  ],
+  "pre_crash_csv_rows": 1
+}

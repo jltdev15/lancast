@@ -1,0 +1,24 @@
+   Compiling lancast-storage v0.2.7 (<project>/crates/storage)
+    Finished `test` profile [unoptimized] target(s) in 0.32s
+     Running unittests src/lib.rs (target/debug/deps/lancast_storage-6f726cdd6a29a189)
+
+running 1 test
+test interrupted_status_tests::recovery_marks_only_unfinished_participants_interrupted ... FAILED
+
+failures:
+
+---- interrupted_status_tests::recovery_marks_only_unfinished_participants_interrupted stdout ----
+
+thread 'interrupted_status_tests::recovery_marks_only_unfinished_participants_interrupted' (256) panicked at crates/storage/src/lib.rs:908:9:
+assertion `left == right` failed
+  left: [("active", "Connected"), ("left", "Left")]
+ right: [("active", "Interrupted"), ("left", "Left")]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    interrupted_status_tests::recovery_marks_only_unfinished_participants_interrupted
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p lancast-storage --lib`

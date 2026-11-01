@@ -25,3 +25,4 @@ windows-sys = { version = "0.61.2", features = ["Win32_UI_WindowsAndMessaging"] 
 
 [target.'cfg(target_os = "linux")'.dev-dependencies]
 zbus = { version = "=5.19.0", default-features = false, features = ["tokio"] }
+rusqlite = { version = "0.37", features = ["bundled"] }

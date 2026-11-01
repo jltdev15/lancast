@@ -108,6 +108,8 @@ else:
     x.XRaiseWindow(d,window)
     x.XSetInputFocus(d,window,2,0)
     x.XSync(d,0)
+    # Let winit process activation before delivering the click to a raised window.
+    time.sleep(.15)
     focus, revert = ulong(), integer()
     x.XGetInputFocus(d,c.byref(focus),c.byref(revert))
     assert focus.value == window, 'Refusing input without focus on the test window'

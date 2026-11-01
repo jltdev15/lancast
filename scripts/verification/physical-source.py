@@ -2,6 +2,7 @@
 """An owned animated XWayland window for manual portal selection, no capture."""
 import ctypes as c
 import signal
+import os
 import time
 
 x = c.CDLL('libX11.so.6')
@@ -34,7 +35,7 @@ def stop(_signal, _frame):
 signal.signal(signal.SIGTERM, stop)
 d = x.XOpenDisplay(None)
 assert d, 'An actual XWayland desktop DISPLAY is required'
-w = x.XCreateSimpleWindow(d, x.XDefaultRootWindow(d), 100, 120, 640, 360, 1, 0, 0x142235)
+w = x.XCreateSimpleWindow(d, x.XDefaultRootWindow(d), int(os.environ.get("LANCAST_SOURCE_X", "100")), 120, 640, 360, 1, 0, 0x142235)
 x.XStoreName(d, w, b'LANCast GUI walkthrough source')
 x.XMapWindow(d, w)
 gc = x.XCreateGC(d, w, 0, None)

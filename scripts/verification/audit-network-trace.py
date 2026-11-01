@@ -12,6 +12,7 @@ p.add_argument('--trace', type=Path, action='append', required=True)
 p.add_argument('--lan-address', type=ipaddress.IPv4Address, required=True)
 p.add_argument('--routes', type=Path, required=True)
 p.add_argument('--wan', choices=['absent', 'route-present'], required=True)
+p.add_argument('--scope', choices=['service', 'installed-gui'], default='service')
 p.add_argument('--output', type=Path, required=True)
 a = p.parse_args()
 routes = json.loads(a.routes.read_text())
@@ -36,14 +37,15 @@ for path in a.trace:
                 continue
             violations.append(f'Unexpected destination {address}:{port}')
 report = {
-    'method': 'strace -f connect/sendto/sendmsg of test executable and children; excludes build tools and unrelated OS traffic',
+    'method': f'strace -f outgoing connect/sendto/sendmsg/sendmmsg of {"installed GUI" if a.scope == "installed-gui" else "test executable"} and children; excludes build tools and unrelated OS traffic',
+    'scope': a.scope,
     'wan': a.wan,
     'routes': routes,
     'selected_lan_address': str(a.lan_address),
     'ipv4_destination_references': sum(counts.values()),
     'destinations': [{'address': ip, 'port': port, 'references': n} for (ip, port), n in sorted(counts.items())],
     'violations': sorted(set(violations)),
-    'limits': 'Same-machine service/decoder workflow; private veth for WAN-absent mode. A default route is evidence of WAN availability, not a public connectivity probe. No physical two-device or Wayland traffic audit is inferred.',
+    'limits': f'Same-machine {"installed X11 GUI" if a.scope == "installed-gui" else "service/decoder"} workflow; private veth for WAN-absent mode. A default route is route availability, not a public connectivity probe. No physical two-device or Wayland traffic audit is inferred.',
 }
 a.output.write_text(json.dumps(report, indent=2) + '\n')
 if not counts or violations:

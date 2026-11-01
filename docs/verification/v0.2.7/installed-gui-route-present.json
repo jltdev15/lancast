@@ -1,0 +1,133 @@
+{
+  "method": "strace -f outgoing connect/sendto/sendmsg/sendmmsg of installed GUI and children; excludes build tools and unrelated OS traffic",
+  "scope": "installed-gui",
+  "wan": "route-present",
+  "routes": [
+    {
+      "dst": "default",
+      "gateway": "192.168.100.1",
+      "dev": "wlp0s20f3",
+      "protocol": "dhcp",
+      "prefsrc": "192.168.100.68",
+      "metric": 600,
+      "flags": []
+    },
+    {
+      "dst": "192.168.100.0/24",
+      "dev": "wlp0s20f3",
+      "protocol": "kernel",
+      "scope": "link",
+      "prefsrc": "192.168.100.68",
+      "metric": 600,
+      "flags": []
+    }
+  ],
+  "selected_lan_address": "192.168.100.68",
+  "ipv4_destination_references": 482,
+  "destinations": [
+    {
+      "address": "127.0.0.1",
+      "port": 35859,
+      "references": 8
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 48859,
+      "references": 6
+    },
+    {
+      "address": "192.168.100.68",
+      "port": 47100,
+      "references": 1
+    },
+    {
+      "address": "192.168.100.68",
+      "port": 47101,
+      "references": 8
+    },
+    {
+      "address": "192.168.100.68",
+      "port": 49152,
+      "references": 76
+    },
+    {
+      "address": "192.168.100.68",
+      "port": 49153,
+      "references": 354
+    },
+    {
+      "address": "224.0.0.251",
+      "port": 5353,
+      "references": 29
+    }
+  ],
+  "violations": [],
+  "limits": "Same-machine installed X11 GUI workflow; private veth for WAN-absent mode. A default route is route availability, not a public connectivity probe. No physical two-device or Wayland traffic audit is inferred.",
+  "version": "0.2.7",
+  "installed_binary_sha256": "4a9fccb74e31ac760b92e008a67103b1e3e6edf03e1663cfa3dcd2953c886847",
+  "profile": "installed host-and-viewer app in two separate host/viewer-role processes",
+  "capture": "owned animated X11 window on Xvfb; system GStreamer runtime",
+  "reconnect_fixture": "byte-transparent selected-LAN TCP proxy; only its owned connections were cut",
+  "workflow": "setup/login/discovery/pin/join/approval/window preview/live video/pause/resume/reconnect/export/SIGKILL/recovery/login/export/logout/graceful shutdown",
+  "moving_video_checks": {
+    "live": [
+      {
+        "pixels": 24492,
+        "mean_x": 155.5
+      },
+      {
+        "pixels": 24493,
+        "mean_x": 199.5
+      }
+    ],
+    "resumed": [
+      {
+        "pixels": 24492,
+        "mean_x": 399.5
+      },
+      {
+        "pixels": 24492,
+        "mean_x": 443.5
+      }
+    ],
+    "reconnected": [
+      {
+        "pixels": 24492,
+        "mean_x": 865.5
+      },
+      {
+        "pixels": 24492,
+        "mean_x": 117.5
+      }
+    ]
+  },
+  "crash_recovery": {
+    "integrity": "ok",
+    "saved_durations_unchanged": true,
+    "account_unchanged": true,
+    "identity_unchanged": true,
+    "open_intervals": 0,
+    "no_owned_signaling_or_media_ports_after_restart": true,
+    "session_statuses": [
+      [
+        "Interrupted"
+      ]
+    ],
+    "participant_statuses": [
+      [
+        "Interrupted"
+      ]
+    ],
+    "pre_crash_csv_rows": 1
+  },
+  "recovery_login_passed": true,
+  "recovered_csv_status": "Interrupted",
+  "recovered_csv_seconds": 21.576,
+  "csv_matches_saved_duration": true,
+  "both_normal_shutdowns_exit_zero": true,
+  "trace_sha256": {
+    "host.trace": "f26866a53accc3c14309839cc6d3e8d2938e84dd142957ffc251501f1f102cac",
+    "viewer.trace": "61747e09940c6c3da4a2ae7f6f35a70f6d1f2ed080ce848b2b79ca4c64035856",
+    "host-restarted.trace": "36299a4cb7e4f14b5d96dbabe8ca3c24a8643cc3fa4451c25f4932d2865f6e7a"
+  }
+}

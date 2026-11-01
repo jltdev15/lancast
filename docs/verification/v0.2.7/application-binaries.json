@@ -1,0 +1,36 @@
+{
+  "version": "0.2.7",
+  "protocol": 2,
+  "installed_host_sha256": "4a9fccb74e31ac760b92e008a67103b1e3e6edf03e1663cfa3dcd2953c886847",
+  "ubuntu": {
+    "host": {
+      "package": "lancast_0.2.7~dev1_amd64.deb",
+      "package_sha256": "4559111157eed8c9e393087508699435329cfe7f1f36083aba3104b8678d3673",
+      "binary_sha256": "4a9fccb74e31ac760b92e008a67103b1e3e6edf03e1663cfa3dcd2953c886847"
+    },
+    "viewer": {
+      "package": "lancast-viewer_0.2.7~dev1_amd64.deb",
+      "package_sha256": "dca563a0c0a69bd7a314cdc24435a2385e5f9ab776079c25c726b846ecd0e6c0",
+      "binary_sha256": "667bd6419f7522c94f48572e533b2c31c0941d157eaea5e5d6edb92c4bc857ef"
+    }
+  },
+  "windows": [
+    {
+      "profile": "viewer",
+      "verified_payload_files": 1374,
+      "embedded_exe_icon_sizes": 7,
+      "embedded_setup_icon_sizes": 7,
+      "installer": "LANCast-0.2.7-Windows-x64-viewer-only-Setup.exe",
+      "sha256": "364fe1221432faa83f96f56047c22236f2cbf1d2cee42019767dde4ba54a71d7"
+    },
+    {
+      "profile": "host",
+      "verified_payload_files": 1374,
+      "embedded_exe_icon_sizes": 7,
+      "embedded_setup_icon_sizes": 7,
+      "installer": "LANCast-0.2.7-Windows-x64-host-and-viewer-Setup.exe",
+      "sha256": "b0fb8df6549bf56df6990811d99d676f3aac6ea18b07e1db68a09e50facb3c79"
+    }
+  ],
+  "windows_native_tests": "pending"
+}

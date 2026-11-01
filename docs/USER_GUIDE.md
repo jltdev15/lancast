@@ -36,10 +36,12 @@ When the host pauses/stops, the picture is cleared and a neutral message appears
 - **Capture denied / source unavailable:** cancel safely, select again and grant the OS permission. Missing portal/PipeWire/codec elements are reported in diagnostics; the app does not install them online.
 - **Unsupported/incompatible protocol:** use matching LANCast builds with VP8 support. This development version does not negotiate alternate codecs.
 - **Host identity changed:** inspect the old/new fingerprints and investigate with the host before reapproving.
+- **Attendance could not be saved / storage unavailable:** sharing stops safely. Free disk space or repair access to the protected data folder, then restart LANCast and create a new session. History retains only activity saved before the error. An unsuccessful CSV export preserves the previous report.
+- **Cannot start / incomplete identity:** close LANCast and restore a protected backup or seek deliberate repair. Do not delete existing identity or account files to bypass the error.
 - **Poor playback:** try Low bandwidth and a wired LAN. Current virtual-desktop tests do not establish a physical performance rating.
 
 Settings & diagnostics shows the local version/profile, adapter/subnet, capture backend, missing elements, TLS signaling and WebRTC UDP 49152–49215 policy, the latest peer transport error, and actually observed media throughput when available. No latency or connection-quality values are invented.
 
-History timestamps use this computer's local timezone, including its offset. CSV timestamps remain UTC for consistent records across devices. Narrow windows wrap sharing/viewer actions so Stop, Leave and confirmation controls remain reachable.
+History timestamps use this computer's local timezone, including its offset. CSV timestamps remain UTC for consistent records across devices. For an interrupted session, the recovery end timestamp records when interruption was detected at startup; connected time remains the last saved duration. Narrow windows wrap sharing/viewer actions so Stop, Leave and confirmation controls remain reachable.
 
 On Ubuntu Wayland, using the system's **Stop Screen Sharing** control ends that source permission, including while LANCast is paused. Select and preview a source again before broadcasting. Unlocking or waking Ubuntu also requires an explicit new source selection; sharing does not resume automatically.

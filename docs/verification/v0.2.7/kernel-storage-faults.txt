@@ -1,0 +1,9 @@
+
+running 2 tests
+test kernel_failure_tests::disk_full_rolls_back_and_preserves_export ... PASS actual ENOSPC preserves prior CSV and account; writes resume after freeing the bounded test volume
+ok
+test kernel_failure_tests::read_only_startup_preserves_existing_data ... PASS actual EROFS startup refuses writes and preserves the existing account and trust
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.01s
+

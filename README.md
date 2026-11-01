@@ -2,7 +2,7 @@
 
 A native Rust + iced application for view-only screen sharing on a selected private LAN. Hosts authenticate locally, open a lobby, approve named viewers, preview a source, and explicitly start broadcasting. The app has no internet account, remote input, microphone, camera, recording, file transfer, telemetry or update service.
 
-**Status: functional development build; broader release acceptance remains in progress.** Version 0.2.6 fixes frame skipping in the media actor and gives the UI enough refresh headroom for the 25 FPS profile. The ten-viewer, 30-minute same-machine candidate soak passed with nine normal viewers and one deliberately slow UI consumer. See [performance results and measurement scope](docs/PERFORMANCE.md). The user has confirmed basic Ubuntu→Windows and Windows→Ubuntu playback, including a fresh Ubuntu reinstall and native Windows hosting in the 0.2.5 installer context. [Confirmation scope](docs/verification/v0.2.5/native-host-viewer-confirmation.json). Physical lab capacity, remaining platform/fault checks and clean-machine offline acceptance are tracked in [release gates](docs/LIMITATIONS.md).
+**Status: functional development build; broader release acceptance remains in progress.** Version 0.2.7 hardens attendance rollback/retry, CSV replacement, retention, private files and crash recovery. The installed Ubuntu X11 GUI passed full offline workflows with WAN absent and with a default route present; no public/DNS/IPv6 destinations were observed. See [storage fixes and audit scope](docs/STORAGE_AND_OFFLINE_AUDIT.md). It retains the 0.2.6 media-wakeup fix and UI cadence for the 25 FPS profile. The ten-viewer, 30-minute same-machine candidate soak passed with nine normal viewers and one deliberately slow UI consumer. See [performance results and measurement scope](docs/PERFORMANCE.md). The user has confirmed basic Ubuntu→Windows and Windows→Ubuntu playback, including a fresh Ubuntu reinstall and native Windows hosting in the 0.2.5 installer context. [Confirmation scope](docs/verification/v0.2.5/native-host-viewer-confirmation.json). Physical lab capacity, remaining platform/fault checks and clean-machine offline acceptance are tracked in [release gates](docs/LIMITATIONS.md).
 
 ![Native Ubuntu welcome window, version 0.2.5](docs/verification/v0.2.5/welcome-host.png)
 
@@ -19,7 +19,7 @@ For a source build, `cargo run --release --locked -p lancast` selects and runs t
 
 Use `--data-dir /absolute/path` only for an intentionally separate installation/test profile. Two processes cannot use the same data directory. A second viewer process must have its own directory.
 
-The complete Ubuntu 26.04 amd64 offline bundle is in `dist/LANCast-0.2.6-Ubuntu26.04-amd64-offline.tar.gz`. Extract it on a compatible Ubuntu GNOME desktop, then run:
+The complete Ubuntu 26.04 amd64 offline bundle is in `dist/LANCast-0.2.7-Ubuntu26.04-amd64-offline.tar.gz`. Extract it on a compatible Ubuntu GNOME desktop, then run:
 
 ```bash
 sudo ./install.sh host
@@ -31,7 +31,7 @@ The bundle supplies both app profiles and 472 matching, SHA-256-verified Ubuntu 
 
 Ubuntu 0.2.3 fixes permission revocation while sharing is paused and adds physical Ubuntu revocation, system-lock and suspend/resume checks. See the [resilience report and its limits](docs/UBUNTU_RESILIENCE.md). Ubuntu 0.2.2 added desktop-friendly offline dependency selection, hexadecimal X11 IDs, responsive controls, complete image clearing and local history timestamps. Ubuntu 0.2.1 fixed X11 window-close crashes and join-denial message timing. The distribution folder retains only the latest release essentials after cleanup.
 
-The Windows 0.2.6 installers include the shared media-wakeup/UI-cadence fix and retain the distinct host/viewer executable, setup and shortcut icons. The viewer retains the confirmed 0.2.4 ICE adapter-name fix and protocol-2 compatibility; the user confirmed playback with 0.2.4 on the Windows laptop. See [the fix and update instructions](docs/WINDOWS_VIEWER_FIX.md). Basic Windows-host→Ubuntu-viewer operation is now user-confirmed. Native Windows 0.2.5 branding and broader Windows acceptance remain pending. All project installers are **unsigned**. [SVG, PNG, ICO and logo assets](assets/branding/README.md) are supplied separately.
+The Windows 0.2.7 installers include the shared storage/crash hardening and media-wakeup/UI-cadence fix and retain the distinct host/viewer executable, setup and shortcut icons. The viewer retains the confirmed 0.2.4 ICE adapter-name fix and protocol-2 compatibility; the user confirmed playback with 0.2.4 on the Windows laptop. See [the fix and update instructions](docs/WINDOWS_VIEWER_FIX.md). Basic Windows-host→Ubuntu-viewer operation is now user-confirmed. Native Windows 0.2.5 branding and broader Windows acceptance remain pending. All project installers are **unsigned**. [SVG, PNG, ICO and logo assets](assets/branding/README.md) are supplied separately.
 
 ## Build
 

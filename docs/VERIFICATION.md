@@ -1,5 +1,7 @@
 # Verification report — 2026-10-31, LANCast 0.2.0 / protocol 2
 
+The current [0.2.7 storage and installed-GUI offline audit](STORAGE_AND_OFFLINE_AUDIT.md) records the latest Ubuntu installation, crash recovery and WAN-absent/default-route-present X11 GUI checks. Earlier version evidence below remains historical.
+
 For 0.2.6 frame-ingestion fixes, same-machine multi-viewer measurements and final regressions, see the [performance report](PERFORMANCE.md).
 
 For current basic Windows/Ubuntu playback results in both hosting directions, see the [2026-11-01 user confirmations](verification/v0.2.5/native-host-viewer-confirmation.json). The platform-pending statements below describe the earlier 0.2.0 evidence.

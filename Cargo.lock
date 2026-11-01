@@ -2331,7 +2331,7 @@ dependencies = [
 
 [[package]]
 name = "lancast"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "anyhow",
  "chrono",
@@ -2341,6 +2341,7 @@ dependencies = [
  "lancast-network",
  "lancast-protocol",
  "lancast-storage",
+ "rusqlite",
  "serde_json",
  "tokio",
  "uuid",
@@ -2350,7 +2351,7 @@ dependencies = [
 
 [[package]]
 name = "lancast-core"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "argon2",
  "chrono",
@@ -2365,7 +2366,7 @@ dependencies = [
 
 [[package]]
 name = "lancast-media"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "anyhow",
  "ashpd",
@@ -2381,7 +2382,7 @@ dependencies = [
 
 [[package]]
 name = "lancast-network"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2408,7 +2409,7 @@ dependencies = [
 
 [[package]]
 name = "lancast-protocol"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "lancast-core",
  "serde",
@@ -2419,7 +2420,7 @@ dependencies = [
 
 [[package]]
 name = "lancast-storage"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "anyhow",
  "chrono",

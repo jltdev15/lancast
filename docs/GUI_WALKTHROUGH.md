@@ -1,5 +1,7 @@
 # Ubuntu installation and GUI walkthrough — 0.2.2
 
+The current [0.2.7 storage and installed-GUI offline audit](STORAGE_AND_OFFLINE_AUDIT.md) records the latest Ubuntu installation, crash recovery and WAN-absent/default-route-present X11 GUI checks. Earlier version evidence below remains historical.
+
 Historical installed-app walkthrough. The later [0.2.3 resilience report](UBUNTU_RESILIENCE.md) records permission-revocation cleanup, system lock/suspend and the subsequent Ubuntu upgrade.
 
 Verified on 2026-10-31 on the user's Ubuntu 26.04.1 amd64 GNOME Wayland desktop. Protocol remains 2. LANCast **0.2.2~dev1 is installed on the actual desktop** with its application-menu entry. These are unsigned development packages. Windows artifacts and testing remain unchanged and pending.
