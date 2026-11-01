@@ -144,7 +144,7 @@ try:
                     try:
                         target = os.readlink(fd)
                         if target.startswith('socket:['): sockets.add(int(target[8:-1]))
-                    except FileNotFoundError:
+                    except (FileNotFoundError, ProcessLookupError, PermissionError):
                         pass
                 current_media = sockets.intersection(udp)
                 seen = media_seen.setdefault(name, set())
@@ -152,7 +152,7 @@ try:
                     media_replacements[name] = media_replacements.get(name,0)+len(current_media-seen)
                 seen.update(current_media)
                 rows.append([elapsed,name,percent,int(state.get('VmRSS','0').split()[0]),int(state['Threads']),len(fds),sum(udp.get(inode,0) for inode in sockets)])
-            except (FileNotFoundError, ProcessLookupError):
+            except (FileNotFoundError, ProcessLookupError, PermissionError):
                 pass
         if elapsed-last_report>=30:
             print(f'PROGRESS {elapsed:.0f}s / {a.seconds}s; {sum(child.poll() is None for child in clients)}/{a.viewers} viewers active',flush=True)
