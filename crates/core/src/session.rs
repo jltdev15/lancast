@@ -12,6 +12,8 @@ use subtle::ConstantTimeEq;
 use thiserror::Error;
 use uuid::Uuid;
 
+pub const MAX_PARTICIPANTS: usize = 25;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct SessionId(pub Uuid);
@@ -146,7 +148,8 @@ pub enum SessionError {
     #[error("This action is unavailable in the current session state.")]
     Transition,
     #[error(
-        "Use a title up to 100 characters, a description up to 500, and a participant limit from 1 to 10."
+        "Use a title up to 100 characters, a description up to 500, and a participant limit from 1 to {max}.",
+        max = MAX_PARTICIPANTS
     )]
     InvalidConfig,
     #[error("Too many pending requests. Try again later.")]
@@ -194,7 +197,7 @@ impl Session {
             || config.title.chars().count() > 100
             || config.title.chars().any(char::is_control)
             || config.description.chars().count() > 500
-            || !(1..=10).contains(&config.max_participants)
+            || !(1..=MAX_PARTICIPANTS).contains(&config.max_participants)
         {
             return Err(SessionError::InvalidConfig);
         }
@@ -594,6 +597,103 @@ mod tests {
         let b = s.join(Uuid::new_v4(), "B", "", "", ip, None).unwrap();
         s.approve(&p, a).unwrap();
         assert!(matches!(s.approve(&p, b), Err(SessionError::Full)));
+    }
+
+    #[test]
+    fn participant_limit_accepts_25_and_rejects_out_of_range_values() {
+        let p = permit();
+        for cap in [1, 10, 25] {
+            assert!(
+                Session::create(
+                    &p,
+                    SessionConfig {
+                        title: "Capacity".into(),
+                        max_participants: cap,
+                        ..Default::default()
+                    },
+                    None,
+                )
+                .is_ok()
+            );
+        }
+        for cap in [0, 26, usize::MAX] {
+            assert!(matches!(
+                Session::create(
+                    &p,
+                    SessionConfig {
+                        title: "Capacity".into(),
+                        max_participants: cap,
+                        ..Default::default()
+                    },
+                    None,
+                ),
+                Err(SessionError::InvalidConfig)
+            ));
+        }
+    }
+
+    #[test]
+    fn twenty_five_viewers_fill_the_session_and_reconnect_keeps_its_slot() {
+        let p = permit();
+        for approval in [true, false] {
+            let mut s = Session::create(
+                &p,
+                SessionConfig {
+                    title: "Class of 25".into(),
+                    max_participants: 25,
+                    approval,
+                    ..Default::default()
+                },
+                None,
+            )
+            .unwrap();
+            s.transition(&p, MediaState::Lobby).unwrap();
+            let ip = "10.0.0.2".parse().unwrap();
+            // Queue an extra request before approvals to exercise the admission-time cap.
+            let waiting: Vec<_> = (0..26)
+                .map(|i| {
+                    let connection = Uuid::new_v4();
+                    let id = s
+                        .join(connection, &format!("Viewer {i}"), "", "", ip, None)
+                        .unwrap();
+                    (id, connection)
+                })
+                .collect();
+            let mut credentials = Vec::new();
+            for &(id, _) in &waiting[..25] {
+                credentials.push(if approval {
+                    s.approve(&p, id).unwrap()
+                } else {
+                    s.auto_approve(id).unwrap()
+                });
+            }
+            let admit_extra = if approval {
+                s.approve(&p, waiting[25].0)
+            } else {
+                s.auto_approve(waiting[25].0)
+            };
+            assert!(matches!(admit_extra, Err(SessionError::Full)));
+            assert_eq!(s.summary().admitted, 25);
+            assert!(matches!(
+                s.join(Uuid::new_v4(), "Extra viewer", "", "", ip, None),
+                Err(SessionError::Full)
+            ));
+
+            s.disconnect(waiting[0].0, waiting[0].1, false);
+            assert_eq!(s.summary().admitted, 25);
+            let replacement = Uuid::new_v4();
+            s.reconnect(&credentials[0], replacement, ip).unwrap();
+            s.check(&credentials[0], replacement).unwrap();
+            assert_eq!(s.summary().admitted, 25);
+            s.remove(&p, waiting[0].0);
+            assert_eq!(s.summary().admitted, 24);
+            if approval {
+                s.approve(&p, waiting[25].0).unwrap();
+            } else {
+                s.auto_approve(waiting[25].0).unwrap();
+            }
+            assert_eq!(s.summary().admitted, 25);
+        }
     }
 }
 

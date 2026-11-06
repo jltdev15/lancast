@@ -1,0 +1,12 @@
+{
+  "version": "0.2.11",
+  "protocol": 2,
+  "max_viewers": 25,
+  "default_viewers": 5,
+  "source_sha256": {
+    "crates/core/src/session.rs": "795b2a0ce6d4262a344efe6d2756acdceb35670908fa1650e19f70fee9eb6343",
+    "apps/desktop/src/ui.rs": "9d5e6699dae33fd7b638084c1893a4e3d5b916626ccacb8ea2967af0ee8794b7",
+    "crates/network/tests/protocol_stress.rs": "6255a1bea5f19519424e220f2a3caff44388a8d80b7c1d6d8f6875a8bcbf671a"
+  },
+  "checks": "Source admission changes verified before release version bump; package/runtime checks recorded separately."
+}

@@ -2,7 +2,7 @@
 
 A native Rust + iced application for view-only screen sharing on a selected private LAN. Hosts authenticate locally, open a lobby, approve named viewers, preview a source, and explicitly start broadcasting. The app has no internet account, remote input, microphone, camera, recording, file transfer, telemetry or update service.
 
-**Status: functional development build; broader release acceptance remains in progress.** Ubuntu 0.2.10 is installed with fixes for compact-window controls, pointer-mode negotiation, resize recovery and PipeWire window cropping. Physical window resize/minimize/restore and 125% scale recovery were exercised; reliable visible-pointer and detected physical-hotplug acceptance remain open. See [Wayland/display verification](docs/WAYLAND_DISPLAY.md). Published installers remain the sealed 0.2.8 set; the tested 0.2.10 Ubuntu candidates are staged separately.
+**Status: functional development build; broader release acceptance remains in progress.** Version **0.2.11** raises the configurable session limit to **25 viewers**. Rebuilt Ubuntu and Windows installers are in `dist/`; select **25** in the host lobby's participant-limit field. See [build checks and installation instructions](docs/PARTICIPANT_CAPACITY.md). Physical streaming performance with 25 devices remains unmeasured. The currently installed Ubuntu app remains 0.2.10 until upgraded. Prior display, pointer and hotplug acceptance limits are recorded in [Wayland/display verification](docs/WAYLAND_DISPLAY.md).
 
 Version 0.2.8 adds protocol stress fixes: control-message flood limits, strict nested fields, useful compatibility errors, unambiguous WebRTC directions and independent admission/credential deadlines. [Stress results and scope](docs/PROTOCOL_STRESS.md). Version 0.2.7 hardened attendance rollback/retry, CSV replacement, retention, private files and crash recovery. The 0.2.7 installed Ubuntu X11 GUI passed full offline workflows with WAN absent and with a default route present; no public/DNS/IPv6 destinations were observed. See [storage fixes and audit scope](docs/STORAGE_AND_OFFLINE_AUDIT.md). It retains the 0.2.6 media-wakeup fix and UI cadence for the 25 FPS profile. The ten-viewer, 30-minute same-machine candidate soak passed with nine normal viewers and one deliberately slow UI consumer. See [performance results and measurement scope](docs/PERFORMANCE.md). The user has confirmed basic Ubuntu→Windows and Windows→Ubuntu playback, including a fresh Ubuntu reinstall and native Windows hosting in the 0.2.5 installer context. [Confirmation scope](docs/verification/v0.2.5/native-host-viewer-confirmation.json). Physical lab capacity, remaining platform/fault checks and clean-machine offline acceptance are tracked in [release gates](docs/LIMITATIONS.md).
 
@@ -17,13 +17,13 @@ After installing the Ubuntu offline package, use the LANCast desktop shortcut or
 ./.build/release-profiles/lancast-viewer
 ```
 
-Those workspace paths retain the published 0.2.8 profiles. The latest tested Ubuntu candidates are 0.2.10 under `.build/wayland-0210/installers/` (both roles and complete offline bundle); the earlier 0.2.9 candidates remain under `.build/display-20261101/`; see the [candidate report](docs/WAYLAND_DISPLAY.md).
+Those workspace paths contain the rebuilt 0.2.11 host and viewer profiles. Installers for Ubuntu and Windows are in `dist/`; see the [0.2.11 release notes](docs/PARTICIPANT_CAPACITY.md). Previous candidates remain in their versioned build directories.
 
 For a source build, `cargo run --release --locked -p lancast` selects and runs the host-enabled profile. Building with `--features viewer-only` selects the restricted profile.
 
 Use `--data-dir /absolute/path` only for an intentionally separate installation/test profile. Two processes cannot use the same data directory. A second viewer process must have its own directory.
 
-The complete Ubuntu 26.04 amd64 offline bundle is in `dist/LANCast-0.2.8-Ubuntu26.04-amd64-offline.tar.gz`. Extract it on a compatible Ubuntu GNOME desktop, then run:
+The complete Ubuntu 26.04 amd64 offline bundle is in `dist/LANCast-0.2.11-Ubuntu26.04-amd64-offline.tar.gz`. Extract it on a compatible Ubuntu GNOME desktop, then run:
 
 ```bash
 sudo ./install.sh host
@@ -35,7 +35,7 @@ The bundle supplies both app profiles and 472 matching, SHA-256-verified Ubuntu 
 
 Ubuntu 0.2.3 fixes permission revocation while sharing is paused and adds physical Ubuntu revocation, system-lock and suspend/resume checks. See the [resilience report and its limits](docs/UBUNTU_RESILIENCE.md). Ubuntu 0.2.2 added desktop-friendly offline dependency selection, hexadecimal X11 IDs, responsive controls, complete image clearing and local history timestamps. Ubuntu 0.2.1 fixed X11 window-close crashes and join-denial message timing. The distribution folder retains only the latest release essentials after cleanup.
 
-The Windows 0.2.8 installers include shared protocol/storage hardening and the media-wakeup/UI-cadence fix and retain the distinct host/viewer executable, setup and shortcut icons. The viewer retains the confirmed 0.2.4 ICE adapter-name fix and protocol-2 compatibility; the user confirmed playback with 0.2.4 on the Windows laptop. See [the fix and update instructions](docs/WINDOWS_VIEWER_FIX.md). Basic Windows-host→Ubuntu-viewer operation is now user-confirmed. Native Windows 0.2.5 branding and broader Windows acceptance remain pending. All project installers are **unsigned**. [SVG, PNG, ICO and logo assets](assets/branding/README.md) are supplied separately.
+The Windows 0.2.11 installers include the 25-viewer admission cap, the shared fixes through 0.2.10, and shared protocol/storage hardening and the media-wakeup/UI-cadence fix and retain the distinct host/viewer executable, setup and shortcut icons. The viewer retains the confirmed 0.2.4 ICE adapter-name fix and protocol-2 compatibility; the user confirmed playback with 0.2.4 on the Windows laptop. See [the fix and update instructions](docs/WINDOWS_VIEWER_FIX.md). Basic Windows-host→Ubuntu-viewer operation is now user-confirmed. Native Windows 0.2.5 branding and broader Windows acceptance remain pending. All project installers are **unsigned**. [SVG, PNG, ICO and logo assets](assets/branding/README.md) are supplied separately.
 
 ## Build
 

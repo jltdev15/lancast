@@ -4,7 +4,7 @@
 
 1. Open **Host session**. On the first run, create your local administrator username and password; later, log in with that account.
 2. Select a physical Ethernet/Wi-Fi adapter. Check that its address/subnet is the classroom network.
-3. Enter a session title, optional description, participant limit and quality profile. Leave host approval on for classroom use. Optionally generate a separate session access code.
+3. Enter a session title, optional description, participant limit (1–25 viewers) and quality profile. The default is 5; enter 25 for a larger class. This is an admission cap; physical 25-device streaming performance has not been measured. Leave host approval on for classroom use. Optionally generate a separate session access code.
 4. Create the lobby. Share the numeric LAN address/port with viewers if discovery is blocked. Show the host fingerprint so viewers can compare it independently.
 5. Approve the expected people in the participant list. Their full names and computer/OS details are self-reported; a short participant identifier distinguishes matching names.
 6. Choose **Select source & preview**. On Wayland, use the OS screen/window chooser and grant permission. On X11, desktop capture is available; application capture requires its X11 window ID (decimal or standard `0x` hexadecimal). Windows currently offers the primary monitor path in source, with native acceptance still pending.

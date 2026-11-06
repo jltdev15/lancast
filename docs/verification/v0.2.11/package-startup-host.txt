@@ -1,0 +1,3 @@
+Captured LANCast window 1180x780
+LANCast 0.2.11 · protocol 2 · host and viewer
+Startup GUI closed with status zero.

@@ -7,7 +7,8 @@ use iced::{
     },
 };
 use lancast_core::{
-    MediaState, ParticipantId, ParticipantStatus, Quality, SessionConfig, scope::LanScope,
+    MAX_PARTICIPANTS, MediaState, ParticipantId, ParticipantStatus, Quality, SessionConfig,
+    scope::LanScope,
 };
 use lancast_media::{RgbaFrame, Source};
 use std::{path::PathBuf, sync::Arc, time::Duration};
@@ -268,17 +269,21 @@ impl App {
                 });
             }
             Message::Create => match self.cap.parse::<usize>() {
-                Ok(max_participants) => self.send(Command::Create {
-                    config: SessionConfig {
-                        title: self.title.clone(),
-                        description: self.description.clone(),
-                        max_participants,
-                        approval: self.approval,
-                        quality: self.quality,
-                    },
-                    code: self.use_code,
-                }),
-                Err(_) => self.local_notice = "Enter a participant limit from 1 to 10.".into(),
+                Ok(max_participants) if (1..=MAX_PARTICIPANTS).contains(&max_participants) => self
+                    .send(Command::Create {
+                        config: SessionConfig {
+                            title: self.title.clone(),
+                            description: self.description.clone(),
+                            max_participants,
+                            approval: self.approval,
+                            quality: self.quality,
+                        },
+                        code: self.use_code,
+                    }),
+                _ => {
+                    self.local_notice =
+                        format!("Enter a participant limit from 1 to {MAX_PARTICIPANTS}.")
+                }
             },
             Message::PreviewDesktop => self.send(Command::Preview(Source::Desktop, self.cursor)),
             Message::PreviewWindow => {
@@ -735,7 +740,7 @@ impl App {
                     ),
                     row![
                         column![
-                            text("Participant limit (1–10)"),
+                            text(format!("Participant limit (1–{MAX_PARTICIPANTS})")),
                             self.input("5", &self.cap, Field::Cap)
                         ]
                         .width(200),

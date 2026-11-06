@@ -1,0 +1,1189 @@
+    Checking cfg-if v1.0.5
+   Compiling libc v0.2.191
+   Compiling pkg-config v0.3.34
+    Checking smallvec v1.16.4
+    Checking log v0.4.35
+    Checking pin-project-lite v0.2.17
+    Checking bitflags v2.13.2
+   Compiling generic-array v0.14.7
+    Checking typenum v1.20.1
+    Checking once_cell v1.21.4
+   Compiling shlex v2.0.1
+   Compiling syn v3.0.9
+   Compiling syn v2.0.119
+   Compiling find-msvc-tools v0.1.15
+    Checking subtle v2.6.1
+    Checking memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling zerocopy v0.8.63
+   Compiling num-traits v0.2.19
+   Compiling winnow v1.0.4
+   Compiling cc v1.10.0
+    Checking scopeguard v1.2.0
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+    Checking lock_api v0.4.14
+   Compiling parking_lot_core v0.9.12
+    Checking const-oid v0.9.6
+    Checking futures-core v0.3.34
+   Compiling rustix v1.1.6
+    Checking bytes v1.12.1
+    Checking linux-raw-sys v0.12.1
+    Checking slab v0.4.12
+    Checking futures-sink v0.3.34
+    Checking libloading v0.8.9
+   Compiling target-lexicon v0.13.5
+   Compiling thiserror v1.0.69
+    Checking futures-io v0.3.34
+   Compiling heck v0.5.0
+   Compiling system-deps v9.0.1
+    Checking cpufeatures v0.2.17
+   Compiling serde_spanned v1.1.2
+    Checking futures-channel v0.3.34
+    Checking futures-task v0.3.34
+   Compiling version-compare v0.2.1
+   Compiling getrandom v0.3.4
+    Checking base64ct v1.8.3
+    Checking dlib v0.5.3
+   Compiling wayland-sys v0.31.11
+    Checking scoped-tls v1.0.1
+   Compiling cfg-expr v0.20.10
+   Compiling toml_parser v1.1.5+spec-1.1.0
+    Checking downcast-rs v1.2.1
+   Compiling wayland-client v0.31.15
+    Checking stable_deref_trait v1.2.1
+   Compiling memoffset v0.7.1
+    Checking tracing-core v0.1.36
+   Compiling libm v0.2.16
+    Checking lazy_static v1.5.1
+   Compiling portable-atomic v1.15.0
+    Checking getrandom v0.2.17
+    Checking socket2 v0.6.5
+    Checking mio v1.2.4
+    Checking rand_core v0.6.4
+    Checking errno v0.3.14
+    Checking signal-hook-registry v1.4.8
+   Compiling toml v1.1.8+spec-1.1.0
+   Compiling wayland-backend v0.3.17
+   Compiling quick-xml v0.41.0
+    Checking parking_lot v0.12.5
+    Checking bitflags v1.3.2
+    Checking pin-utils v0.1.1
+    Checking rand_core v0.9.5
+   Compiling ring v0.17.14
+    Checking nix v0.26.4
+    Checking getrandom v0.4.3
+    Checking num-integer v0.1.47
+    Checking ipnet v2.12.2
+    Checking uuid v1.29.0
+    Checking memmap2 v0.9.12
+    Checking untrusted v0.9.0
+   Compiling num-conv v0.2.2
+    Checking fastrand v2.5.0
+   Compiling time-core v0.1.9
+    Checking hex v0.4.3
+    Checking utf_types v1.0.0
+    Checking writeable v0.6.4
+    Checking litemap v0.8.3
+   Compiling time-macros v0.2.32
+    Checking pem-rfc7468 v0.7.0
+    Checking utf8_iter v1.1.0
+    Checking deranged v0.5.9
+   Compiling icu_properties_data v2.4.0
+    Checking powerfmt v0.2.1
+   Compiling icu_normalizer_data v2.4.0
+    Checking core_maths v0.1.1
+   Compiling wayland-scanner v0.31.11
+    Checking password-hash v0.5.0
+    Checking as-raw-xcb-connection v1.0.1
+    Checking iana-time-zone v0.1.65
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.1
+    Checking percent-encoding v2.3.2
+   Compiling glib-sys v0.22.9
+   Compiling gobject-sys v0.22.9
+    Checking ttf-parser v0.25.1
+    Checking opaque-debug v0.3.1
+    Checking x11rb-protocol v0.13.2
+   Compiling synstructure v0.14.0
+   Compiling indexmap v2.14.2
+    Checking minimal-lexical v0.2.1
+    Checking time v0.3.55
+    Checking nom v7.1.3
+   Compiling gstreamer-sys v0.25.4
+   Compiling synstructure v0.13.2
+   Compiling toml_edit v0.25.17+spec-1.1.0
+    Checking ff v0.13.1
+    Checking web-time v1.1.0
+    Checking itoa v1.0.18
+    Checking base16ct v0.2.0
+    Checking lilt v0.8.2
+    Checking group v0.13.0
+   Compiling zeroize_derive v1.5.0
+   Compiling zerocopy-derive v0.8.63
+   Compiling thiserror-impl v1.0.69
+   Compiling tracing-attributes v0.1.31
+   Compiling enumflags2_derive v0.7.12
+   Compiling serde_derive v1.0.229
+    Checking zeroize v1.9.1
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling futures-macro v0.3.34
+   Compiling displaydoc v0.2.7
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+   Compiling async-trait v0.1.92
+    Checking tokio v1.54.1
+   Compiling bytemuck_derive v1.12.1
+    Checking digest v0.10.7
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+    Checking futures-util v0.3.34
+    Checking thiserror v2.0.21
+    Checking tracing v0.1.44
+    Checking sha2 v0.10.9
+    Checking block-padding v0.3.3
+    Checking inout v0.1.4
+    Checking hmac v0.12.1
+    Checking cipher v0.4.4
+    Checking bytemuck v1.25.2
+    Checking blake2 v0.10.6
+    Checking der v0.7.10
+    Checking zerofrom v0.1.8
+    Checking universal-hash v0.5.1
+    Checking polling v3.11.0
+    Checking argon2 v0.5.3
+    Checking yoke v0.8.4
+    Checking gethostname v1.1.0
+    Checking font-types v0.10.1
+    Checking font-types v0.12.7
+    Checking hkdf v0.12.4
+    Checking zerovec v0.11.9
+    Checking zerotrie v0.2.5
+    Checking aead v0.5.2
+    Checking crypto-bigint v0.5.5
+    Checking rusticata-macros v4.1.0
+    Checking rustls-pki-types v1.15.1
+   Compiling ptr_meta_derive v0.3.2
+   Compiling proc-macro-crate v3.5.0
+    Checking wayland-protocols v0.32.13
+   Compiling asn1-rs-derive v0.5.1
+   Compiling asn1-rs-impl v0.2.0
+    Checking tinystr v0.8.5
+    Checking potential_utf v0.1.6
+    Checking icu_collections v2.4.0
+    Checking icu_locale_core v2.4.0
+    Checking spki v0.7.3
+   Compiling slotmap v1.1.1
+    Checking pkcs8 v0.10.2
+    Checking crc-catalog v2.5.0
+    Checking serde v1.0.229
+    Checking sec1 v0.7.3
+    Checking raw-window-handle v0.6.2
+   Compiling zmij v1.0.23
+    Checking glam v0.25.0
+   Compiling semver v1.0.28
+    Checking rustc-hash v2.1.3
+    Checking unicode-ident v1.0.27
+   Compiling anyhow v1.0.104
+   Compiling rustversion v1.0.23
+    Checking base64 v0.22.1
+    Checking smol_str v0.2.2
+    Checking futures-executor v0.3.34
+    Checking chrono v0.4.45
+    Checking icu_provider v2.4.0
+   Compiling zvariant_utils v4.2.0
+    Checking futures v0.3.34
+    Checking proc-macro2 v1.0.107
+   Compiling rustc_version v0.4.1
+    Checking elliptic-curve v0.13.8
+    Checking asn1-rs v0.6.2
+    Checking icu_properties v2.4.0
+    Checking icu_normalizer v2.4.0
+    Checking crc v3.4.0
+    Checking ptr_meta v0.3.2
+    Checking read-fonts v0.41.0
+    Checking read-fonts v0.35.0
+    Checking polyval v0.6.2
+    Checking ctr v0.9.2
+   Compiling gio-sys v0.22.9
+   Compiling zvariant_derive v5.15.1
+   Compiling gstreamer-base-sys v0.25.4
+    Checking form_urlencoded v1.2.2
+    Checking xcursor v0.3.11
+    Checking cursor-icon v1.2.0
+   Compiling oid-registry v0.7.1
+    Checking xkeysym v0.2.1
+   Compiling vcpkg v0.2.15
+    Checking roxmltree v0.20.0
+   Compiling serde_json v1.0.154
+    Checking idna_adapter v1.2.2
+    Checking idna v1.1.0
+    Checking wayland-cursor v0.31.14
+    Checking wayland-csd-frame v0.3.0
+    Checking ghash v0.5.1
+    Checking rancor v0.1.3
+    Checking url v2.5.8
+    Checking ppv-lite86 v0.2.21
+    Checking fontconfig-parser v0.5.8
+    Checking quote v1.0.47
+    Checking iced_core v0.14.0
+   Compiling curve25519-dalek v4.1.3
+    Checking rand_chacha v0.9.0
+    Checking rand_chacha v0.3.1
+   Compiling libsqlite3-sys v0.35.0
+    Checking aes v0.8.4
+    Checking rand v0.9.5
+    Checking rfc6979 v0.4.0
+    Checking signature v2.2.0
+   Compiling bytecheck_derive v0.8.3
+    Checking rand v0.8.8
+    Checking num-bigint v0.4.8
+    Checking pxfm v0.1.30
+    Checking zeno v0.3.3
+    Checking parking v2.2.1
+   Compiling rustls v0.23.46
+    Checking foldhash v0.1.5
+    Checking webrtc-util v0.17.2
+    Checking simdutf8 v0.1.5
+    Checking arrayvec v0.7.8
+    Checking arrayref v0.3.9
+    Checking strict-num v0.1.1
+    Checking lancast-core v0.2.10 (<project>/crates/core)
+    Checking yazi v0.2.1
+    Checking iced_futures v0.14.0
+    Checking tinyvec v1.13.3
+    Checking byteorder v1.5.0
+   Compiling rustix v0.38.44
+    Checking tiny-skia-path v0.11.4
+    Checking bytecheck v0.8.3
+    Checking der-parser v9.0.0
+    Checking fontdb v0.23.0
+    Checking hashbrown v0.15.5
+    Checking aes-gcm v0.10.3
+    Checking arc-swap v1.9.3
+    Checking ecdsa v0.16.9
+    Checking x11rb v0.13.2
+    Checking wayland-protocols-wlr v0.3.12
+    Checking rtp v0.17.2
+    Checking primeorder v0.13.6
+   Compiling zcheapstr v1.2.0
+   Compiling enumflags2 v0.7.12
+    Checking rustls-webpki v0.103.16
+    Checking md-5 v0.10.6
+    Checking moxcms v0.8.1
+    Checking sha1 v0.10.7
+   Compiling glib-macros v0.22.9
+   Compiling munge_macro v0.4.7
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling substring v1.4.5
+    Checking unicode-bidi v0.3.18
+    Checking mutate_once v0.1.2
+    Checking static_assertions v1.1.0
+    Checking rangemap v1.8.0
+    Checking option-ext v0.2.0
+    Checking unicode-segmentation v1.13.3
+    Checking sys-locale v0.3.2
+    Checking atomic-waker v1.1.2
+   Compiling endi v1.1.1
+    Checking data-encoding v2.11.1
+    Checking either v1.19.0
+    Checking linebender_resource_handle v0.1.1
+    Checking unicode-script v0.5.8
+    Checking byteorder-lite v0.1.0
+    Checking linux-raw-sys v0.4.15
+    Checking self_cell v1.3.0
+   Compiling pastey v0.2.3
+    Checking unicode-linebreak v0.1.5
+    Checking rustc-hash v1.1.0
+    Checking x509-parser v0.16.0
+    Checking itertools v0.15.0
+    Checking harfrust v0.3.2
+    Checking skrifa v0.37.0
+   Compiling zvariant v5.15.1
+    Checking option-operations v0.6.1
+    Checking waitgroup v0.1.2
+    Checking dirs-sys v0.5.0
+    Checking kstring v2.0.5
+    Checking skrifa v0.44.0
+    Checking kamadak-exif v0.6.1
+    Checking munge v0.4.7
+    Checking stun v0.17.2
+    Checking rtcp v0.17.2
+    Checking hashlink v0.10.0
+    Checking tiny-skia v0.11.4
+    Checking image v0.25.10
+    Checking rend v0.5.4
+    Checking event-listener v5.4.2
+    Checking half v2.7.1
+    Checking tokio-util v0.7.20
+    Checking pem v3.0.6
+    Checking glib v0.22.10
+    Checking calloop v0.14.5
+    Checking poly1305 v0.8.0
+    Checking swash v0.2.10
+    Checking chacha20 v0.9.1
+    Checking yasna v0.5.2
+   Compiling rkyv_derive v0.8.18
+    Checking num-rational v0.4.2
+    Checking socket2 v0.5.10
+    Checking csv-core v0.1.13
+    Checking aho-corasick v1.1.5
+   Compiling tiny-xlib v0.2.5
+    Checking ryu v1.0.23
+   Compiling smithay-client-toolkit v0.20.0
+    Checking fallible-streaming-iterator v0.1.9
+    Checking muldiv v1.0.1
+    Checking regex-syntax v0.8.11
+    Checking fallible-iterator v0.3.0
+    Checking calloop v0.13.0
+    Checking webrtc-mdns v0.17.2
+    Checking csv v1.4.0
+    Checking rcgen v0.13.2
+    Checking calloop-wayland-source v0.4.1
+    Checking chacha20poly1305 v0.10.1
+   Compiling zbus_names v4.3.5
+    Checking turn v0.17.2
+    Checking event-listener-strategy v0.5.4
+    Checking webrtc-srtp v0.17.2
+    Checking x25519-dalek v2.0.1
+    Checking directories v6.0.0
+    Checking p256 v0.13.2
+    Checking p384 v0.13.1
+    Checking webrtc-sctp v0.17.1
+    Checking wayland-protocols-misc v0.3.12
+    Checking wayland-protocols-experimental v20250721.0.1
+    Checking ccm v0.5.0
+    Checking cbc v0.1.2
+   Compiling gstreamer-video-sys v0.25.4
+    Checking cosmic-text v0.15.0
+   Compiling gstreamer-app-sys v0.25.4
+    Checking regex-automata v0.4.18
+    Checking spin v0.9.9
+    Checking atomic_refcell v0.1.14
+    Checking ctor v0.10.1
+   Compiling smithay-client-toolkit v0.19.2
+    Checking flume v0.12.0
+   Compiling zbus_macros v5.19.0
+    Checking interceptor v0.17.2
+    Checking rkyv v0.8.18
+    Checking sdp v0.17.2
+    Checking async-broadcast v0.7.2
+    Checking webrtc-ice v0.17.2
+    Checking iced_graphics v0.14.0
+    Checking calloop-wayland-source v0.3.0
+    Checking webrtc-media v0.17.2
+    Checking iced_debug v0.14.0
+    Checking webrtc-data v0.17.2
+    Checking futures-lite v2.6.1
+    Checking yasna v0.6.0
+   Compiling async-recursion v1.2.0
+   Compiling serde_repr v0.1.21
+    Checking owned_ttf_parser v0.25.1
+    Checking socket-pktinfo v0.4.1
+    Checking if-addrs v0.15.0
+    Checking ordered-stream v0.2.0
+   Compiling x11-dl v2.21.0
+   Compiling ahash v0.8.12
+    Checking unicase v2.10.0
+    Checking ab_glyph_rasterizer v0.1.10
+   Compiling cfg_aliases v0.2.2
+    Checking ab_glyph v0.2.32
+   Compiling winit v0.30.13
+    Checking rcgen v0.14.10
+    Checking mdns-sd v0.21.6
+    Checking smithay-clipboard v0.7.3
+    Checking regex v1.13.1
+    Checking softbuffer v0.4.8
+    Checking rusqlite v0.37.0
+    Checking tokio-rustls v0.26.6
+    Checking lancast-protocol v0.2.10 (<project>/crates/protocol)
+    Checking kurbo v0.10.4
+    Checking clipboard_wayland v0.2.2
+    Checking clipboard_x11 v0.4.3
+    Checking wayland-protocols-plasma v0.3.12
+    Checking iced_runtime v0.14.0
+    Checking xkbcommon-dl v0.4.2
+    Checking iced_tiny_skia v0.14.1
+    Checking dpi v0.1.2
+    Checking window_clipboard v0.5.1
+    Checking lancast-storage v0.2.10 (<project>/crates/storage)
+   Compiling lancast v0.2.10 (<project>/apps/desktop)
+    Checking sctk-adwaita v0.10.1
+    Checking iced_program v0.14.0
+    Checking iced_renderer v0.14.0
+    Checking iced_widget v0.14.2
+    Checking dtls v0.17.2
+    Checking zbus v5.19.0
+    Checking gstreamer v0.25.4
+    Checking webrtc v0.17.1
+    Checking iced_winit v0.14.1
+    Checking iced v0.14.0
+    Checking ashpd v0.13.13
+    Checking gstreamer-base v0.25.4
+    Checking lancast-network v0.2.10 (<project>/crates/network)
+    Checking gstreamer-app v0.25.2
+    Checking gstreamer-video v0.25.4
+    Checking lancast-media v0.2.10 (<project>/crates/media)
+    Finished `dev` profile [unoptimized] target(s) in 37.81s
+   Compiling smallvec v1.16.4
+   Compiling log v0.4.35
+   Compiling bitflags v2.13.2
+   Compiling pin-project-lite v0.2.17
+   Compiling once_cell v1.21.4
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.229
+   Compiling zeroize v1.9.1
+   Compiling zerocopy v0.8.63
+   Compiling num-traits v0.2.19
+   Compiling const-oid v0.9.6
+   Compiling scopeguard v1.2.0
+   Compiling futures-core v0.3.34
+   Compiling lock_api v0.4.14
+   Compiling generic-array v0.14.7
+   Compiling bytes v1.12.1
+   Compiling thiserror v2.0.21
+   Compiling slab v0.4.12
+   Compiling linux-raw-sys v0.12.1
+   Compiling futures-sink v0.3.34
+   Compiling libloading v0.8.9
+   Compiling futures-io v0.3.34
+   Compiling thiserror v1.0.69
+   Compiling futures-channel v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling dlib v0.5.3
+   Compiling downcast-rs v1.2.1
+   Compiling wayland-sys v0.31.11
+   Compiling scoped-tls v1.0.1
+   Compiling zerofrom v0.1.8
+   Compiling stable_deref_trait v1.2.1
+   Compiling futures-util v0.3.34
+   Compiling bytemuck v1.25.2
+   Compiling yoke v0.8.4
+   Compiling tracing-core v0.1.36
+   Compiling lazy_static v1.5.1
+   Compiling block-buffer v0.10.4
+   Compiling zerovec v0.11.9
+   Compiling num-integer v0.1.47
+   Compiling memoffset v0.7.1
+   Compiling bitflags v1.3.2
+   Compiling pin-utils v0.1.1
+   Compiling portable-atomic v1.15.0
+   Compiling ipnet v2.12.2
+   Compiling libm v0.2.16
+   Compiling block-padding v0.3.3
+   Compiling tracing v0.1.44
+   Compiling fastrand v2.5.0
+   Compiling inout v0.1.4
+   Compiling utf_types v1.0.0
+   Compiling tinystr v0.8.5
+   Compiling writeable v0.6.4
+   Compiling untrusted v0.9.0
+   Compiling litemap v0.8.3
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling pem-rfc7468 v0.7.0
+   Compiling deranged v0.5.9
+   Compiling utf8_iter v1.1.0
+   Compiling icu_locale_core v2.4.0
+   Compiling powerfmt v0.2.1
+   Compiling icu_collections v2.4.0
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.2.17
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.4
+   Compiling parking_lot_core v0.9.12
+   Compiling rand_core v0.6.4
+   Compiling crypto-common v0.1.7
+   Compiling errno v0.3.14
+   Compiling digest v0.10.7
+   Compiling signal-hook-registry v1.4.8
+   Compiling parking_lot v0.12.5
+   Compiling getrandom v0.3.4
+   Compiling getrandom v0.4.3
+   Compiling sha2 v0.10.9
+   Compiling blake2 v0.10.6
+   Compiling rand_core v0.9.5
+   Compiling password-hash v0.5.0
+   Compiling nix v0.26.4
+   Compiling tokio v1.54.1
+   Compiling core_maths v0.1.1
+   Compiling argon2 v0.5.3
+   Compiling memmap2 v0.9.12
+   Compiling serde v1.0.229
+   Compiling uuid v1.29.0
+   Compiling hmac v0.12.1
+   Compiling cipher v0.4.4
+   Compiling ring v0.17.14
+   Compiling time v0.3.55
+   Compiling icu_provider v2.4.0
+   Compiling glib-sys v0.22.9
+   Compiling der v0.7.10
+   Compiling itoa v1.0.18
+   Compiling percent-encoding v2.3.2
+   Compiling as-raw-xcb-connection v1.0.1
+   Compiling smol_str v0.2.2
+   Compiling chrono v0.4.45
+   Compiling gobject-sys v0.22.9
+   Compiling icu_properties_data v2.4.0
+   Compiling futures-executor v0.3.34
+   Compiling icu_normalizer_data v2.4.0
+   Compiling universal-hash v0.5.1
+   Compiling x11rb-protocol v0.13.2
+   Compiling minimal-lexical v0.2.1
+   Compiling opaque-debug v0.3.1
+   Compiling futures v0.3.34
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling nom v7.1.3
+   Compiling spki v0.7.3
+   Compiling ppv-lite86 v0.2.21
+   Compiling pkcs8 v0.10.2
+   Compiling ttf-parser v0.25.1
+   Compiling ff v0.13.1
+   Compiling base16ct v0.2.0
+   Compiling group v0.13.0
+   Compiling sec1 v0.7.3
+   Compiling rand_chacha v0.9.0
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.9.5
+   Compiling rand v0.8.8
+   Compiling idna_adapter v1.2.2
+   Compiling anyhow v1.0.104
+   Compiling hkdf v0.12.4
+   Compiling aead v0.5.2
+   Compiling crypto-bigint v0.5.5
+   Compiling rustls-pki-types v1.15.1
+   Compiling crc-catalog v2.5.0
+   Compiling rusticata-macros v4.1.0
+   Compiling web-time v1.1.0
+   Compiling base64 v0.22.1
+   Compiling lilt v0.8.2
+   Compiling asn1-rs v0.6.2
+   Compiling crc v3.4.0
+   Compiling ptr_meta v0.3.2
+   Compiling idna v1.1.0
+   Compiling lancast-core v0.2.10 (<project>/crates/core)
+   Compiling gstreamer-sys v0.25.4
+   Compiling zmij v1.0.23
+   Compiling polyval v0.6.2
+   Compiling form_urlencoded v1.2.2
+   Compiling ctr v0.9.2
+   Compiling font-types v0.10.1
+   Compiling font-types v0.12.7
+   Compiling foldhash v0.1.5
+   Compiling wayland-backend v0.3.17
+   Compiling gethostname v1.1.0
+   Compiling polling v3.11.0
+   Compiling glam v0.25.0
+   Compiling raw-window-handle v0.6.2
+   Compiling rustc-hash v2.1.3
+   Compiling elliptic-curve v0.13.8
+   Compiling read-fonts v0.41.0
+   Compiling read-fonts v0.35.0
+   Compiling hashbrown v0.15.5
+   Compiling url v2.5.8
+   Compiling serde_json v1.0.154
+   Compiling ghash v0.5.1
+   Compiling rancor v0.1.3
+   Compiling aes v0.8.4
+   Compiling wayland-client v0.31.15
+   Compiling rfc6979 v0.4.0
+   Compiling signature v2.2.0
+   Compiling num-bigint v0.4.8
+   Compiling option-ext v0.2.0
+   Compiling xkeysym v0.2.1
+   Compiling webrtc-util v0.17.2
+   Compiling byteorder v1.5.0
+   Compiling roxmltree v0.20.0
+   Compiling xcursor v0.3.11
+   Compiling parking v2.2.1
+   Compiling cursor-icon v1.2.0
+   Compiling simdutf8 v0.1.5
+   Compiling fontconfig-parser v0.5.8
+   Compiling wayland-csd-frame v0.3.0
+   Compiling bytecheck v0.8.3
+   Compiling aes-gcm v0.10.3
+   Compiling dirs-sys v0.5.0
+   Compiling wayland-protocols v0.32.13
+   Compiling wayland-cursor v0.31.14
+   Compiling der-parser v9.0.0
+   Compiling ecdsa v0.16.9
+   Compiling hashlink v0.10.0
+   Compiling arc-swap v1.9.3
+   Compiling libsqlite3-sys v0.35.0
+   Compiling iced_core v0.14.0
+   Compiling primeorder v0.13.6
+   Compiling oid-registry v0.7.1
+   Compiling gio-sys v0.22.9
+   Compiling gstreamer-base-sys v0.25.4
+   Compiling slotmap v1.1.1
+   Compiling rustls-webpki v0.103.16
+   Compiling md-5 v0.10.6
+   Compiling sha1 v0.10.7
+   Compiling syn v3.0.9
+   Compiling rtp v0.17.2
+   Compiling csv-core v0.1.13
+   Compiling arrayref v0.3.9
+   Compiling static_assertions v1.1.0
+   Compiling arrayvec v0.7.8
+   Compiling ryu v1.0.23
+   Compiling strict-num v0.1.1
+   Compiling yazi v0.2.1
+   Compiling data-encoding v2.11.1
+   Compiling either v1.19.0
+   Compiling tinyvec v1.13.3
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling iced_futures v0.14.0
+   Compiling atomic-waker v1.1.2
+   Compiling pxfm v0.1.30
+   Compiling zeno v0.3.3
+   Compiling fallible-iterator v0.3.0
+   Compiling option-operations v0.6.1
+   Compiling waitgroup v0.1.2
+   Compiling fontdb v0.23.0
+   Compiling itertools v0.15.0
+   Compiling x509-parser v0.16.0
+   Compiling rusqlite v0.37.0
+   Compiling glib v0.22.10
+   Compiling tiny-skia-path v0.11.4
+   Compiling csv v1.4.0
+   Compiling rustls v0.23.46
+   Compiling kstring v2.0.5
+   Compiling stun v0.17.2
+   Compiling rtcp v0.17.2
+   Compiling curve25519-dalek v4.1.3
+   Compiling harfrust v0.3.2
+   Compiling skrifa v0.37.0
+   Compiling moxcms v0.8.1
+   Compiling skrifa v0.44.0
+   Compiling zvariant_utils v4.2.0
+   Compiling wayland-protocols-wlr v0.3.12
+   Compiling munge v0.4.7
+   Compiling directories v6.0.0
+   Compiling x11rb v0.13.2
+   Compiling rend v0.5.4
+   Compiling event-listener v5.4.2
+   Compiling tokio-util v0.7.20
+   Compiling pem v3.0.6
+   Compiling yasna v0.5.2
+   Compiling enumflags2 v0.7.12
+   Compiling swash v0.2.10
+   Compiling poly1305 v0.8.0
+   Compiling zcheapstr v1.2.0
+   Compiling chacha20 v0.9.1
+   Compiling socket2 v0.5.10
+   Compiling num-rational v0.4.2
+   Compiling aho-corasick v1.1.5
+   Compiling regex-syntax v0.8.11
+   Compiling linebender_resource_handle v0.1.1
+   Compiling linux-raw-sys v0.4.15
+   Compiling unicode-script v0.5.8
+   Compiling byteorder-lite v0.1.0
+   Compiling self_cell v1.3.0
+   Compiling unicode-linebreak v0.1.5
+   Compiling rustc-hash v1.1.0
+   Compiling muldiv v1.0.1
+   Compiling unicode-bidi v0.3.18
+   Compiling mutate_once v0.1.2
+   Compiling rangemap v1.8.0
+   Compiling unicode-segmentation v1.13.3
+   Compiling sys-locale v0.3.2
+   Compiling kamadak-exif v0.6.1
+   Compiling image v0.25.10
+   Compiling rustix v0.38.44
+   Compiling webrtc-mdns v0.17.2
+   Compiling chacha20poly1305 v0.10.1
+   Compiling zvariant v5.15.1
+   Compiling rkyv v0.8.18
+   Compiling gstreamer v0.25.4
+   Compiling rcgen v0.13.2
+   Compiling regex-automata v0.4.18
+   Compiling turn v0.17.2
+   Compiling cosmic-text v0.15.0
+   Compiling event-listener-strategy v0.5.4
+   Compiling x25519-dalek v2.0.1
+   Compiling webrtc-srtp v0.17.2
+   Compiling substring v1.4.5
+   Compiling tiny-skia v0.11.4
+   Compiling webrtc-sctp v0.17.1
+   Compiling p256 v0.13.2
+   Compiling p384 v0.13.1
+   Compiling calloop v0.14.5
+   Compiling ccm v0.5.0
+   Compiling half v2.7.1
+   Compiling cbc v0.1.2
+   Compiling spin v0.9.9
+   Compiling atomic_refcell v0.1.14
+   Compiling flume v0.12.0
+   Compiling regex v1.13.1
+   Compiling iced_graphics v0.14.0
+   Compiling calloop-wayland-source v0.4.1
+   Compiling dtls v0.17.2
+   Compiling calloop v0.13.0
+   Compiling webrtc-ice v0.17.2
+   Compiling zbus_names v4.3.5
+   Compiling interceptor v0.17.2
+   Compiling sdp v0.17.2
+   Compiling async-broadcast v0.7.2
+   Compiling webrtc-data v0.17.2
+   Compiling lancast-storage v0.2.10 (<project>/crates/storage)
+   Compiling wayland-protocols-experimental v20250721.0.1
+   Compiling wayland-protocols-misc v0.3.12
+   Compiling webrtc-media v0.17.2
+   Compiling futures-lite v2.6.1
+   Compiling lancast-protocol v0.2.10 (<project>/crates/protocol)
+   Compiling yasna v0.6.0
+   Compiling socket-pktinfo v0.4.1
+   Compiling if-addrs v0.15.0
+   Compiling ordered-stream v0.2.0
+   Compiling ctor v0.10.1
+   Compiling unicase v2.10.0
+   Compiling tiny-xlib v0.2.5
+   Compiling mdns-sd v0.21.6
+   Compiling smithay-client-toolkit v0.20.0
+   Compiling calloop-wayland-source v0.3.0
+   Compiling gstreamer-video-sys v0.25.4
+   Compiling gstreamer-app-sys v0.25.4
+   Compiling tokio-rustls v0.26.6
+   Compiling rcgen v0.14.10
+   Compiling iced_debug v0.14.0
+   Compiling owned_ttf_parser v0.25.1
+   Compiling ab_glyph_rasterizer v0.1.10
+   Compiling softbuffer v0.4.8
+   Compiling zbus v5.19.0
+   Compiling smithay-client-toolkit v0.19.2
+   Compiling ab_glyph v0.2.32
+   Compiling kurbo v0.10.4
+   Compiling x11-dl v2.21.0
+   Compiling ahash v0.8.12
+   Compiling clipboard_x11 v0.4.3
+   Compiling wayland-protocols-plasma v0.3.12
+   Compiling webrtc v0.17.1
+   Compiling smithay-clipboard v0.7.3
+   Compiling sctk-adwaita v0.10.1
+   Compiling iced_tiny_skia v0.14.1
+   Compiling clipboard_wayland v0.2.2
+   Compiling iced_runtime v0.14.0
+   Compiling xkbcommon-dl v0.4.2
+   Compiling dpi v0.1.2
+   Compiling iced_program v0.14.0
+   Compiling iced_renderer v0.14.0
+   Compiling window_clipboard v0.5.1
+   Compiling iced_widget v0.14.2
+   Compiling winit v0.30.13
+   Compiling gstreamer-base v0.25.4
+   Compiling iced_winit v0.14.1
+   Compiling iced v0.14.0
+   Compiling ashpd v0.13.13
+   Compiling gstreamer-video v0.25.4
+   Compiling gstreamer-app v0.25.2
+   Compiling lancast-network v0.2.10 (<project>/crates/network)
+   Compiling lancast-media v0.2.10 (<project>/crates/media)
+   Compiling lancast v0.2.10 (<project>/apps/desktop)
+    Finished `test` profile [unoptimized] target(s) in 51.41s
+     Running unittests src/main.rs (target/debug/deps/lancast-1e4bd08268c79176)
+
+running 15 tests
+test backend::live_tests::offline_service_pairing_discovery_join_share_and_export ... ignored, real LAN/mDNS/X11 service workflow; run explicitly with an isolated DISPLAY
+test backend::live_tests::real_capture_session_preview_pause_resume_stop_and_attendance ... ignored, requires a real private LAN and isolated X11 DISPLAY or interactive Wayland permission
+test backend::ubuntu_tests::desktop_lock_signal_stops_capture_without_auto_resume ... ignored, private D-Bus and Xvfb under scripts/verification/ubuntu-edge-cases.sh
+test backend::ubuntu_tests::offline_firewall_reconnect_and_adapter_loss ... ignored, run scripts/verification/ubuntu-edge-cases.sh in its private network namespace
+test backend::ubuntu_tests::physical::portal_revocation_lock_and_suspend ... ignored, interactive real GNOME permission revocation/lock/suspend; opt in explicitly
+test backend::ubuntu_tests::physical::portal_scale_and_monitor_hotplug ... ignored, interactive GNOME scale/hotplug; explicit opt-in and display controller required
+test backend::ubuntu_tests::physical_wayland_denial_and_source_close ... ignored, interactive physical Wayland: Cancel first dialog, select temporary test window second
+test backend::ubuntu_tests::service_workflow_with_transport_reconnect_and_export ... ignored, explicit X11 workflow with real LAN traffic; use the verification runners
+test backend::ubuntu_tests::source_geometry_and_repeated_resize ... ignored, run the isolated Ubuntu runner with LANCAST_TEST_SCREEN=2880x2160x24
+test backend::ubuntu_tests::storage_failure_stops_media_and_releases_listener ... ignored, storage faults on real capture/WebRTC in the runner's private namespace
+test backend::ubuntu_tests::x11_resize_source_close_suspend_gap_and_cleanup ... ignored, run scripts/verification/ubuntu-edge-cases.sh with its isolated Xvfb
+test ui::tests::x11_resource_ids_accept_standard_hex_and_decimal_but_never_root_default ... ok
+test backend::ubuntu_tests::physical::display_observer::calibration_tests::hidden_cursor_does_not_inherit_marker_pixels ... ok
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.514: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstgsm.so': libgsm.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.522: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstresindvd.so': libdvdnav.so.4: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.527: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstdc1394.so': libdc1394.so.25: cannot open shared object file: No such file or directory
+test backend::ubuntu_tests::physical::display_observer::calibration_tests::unique_border_locates_cursor_despite_same_color_elsewhere ... ok
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.569: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstladspa.so': liblrdf.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.570: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmplex.so': libmjpegutils-2.2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.572: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstbs2b.so': libbs2b.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.572: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstfaad.so': libfaad.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.591: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsvtav1.so': libSvtAv1Enc.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.608: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsrtp.so': libsrtp2.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.608: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstx265.so': libx265.so.215: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.616: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgsttimecode.so': libltc.so.11: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.616: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstchromaprint.so': libchromaprint.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.654: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstteletext.so': libzvbi.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.655: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstspandsp.so': libspandsp.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.658: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstzbar.so': libzbar.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.658: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstzxing.so': libZXing.so.3: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.665: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenexr.so': libOpenEXR-3_1.so.30: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.665: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstavtp.so': libavtp.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.666: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstwildmidi.so': libWildMidi.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.667: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstvoaacenc.so': libvo-aacenc.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.667: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstneonhttpsrc.so': libneon.so.27: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.672: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgsttflite.so': libtensorflow-lite.so.2.14.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.673: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstqroverlay.so': libqrencode.so.4: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.674: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsoundtouch.so': libSoundTouch.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.674: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsrt.so': libsrt-gnutls.so.1.5: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.675: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmusepack.so': libmpcdec.so.6: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.676: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstdtsdec.so': libdca.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.677: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstgme.so': libgme.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.677: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenni2.so': libOpenNI2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.678: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstde265.so': libde265.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.678: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstvoamrwbenc.so': libvo-amrwbenc.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.679: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstonnx.so': libonnxruntime.so.1.23: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.680: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenal.so': libopenal.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.682: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenmpt.so': libopenmpt.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.682: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmpeg2enc.so': libmjpegutils-2.2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.685: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstassrender.so': libass.so.9: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.687: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenh264.so': libopenh264.so.8: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.687: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstfluidsynthmidi.so': libfluidsynth.so.3: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.690: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstlv2.so': liblilv-0.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.691: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmodplug.so': libmodplug.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:10989): GStreamer-WARNING **: 08:06:07.694: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstflite.so': libflite.so.1: cannot open shared object file: No such file or directory
+test backend::tests::service_enforces_admin_profile_and_password_change ... ok
+
+test result: ok. 4 passed; 0 failed; 11 ignored; 0 measured; 0 filtered out; finished in 12.25s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_core-4969e1d205dfa7dc)
+
+running 11 tests
+test scope::tests::numeric_lan_only_no_manual_bypass ... ok
+test session::tests::names_are_unicode_and_not_word_count_rules ... ok
+test session::tests::twenty_five_viewers_fill_the_session_and_reconnect_keeps_its_slot ... ok
+test session::expiry_tests::expired_reconnect_and_ended_credentials_are_rejected ... ok
+test session::tests::atomic_approval_cap_with_pending_requests ... ok
+test session::tests::admission_revocation_lifecycle_and_locked_reconnect ... ok
+test session::stress_tests::repeated_reconnects_revoke_old_connections_and_end_rejects_every_token ... ok
+test session::tests::participant_limit_accepts_25_and_rejects_out_of_range_values ... ok
+test session::stress_tests::credential_expiry_overrides_a_fresh_reconnect_grace ... ok
+test session::stress_tests::pending_deadline_is_enforced_even_before_housekeeping ... ok
+test auth::tests::auth_and_rate_limit_and_viewer_boundary ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.49s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_media-bebfb69c0b511051)
+
+running 6 tests
+test cursor_tests::pointer_choice_is_honored_or_rejected ... ok
+test scaling_tests::preserve_aspect_and_never_upscale ... ok
+test session_tests::xwayland_ui_does_not_force_x11_capture_in_a_wayland_session ... ok
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.257: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstgsm.so': libgsm.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.259: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstresindvd.so': libdvdnav.so.4: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.260: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstdc1394.so': libdc1394.so.25: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.277: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstladspa.so': liblrdf.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.278: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmplex.so': libmjpegutils-2.2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.278: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstbs2b.so': libbs2b.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.278: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstfaad.so': libfaad.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.283: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsvtav1.so': libSvtAv1Enc.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.289: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsrtp.so': libsrtp2.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.289: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstx265.so': libx265.so.215: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.291: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgsttimecode.so': libltc.so.11: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.292: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstchromaprint.so': libchromaprint.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.319: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstteletext.so': libzvbi.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.320: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstspandsp.so': libspandsp.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.321: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstzbar.so': libzbar.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.321: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstzxing.so': libZXing.so.3: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.323: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenexr.so': libOpenEXR-3_1.so.30: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.323: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstavtp.so': libavtp.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.323: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstwildmidi.so': libWildMidi.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.323: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstvoaacenc.so': libvo-aacenc.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.323: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstneonhttpsrc.so': libneon.so.27: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.325: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgsttflite.so': libtensorflow-lite.so.2.14.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.325: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstqroverlay.so': libqrencode.so.4: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.326: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsoundtouch.so': libSoundTouch.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.326: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsrt.so': libsrt-gnutls.so.1.5: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.326: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmusepack.so': libmpcdec.so.6: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.327: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstdtsdec.so': libdca.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.327: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstgme.so': libgme.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.327: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenni2.so': libOpenNI2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.327: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstde265.so': libde265.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.327: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstvoamrwbenc.so': libvo-amrwbenc.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.328: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstonnx.so': libonnxruntime.so.1.23: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.328: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenal.so': libopenal.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.329: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenmpt.so': libopenmpt.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.329: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmpeg2enc.so': libmjpegutils-2.2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.330: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstassrender.so': libass.so.9: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.330: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenh264.so': libopenh264.so.8: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.330: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstfluidsynthmidi.so': libfluidsynth.so.3: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.332: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstlv2.so': liblilv-0.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.332: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmodplug.so': libmodplug.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:11010): GStreamer-WARNING **: 08:06:39.334: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstflite.so': libflite.so.1: cannot open shared object file: No such file or directory
+test capture_region::tests::rejects_invalid_crop_and_preserves_uncropped_frames ... ok
+test capture_region::tests::honors_native_stride_instead_of_assuming_tightly_packed_planes ... ok
+test capture_region::tests::crops_window_and_tracks_changed_region_with_unchanged_native_caps ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_network-65ea98b40ec951b2)
+
+running 10 tests
+test client::tests::waiting_room_health_and_blocked_media_have_distinct_retry_rules ... ok
+test server::rate_tests::control_budget_is_bounded_and_refills_without_a_window_burst ... ok
+test rtc::direction_stress_tests::contradictory_directions_are_rejected_before_webrtc ... ok
+test identity::storage_identity_tests::incomplete_or_corrupt_identity_is_never_replaced ... ok
+test wire::stress_tests::hostile_headers_are_rejected_without_waiting_for_payload ... ok
+test rtc::tests::windows_unnamed_interfaces_keep_only_the_selected_ipv4_candidate ... ok
+test wire::tests::viewers_cannot_send_media_and_packets_are_bounded ... ok
+test rtc::tests::ice_policy_rejects_other_addresses_ports_directions_and_channels ... ok
+test rtc::tests::bounded_depacketization_drops_gaps_and_requires_fresh_keyframes ... ok
+test wire::stress_tests::a_thousand_fragmented_packets_survive_read_cancellation ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/protocol_stress.rs (target/debug/deps/protocol_stress-bfc9c18314c6443d)
+
+running 6 tests
+test concurrent_join_and_approval_caps_are_atomic ... ignored, private protocol-stress.sh network namespace
+test connection_rate_and_handshake_slots_are_bounded_and_recover ... ignored, private protocol-stress.sh network namespace
+test excessive_control_messages_close_only_the_offender ... ignored, private protocol-stress.sh network namespace
+test incompatible_version_gets_an_explicit_reply ... ignored, private protocol-stress.sh network namespace
+test malformed_packets_and_slow_readers_do_not_break_the_listener ... ignored, private protocol-stress.sh network namespace
+test viewer_reports_initial_compatibility_errors_and_rejects_mismatched_summary ... ignored, private protocol-stress.sh network namespace
+
+test result: ok. 0 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/secure_session.rs (target/debug/deps/secure_session-bccd6632ca977f03)
+
+running 3 tests
+test fresh_media_generations_release_udp_and_clear_late_frames ... ignored, opens admitted WebRTC peers on the selected private LAN
+test scoped_mdns_advertisement_and_unregister ... ignored, requires multicast on an allowed physical private LAN interface
+test tls_pairing_admission_revocation_and_stale_frame_clearing ... ignored, opens a real interface-bound LAN socket; run explicitly on an allowed private LAN
+
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_protocol-6842605530b442fb)
+
+running 5 tests
+test strict_stress_tests::future_version_is_reported_before_its_unknown_payload ... ok
+test strict_stress_tests::nested_credential_fields_are_strict ... ok
+test mutation_stress_tests::duplicate_keys_and_deep_unknown_fields_are_rejected ... ok
+test tests::bounded_versioned_strict_protocol ... ok
+test mutation_stress_tests::fifty_thousand_deterministic_mutations_are_bounded_and_never_panic ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src/lib.rs (target/debug/deps/lancast_storage-b2895815dbd5f493)
+
+running 12 tests
+test kernel_failure_tests::disk_full_rolls_back_and_preserves_export ... ignored, requires a bounded tmpfs in a private mount namespace
+test kernel_failure_tests::read_only_startup_preserves_existing_data ... ignored, requires a bounded tmpfs in a private mount namespace
+test tests::formula_injection_is_neutralized ... ok
+test startup_failure_tests::corrupt_or_newer_database_is_not_reset ... ok
+test failure_tests::rolled_back_admission_can_retry_without_losing_attendance ... ok
+test failure_tests::rolled_back_disconnect_preserves_the_active_interval ... ok
+test failure_tests::failed_retention_change_does_not_save_an_unapplied_policy ... ok
+test failure_tests::failed_export_preserves_the_previous_csv ... ok
+test attendance_tests::transition_timestamps_preserve_reconnect_gaps_and_one_person ... ok
+test tests::schema_and_crash_recovery_and_trust ... ok
+test interrupted_status_tests::recovery_marks_only_unfinished_participants_interrupted ... ok
+test privacy_tests::logs_rotate_privately_and_history_deletion_preserves_account_and_trust ... ok
+
+test result: ok. 10 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+   Doc-tests lancast_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_media
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_network
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_protocol
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lancast_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling lancast v0.2.10 (<project>/apps/desktop)
+    Finished `dev` profile [unoptimized] target(s) in 1.10s
+   Compiling lancast v0.2.10 (<project>/apps/desktop)
+    Finished `test` profile [unoptimized] target(s) in 5.85s
+     Running unittests src/main.rs (target/debug/deps/lancast-48268f6c26e45a7f)
+
+running 3 tests
+test backend::live_tests::real_capture_session_preview_pause_resume_stop_and_attendance ... ignored, requires a real private LAN and isolated X11 DISPLAY or interactive Wayland permission
+test ui::tests::x11_resource_ids_accept_standard_hex_and_decimal_but_never_root_default ... ok
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:46.991: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstgsm.so': libgsm.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:46.992: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstresindvd.so': libdvdnav.so.4: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:46.993: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstdc1394.so': libdc1394.so.25: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.014: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstladspa.so': liblrdf.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.014: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmplex.so': libmjpegutils-2.2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.014: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstbs2b.so': libbs2b.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.014: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstfaad.so': libfaad.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.020: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsvtav1.so': libSvtAv1Enc.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.026: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsrtp.so': libsrtp2.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.026: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstx265.so': libx265.so.215: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.029: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgsttimecode.so': libltc.so.11: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.029: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstchromaprint.so': libchromaprint.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.059: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstteletext.so': libzvbi.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.060: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstspandsp.so': libspandsp.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.061: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstzbar.so': libzbar.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.061: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstzxing.so': libZXing.so.3: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.063: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenexr.so': libOpenEXR-3_1.so.30: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.063: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstavtp.so': libavtp.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.063: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstwildmidi.so': libWildMidi.so.2: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.063: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstvoaacenc.so': libvo-aacenc.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.064: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstneonhttpsrc.so': libneon.so.27: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.065: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgsttflite.so': libtensorflow-lite.so.2.14.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.066: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstqroverlay.so': libqrencode.so.4: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.066: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsoundtouch.so': libSoundTouch.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.066: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstsrt.so': libsrt-gnutls.so.1.5: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.066: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmusepack.so': libmpcdec.so.6: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.067: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstdtsdec.so': libdca.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.067: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstgme.so': libgme.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.067: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenni2.so': libOpenNI2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.068: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstde265.so': libde265.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.068: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstvoamrwbenc.so': libvo-amrwbenc.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.068: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstonnx.so': libonnxruntime.so.1.23: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.069: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenal.so': libopenal.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.069: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenmpt.so': libopenmpt.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.069: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmpeg2enc.so': libmjpegutils-2.2.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.071: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstassrender.so': libass.so.9: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.071: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstopenh264.so': libopenh264.so.8: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.071: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstfluidsynthmidi.so': libfluidsynth.so.3: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.073: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstlv2.so': liblilv-0.so.0: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.073: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstmodplug.so': libmodplug.so.1: cannot open shared object file: No such file or directory
+
+(gst-plugin-scanner:12434): GStreamer-WARNING **: 08:06:47.075: Failed to load plugin '<project>/.build/sysroot/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstflite.so': libflite.so.1: cannot open shared object file: No such file or directory
+test backend::tests::service_enforces_admin_profile_and_password_change ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.11s
+

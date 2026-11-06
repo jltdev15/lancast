@@ -385,7 +385,7 @@ async fn malformed_packets_and_slow_readers_do_not_break_the_listener() {
 #[tokio::test]
 #[ignore = "private protocol-stress.sh network namespace"]
 async fn concurrent_join_and_approval_caps_are_atomic() {
-    let f = Fixture::new(true, 3).await;
+    let f = Fixture::new(true, 25).await;
     let mut attempts = tokio::task::JoinSet::new();
     for i in 0..48 {
         let scope = f.source(2 + (i % 8) as u8);
@@ -475,7 +475,7 @@ async fn concurrent_join_and_approval_caps_are_atomic() {
             admitted += 1;
         }
     }
-    assert_eq!(admitted, 3);
+    assert_eq!(admitted, 25);
     f.host.as_ref().unwrap().changed();
     assert_eq!(
         f.host
@@ -487,13 +487,13 @@ async fn concurrent_join_and_approval_caps_are_atomic() {
             .session
             .summary()
             .admitted,
-        3
+        25
     );
     drop(pending);
     sleep(Duration::from_millis(100)).await;
     f.drain();
     println!(
-        "PASS 48 concurrent joins bounded at 32 pending and 32 concurrent approvals bounded at 3 admitted"
+        "PASS 48 concurrent joins bounded at 32 pending and 32 concurrent approvals bounded at 25 admitted"
     );
     f.close().await;
 }

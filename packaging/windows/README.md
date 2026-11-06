@@ -1,5 +1,7 @@
 # Windows x64 offline packages
 
+Version 0.2.11 raises the session limit to 25 viewers and includes the shared fixes through 0.2.10. Both profile installers are in `dist/`. See [installation instructions and verification scope](../../docs/PARTICIPANT_CAPACITY.md).
+
 Version 0.2.8 includes shared [protocol stress fixes](../../docs/PROTOCOL_STRESS.md). Cross-build and archive-integrity checks are separate from native Windows testing, which remains pending. Protocol 2 compatibility is retained.
 
 Version 0.2.7 carries the shared [storage/crash hardening](../../docs/STORAGE_AND_OFFLINE_AUDIT.md). Both MSVC profile builds and Clippy checks passed on Ubuntu; both NSIS archives passed CRC and all 1,374 payload hashes per profile; native Windows storage failures, ACLs and broader acceptance remain pending. Protocol 2 and the working viewer ICE path are unchanged.

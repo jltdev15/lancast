@@ -1,0 +1,18 @@
+[
+  {
+    "profile": "viewer",
+    "verified_payload_files": 1465,
+    "embedded_exe_icon_sizes": 7,
+    "embedded_setup_icon_sizes": 7,
+    "installer": "LANCast-0.2.11-Windows-x64-viewer-only-Setup.exe",
+    "sha256": "c31fb6f97adb458e2543fd0b67799c37147bd3b8c2edf1d1440be1df0baed42c"
+  },
+  {
+    "profile": "host",
+    "verified_payload_files": 1465,
+    "embedded_exe_icon_sizes": 7,
+    "embedded_setup_icon_sizes": 7,
+    "installer": "LANCast-0.2.11-Windows-x64-host-and-viewer-Setup.exe",
+    "sha256": "ab31ea7529b39e2af929ebcc456a5fb14bfc5c334d336d087f35c65d5adff607"
+  }
+]

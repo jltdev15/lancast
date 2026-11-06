@@ -1,0 +1,9 @@
+{
+  "version": "0.2.11",
+  "packaged_host_lobby_created": true,
+  "title": "Class of 25 packaged host",
+  "requested_viewer_cap": 25,
+  "network": "private namespace, one owned veth, no default route",
+  "profile": "explicit isolated fixture",
+  "capture_started": false
+}

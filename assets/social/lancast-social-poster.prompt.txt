@@ -1,0 +1,20 @@
+Use case: ads-marketing
+Asset type: finished social media poster for LANCast, portrait 4:5 aspect ratio, high resolution.
+Primary request: Create a polished, publication-ready promotional poster for the existing LANCast desktop screen-sharing application, grounded in the supplied official branding.
+Input image 1: official LANCast horizontal logo for dark backgrounds, brand reference and supporting insert. Preserve its monitor/cast mark, exact capitalization "LANCast", white wordmark and cyan accent. The small existing tagline is "LOCAL SCREEN SHARING". This image is a logo reference, not an edit target. Create a new poster.
+Audience: classrooms, training sessions and local teams.
+Scene/backdrop: deep navy (#081625) with a subtle blue tonal field (#153659), fine understated network paths and generous clean negative space. Matte, premium finish, restrained cyan (#83DFFF) illumination, no excessive neon.
+Composition: strong editorial type hierarchy and deliberate generous spacing, all important content within safe margins. Official logo near the top, reasonably sized. Very large two-line headline below, a short supporting line, then a beautiful central product-concept illustration. Bottom features and a slim platform/footer line. Designed to read clearly on a phone.
+Main visual: one sophisticated dark laptop sharing the exact same simple abstract teaching/presentation slide to three smaller desktop displays on the same local network, visually unmistakable one-to-many screen sharing. Refined 3D/isometric product illustration with realistic materials, restrained shadows, cyan connection paths going from the host to viewers. Screens show matching geometric diagrams in cyan and white with no tiny gibberish interface text. This is a conceptual illustration, not an app screenshot. No smartphones, no browser frames, no cloud.
+Typography: confident modern sans-serif with excellent kerning, high contrast white and cyan. Avoid over-decoration. Headline should dominate, one line white and the next cyan. Small but legible benefit icons may accompany the feature row.
+Text (verbatim, render only these strings plus the supplied logo's own tagline):
+"Share your screen."
+"Across your LAN."
+"For classrooms, training & teams."
+"No internet required"
+"Host-approved viewers"
+"View-only access"
+"Windows + Ubuntu"
+"Development preview"
+Text layout: headline is "Share your screen." then "Across your LAN."; supporting line directly underneath. Three clear benefit blocks below the illustration. Platforms and development-preview label in the footer, each readable. Do not add other copy.
+Constraints: use the correct official logo faithfully; preserve all text accurately. Keep the concept local-network based, one-way screen viewing. Do not imply remote control, cloud hosting, recording, mobile support or video calls. Do not show performance ratings, viewer capacity, pricing, website addresses, QR codes, download buttons, availability badges or release claims. No watermarks. Deliver a complete attractive poster, not a photograph of a printed poster.

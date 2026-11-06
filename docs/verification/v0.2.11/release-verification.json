@@ -1,0 +1,60 @@
+{
+  "version": "0.2.11",
+  "date": "2026-11-03",
+  "protocol": 2,
+  "max_viewers": 25,
+  "workspace_tests_passed": 46,
+  "viewer_profile_tests_passed": 2,
+  "live_signaling_tests_passed": 6,
+  "ordinary_checks": "scripts/check.sh passed with locked offline dependencies",
+  "ubuntu": {
+    "host": {
+      "package": "lancast_0.2.11~dev1_amd64.deb",
+      "package_sha256": "8fdf74f3a6b624f7cbec430f4af1d72cd09cf17644f6c36354c648e77fb45ac9",
+      "binary_sha256": "96f3e7e220126f39be55e8b4ef544ba2040ca26c446fcce40b340be0eebbabbf"
+    },
+    "viewer": {
+      "package": "lancast-viewer_0.2.11~dev1_amd64.deb",
+      "package_sha256": "68f3b7fa7ae5db1e6cf6550eea10779d50302343f6e91cbd08cd4be723998576",
+      "binary_sha256": "3f31fb05d4d8f2aa1deae6e8cb8a68d020003454ba80255e4deac8f997872f8b"
+    }
+  },
+  "windows": [
+    {
+      "profile": "viewer",
+      "verified_payload_files": 1465,
+      "embedded_exe_icon_sizes": 7,
+      "embedded_setup_icon_sizes": 7,
+      "installer": "LANCast-0.2.11-Windows-x64-viewer-only-Setup.exe",
+      "sha256": "c31fb6f97adb458e2543fd0b67799c37147bd3b8c2edf1d1440be1df0baed42c"
+    },
+    {
+      "profile": "host",
+      "verified_payload_files": 1465,
+      "embedded_exe_icon_sizes": 7,
+      "embedded_setup_icon_sizes": 7,
+      "installer": "LANCast-0.2.11-Windows-x64-host-and-viewer-Setup.exe",
+      "sha256": "ab31ea7529b39e2af929ebcc456a5fb14bfc5c334d336d087f35c65d5adff607"
+    }
+  ],
+  "offline_upgrade": {
+    "from": "0.2.10~dev1",
+    "to": "0.2.11~dev1",
+    "missing_binary_repair": true,
+    "viewer_switch_and_purge": true,
+    "synthetic_profile_preserved_byte_for_byte": true,
+    "normal_system_installation_changed": false
+  },
+  "packaged_gui_lobby": "0 of 25 admitted, observed in owned Xvfb/private network",
+  "unmeasured": [
+    "native Windows execution of 0.2.11",
+    "physical 25-device streaming performance"
+  ],
+  "receipts_note": "Final GUI, upgrade and build receipts were added after installer assembly; installers retain their verified bytes. The source archive includes these final receipts.",
+  "offline_archive": {
+    "archive": "LANCast-0.2.11-Ubuntu26.04-amd64-offline.tar.gz",
+    "sha256": "8fd7c17917a488b97a04e89ab55ed0b868d68e6ddccc0500ee7f2b5c65bf9097",
+    "verified_files": 1705,
+    "both_app_packages_match": true
+  }
+}
