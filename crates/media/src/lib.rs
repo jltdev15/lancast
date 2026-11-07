@@ -635,26 +635,66 @@ impl Drop for Decoder {
 }
 
 /// Local desktop lock detection. Portal/source-loss handling remains active too.
-#[cfg(target_os = "linux")]
 pub async fn screen_locked() -> Option<bool> {
-    let connection = ashpd::zbus::Connection::session().await.ok()?;
-    for (name, path) in [
-        (
-            "org.freedesktop.ScreenSaver",
-            "/org/freedesktop/ScreenSaver",
-        ),
-        ("org.gnome.ScreenSaver", "/org/gnome/ScreenSaver"),
-    ] {
-        if let Ok(proxy) = ashpd::zbus::Proxy::new(&connection, name, path, name).await
-            && let Ok(value) = proxy.call::<_, _, bool>("GetActive", &()).await
-        {
-            return Some(value);
-        }
+    LockProbe::default().locked().await
+}
+
+/// Repeated lock checks. On Linux it keeps one session-bus connection and the
+/// screensaver proxy that last answered, instead of a new connection (socket,
+/// authentication and Hello round trip) for every check. Any failed call drops
+/// the cache, so a restarted bus or service is reconnected on the next check.
+#[derive(Default)]
+pub struct LockProbe {
+    #[cfg(target_os = "linux")]
+    connection: Option<ashpd::zbus::Connection>,
+    #[cfg(target_os = "linux")]
+    proxy: Option<ashpd::zbus::Proxy<'static>>,
+}
+impl LockProbe {
+    pub fn reset(&mut self) {
+        *self = Self::default();
     }
-    None
+    #[cfg(target_os = "linux")]
+    pub async fn locked(&mut self) -> Option<bool> {
+        if let Some(proxy) = &self.proxy {
+            if let Ok(value) = proxy.call::<_, _, bool>("GetActive", &()).await {
+                return Some(value);
+            }
+            self.reset();
+        }
+        let connection = match &self.connection {
+            Some(connection) => connection.clone(),
+            None => {
+                let connection = ashpd::zbus::Connection::session().await.ok()?;
+                self.connection = Some(connection.clone());
+                connection
+            }
+        };
+        for (name, path) in [
+            (
+                "org.freedesktop.ScreenSaver",
+                "/org/freedesktop/ScreenSaver",
+            ),
+            ("org.gnome.ScreenSaver", "/org/gnome/ScreenSaver"),
+        ] {
+            if let Ok(proxy) = ashpd::zbus::Proxy::new(&connection, name, path, name).await
+                && let Ok(value) = proxy.call::<_, _, bool>("GetActive", &()).await
+            {
+                self.proxy = Some(proxy);
+                return Some(value);
+            }
+        }
+        // Neither service answered: the connection itself may be stale.
+        self.reset();
+        None
+    }
+    #[cfg(not(target_os = "linux"))]
+    pub async fn locked(&mut self) -> Option<bool> {
+        platform_screen_locked().await
+    }
 }
 #[cfg(target_os = "windows")]
-pub async fn screen_locked() -> Option<bool> {
+async fn platform_screen_locked() -> Option<bool> {
     use windows_sys::Win32::System::StationsAndDesktops::{
         CloseDesktop, DESKTOP_READOBJECTS, GetUserObjectInformationW, OpenInputDesktop, UOI_NAME,
     };
@@ -683,7 +723,7 @@ pub async fn screen_locked() -> Option<bool> {
     }
 }
 #[cfg(not(any(target_os = "linux", target_os = "windows")))]
-pub async fn screen_locked() -> Option<bool> {
+async fn platform_screen_locked() -> Option<bool> {
     None
 }
 

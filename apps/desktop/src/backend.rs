@@ -195,6 +195,8 @@ struct Engine {
     _lock: std::fs::File,
     last_poll_wall: chrono::DateTime<chrono::Utc>,
     lock_checked: Instant,
+    lock_probe: lancast_media::LockProbe,
+    adapter_checked: Instant,
 }
 impl Engine {
     fn new(
@@ -256,6 +258,8 @@ impl Engine {
             _lock: lock,
             last_poll_wall: chrono::Utc::now(),
             lock_checked: Instant::now(),
+            lock_probe: lancast_media::LockProbe::default(),
+            adapter_checked: Instant::now(),
         })
     }
     async fn run(mut self, mut commands: mpsc::Receiver<Command>) {
@@ -294,18 +298,20 @@ impl Engine {
                     self.publish();
                 },
                 _ = media.changed(), if receive_media => {
-                    if let Err(e) = self.poll().await {
-                        // A housekeeping failure may precede frame ingestion.
-                        // Acknowledge its wake so an unread version cannot spin
-                        // the actor; the latest value remains available to retry.
+                    // Frames only feed the decoder here; the UI reads decoded
+                    // images from its own channel and the 40 ms tick publishes
+                    // state, so a per-frame Snapshot clone is unnecessary.
+                    if let Err(e) = self.ingest() {
+                        // Acknowledge a failed wake so an unread version cannot
+                        // spin the actor; the latest value remains for retry.
                         if let Some(client) = &mut self.client {
                             let _ = client.frames.borrow_and_update();
                         } else {
                             let _ = self.encoded_rx.borrow_and_update();
                         }
                         self.state.notice = e.to_string();
+                        self.publish();
                     }
-                    self.publish();
                 },
             }
         }
@@ -731,12 +737,13 @@ impl Engine {
         }
         if self.capture.is_some() && self.lock_checked.elapsed() > Duration::from_secs(1) {
             self.lock_checked = Instant::now();
-            if tokio::time::timeout(Duration::from_millis(300), lancast_media::screen_locked())
-                .await
-                .ok()
-                .flatten()
-                == Some(true)
-            {
+            let locked =
+                tokio::time::timeout(Duration::from_millis(300), self.lock_probe.locked()).await;
+            if locked.is_err() {
+                // A stalled call may mean a stale bus connection; reconnect next time.
+                self.lock_probe.reset();
+            }
+            if locked.ok().flatten() == Some(true) {
                 self.stop_sharing().await?;
                 self.state.notice="Sharing stopped because the desktop was locked. Select a source explicitly to share again.".into();
             }
@@ -771,11 +778,19 @@ impl Engine {
             self.stop_sharing().await?;
             self.state.notice = error;
         }
-        if self
-            .state
-            .selected
-            .as_ref()
-            .is_some_and(|s| !net::still_present(s))
+        // Interface enumeration (getifaddrs plus per-adapter sysfs/IP Helper
+        // checks) is checked once per second, matching the host listener's
+        // own adapter check; sockets stay bound to the interface meanwhile.
+        let check_adapter = self.adapter_checked.elapsed() >= Duration::from_secs(1);
+        if check_adapter {
+            self.adapter_checked = Instant::now();
+        }
+        if check_adapter
+            && self
+                .state
+                .selected
+                .as_ref()
+                .is_some_and(|s| !net::still_present(s))
         {
             self.end().await?;
             if let Some(c) = self.client.take() {
@@ -793,23 +808,43 @@ impl Engine {
                 .borrow()
                 .as_ref()
                 .map(|s| s.chars().take(300).collect());
+            // Take one consistent snapshot under the session lock, then commit
+            // to SQLite after releasing it. Every viewer fan-out task locks the
+            // same mutex per frame and must not wait on a disk sync. Events
+            // that were not committed are re-queued in order, so `end()` and
+            // the backlog bound still see them.
             let saved = (|| -> Result<_> {
-                let mut inner = h
-                    .state
-                    .lock()
-                    .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
-                while let Some(e) = inner.events.front() {
-                    self.store
-                        .sync_session_at(&e.summary, &e.people, e.at, e.utc)?;
-                    inner.events.pop_front();
+                let (mut events, summary, people) = {
+                    let mut inner = h
+                        .state
+                        .lock()
+                        .map_err(|_| anyhow::anyhow!("Session lock failed"))?;
+                    (
+                        std::mem::take(&mut inner.events),
+                        inner.session.summary(),
+                        inner.session.participants(),
+                    )
+                };
+                let written = (|| -> Result<()> {
+                    while let Some(e) = events.front() {
+                        self.store
+                            .sync_session_at(&e.summary, &e.people, e.at, e.utc)?;
+                        events.pop_front();
+                    }
+                    if self.save_at.elapsed() > Duration::from_secs(1) {
+                        self.store.sync_session(&summary, &people)?;
+                        self.save_at = Instant::now();
+                    }
+                    Ok(())
+                })();
+                if !events.is_empty()
+                    && let Ok(mut inner) = h.state.lock()
+                {
+                    while let Some(e) = events.pop_back() {
+                        inner.events.push_front(e);
+                    }
                 }
-                let summary = inner.session.summary();
-                let people = inner.session.participants();
-                if self.save_at.elapsed() > Duration::from_secs(1) {
-                    self.store.sync_session(&summary, &people)?;
-                    self.save_at = Instant::now();
-                }
-                Ok((summary, people))
+                written.map(|()| (summary, people))
             })();
             let (summary, people) = match saved {
                 Ok(saved) => saved,
@@ -843,6 +878,35 @@ impl Engine {
             self.state.notice =
                 "The session stopped safely. Create a new lobby to continue.".into();
         }
+        self.ingest()?;
+        if self.client.is_some() && self.state.viewer.as_ref().is_some_and(|v| v.finished) {
+            if let Some(c) = self.client.take() {
+                c.leave().await;
+            }
+            self.state.notice = self
+                .state
+                .viewer
+                .as_ref()
+                .map_or_else(String::new, |v| v.message.clone());
+            self.clear();
+        }
+        if self.metrics_at.elapsed() >= Duration::from_secs(2) {
+            let secs = self.metrics_at.elapsed().as_secs_f64();
+            self.state.encoded_fps =
+                (self.metrics_frames > 0).then_some(self.metrics_frames as f64 / secs);
+            self.state.encoded_mbps = (self.metrics_frames > 0)
+                .then_some(self.metrics_bytes as f64 * 8.0 / secs / 1_000_000.0);
+            self.metrics_at = Instant::now();
+            self.metrics_frames = 0;
+            self.metrics_bytes = 0;
+        }
+        Ok(())
+    }
+    /// Media-only step, run on every encoded-frame wake. Housekeeping (adapter,
+    /// lock, storage, discovery, capture errors) stays on the 40 ms timer so a
+    /// 25 FPS stream does not repeat it per frame. Generation/admission gating
+    /// is still applied here before any frame reaches the decoder.
+    fn ingest(&mut self) -> Result<()> {
         let mut next = None;
         if let Some(c) = &mut self.client {
             let status = c.status.borrow().clone();
@@ -876,27 +940,6 @@ impl Engine {
                 self.metrics_frames += 1;
                 self.metrics_bytes += f.data.len() as u64;
             }
-        }
-        if self.client.is_some() && self.state.viewer.as_ref().is_some_and(|v| v.finished) {
-            if let Some(c) = self.client.take() {
-                c.leave().await;
-            }
-            self.state.notice = self
-                .state
-                .viewer
-                .as_ref()
-                .map_or_else(String::new, |v| v.message.clone());
-            self.clear();
-        }
-        if self.metrics_at.elapsed() >= Duration::from_secs(2) {
-            let secs = self.metrics_at.elapsed().as_secs_f64();
-            self.state.encoded_fps =
-                (self.metrics_frames > 0).then_some(self.metrics_frames as f64 / secs);
-            self.state.encoded_mbps = (self.metrics_frames > 0)
-                .then_some(self.metrics_bytes as f64 * 8.0 / secs / 1_000_000.0);
-            self.metrics_at = Instant::now();
-            self.metrics_frames = 0;
-            self.metrics_bytes = 0;
         }
         Ok(())
     }
