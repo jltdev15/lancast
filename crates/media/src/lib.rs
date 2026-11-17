@@ -620,6 +620,15 @@ impl Decoder {
         self.src.push_buffer(b)?;
         Ok(())
     }
+    /// True once the decode pipeline has posted an error or end-of-stream.
+    /// Such a pipeline produces no further frames, so the caller replaces
+    /// it; the replacement waits for the next keyframe.
+    pub fn failed(&self) -> bool {
+        self.pipeline.bus().is_some_and(|bus| {
+            bus.pop_filtered(&[gst::MessageType::Error, gst::MessageType::Eos])
+                .is_some()
+        })
+    }
     pub fn clear(&mut self) -> Result<()> {
         self.pipeline.set_state(gst::State::Null)?;
         self.pipeline.set_state(gst::State::Playing)?;

@@ -288,7 +288,7 @@ async fn serve(
     let mut budget = ControlBudget::new(Instant::now());
     let result=async {
         if let Some(c)=&credential {send(&mut w,sid,ServerMessage::Accepted{credential:c.clone()}).await?;} else {send(&mut w,sid,ServerMessage::Pending {}).await?;}
-        let mut tick=interval(Duration::from_millis(100));let mut last_state=None;let mut announced=Instant::now()-Duration::from_secs(3);let mut last_sequence=None;let mut await_key=true;let mut heartbeat=Instant::now();let pending_since=Instant::now();let mut answered=false;
+        let mut tick=interval(Duration::from_millis(100));let mut last_state=None;let mut announced=Instant::now()-Duration::from_secs(3);let mut last_sequence=None;let mut await_key=true;let mut heartbeat=Instant::now();let pending_since=Instant::now();let mut answered=false;let mut failing_since:Option<Instant>=None;
         loop {
             tokio::select! {biased;
                 value=receive(&mut r)=>{
@@ -324,7 +324,7 @@ async fn serve(
             if matches!(status,Some(ParticipantStatus::Removed|ParticipantStatus::Rejected|ParticipantStatus::Left)|None) {media=None;send(&mut w,sid,ServerMessage::Removed {}).await?;return Ok(());}
             if let Some(c)=accepted {send(&mut w,sid,ServerMessage::Accepted{credential:c.clone()}).await?;credential=Some(c);continue;}
             if credential.is_none()&&pending_since.elapsed()>Duration::from_secs(120) {bail!("Approval request expired.");}
-            if !authorized||summary.state!=MediaState::Sharing||media.as_ref().is_some_and(|p|p.format.generation!=summary.generation) {media=None;answered=false;last_sequence=None;await_key=true;}
+            if !authorized||summary.state!=MediaState::Sharing||media.as_ref().is_some_and(|p|p.format.generation!=summary.generation) {media=None;answered=false;last_sequence=None;await_key=true;failing_since=None;}
             let state=(summary.state,summary.generation,summary.locked);
             if last_state!=Some(state)||announced.elapsed()>Duration::from_secs(2) {send(&mut w,sid,ServerMessage::State{state:summary.state,generation:summary.generation,locked:summary.locked}).await?;last_state=Some(state);announced=Instant::now();}
             if authorized&&summary.state==MediaState::Sharing {
@@ -341,7 +341,18 @@ async fn serve(
                     if peer.format.width!=f.width||peer.format.height!=f.height {bail!("The source dimensions changed. Reconnecting with a fresh media transport.");}
                     if last_sequence.is_some_and(|n|f.sequence!=n+1) {await_key=true;}
                     if await_key&&!f.keyframe {last_sequence=Some(f.sequence);continue;}
-                    if answered&&peer.send(&f).await? {await_key=false;last_sequence=Some(f.sequence);}
+                    if answered {
+                        match peer.send(&f).await? {
+                            crate::rtc::Delivery::Sent=>{await_key=false;last_sequence=Some(f.sequence);failing_since=None;},
+                            crate::rtc::Delivery::NotReady=>{},
+                            crate::rtc::Delivery::Dropped=>{
+                                // Skip to the next keyframe rather than reconnecting;
+                                // only a sustained failure resets this viewer.
+                                await_key=true;last_sequence=Some(f.sequence);
+                                if failing_since.get_or_insert_with(Instant::now).elapsed()>crate::rtc::SEND_FAILURE_LIMIT {bail!("Media delivery to this viewer kept failing. Check the viewer's Wi-Fi or LAN path.");}
+                            },
+                        }
+                    }
                 }
             }
         }

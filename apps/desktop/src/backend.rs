@@ -930,11 +930,19 @@ impl Engine {
         if let Some(f) = next {
             let key = (f.generation, f.sequence);
             if self.last_decode != Some(key) {
+                // A decoder that hit corrupt data stops producing frames; it
+                // previously stayed blank until a reconnect. Replace it, and
+                // the new one resumes at the next keyframe.
+                if self.decoder.as_ref().is_some_and(Decoder::failed) {
+                    self.decoder = None;
+                }
                 if self.decoder.is_none() {
                     self.decoder = Some(Decoder::new(self.output.clone())?);
                 }
-                if let Some(d) = &mut self.decoder {
-                    d.push(&f)?;
+                if let Some(d) = &mut self.decoder
+                    && d.push(&f).is_err()
+                {
+                    self.decoder = None;
                 }
                 self.last_decode = Some(key);
                 self.metrics_frames += 1;

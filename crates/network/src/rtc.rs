@@ -45,6 +45,21 @@ use webrtc::{
 };
 pub const MEDIA_PORT_MIN: u16 = 49152;
 pub const MEDIA_PORT_MAX: u16 = 49215;
+/// Longest wait for one frame's RTP writes before that frame is dropped.
+pub const SEND_DEADLINE: Duration = Duration::from_millis(250);
+/// How long consecutive dropped frames are tolerated before the viewer's
+/// connection is treated as broken and reset.
+pub const SEND_FAILURE_LIMIT: Duration = Duration::from_secs(3);
+
+/// Outcome of one frame write to a viewer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Delivery {
+    Sent,
+    /// Transport not connected yet, paused, or a stale generation.
+    NotReady,
+    /// Late or rejected write; the viewer must resynchronize on a keyframe.
+    Dropped,
+}
 
 fn ice_interface_filter(
     selected_name: String,
@@ -492,30 +507,37 @@ impl Peer {
     pub fn failed(&self) -> bool {
         self.failed.load(Ordering::Acquire)
     }
-    pub async fn send(&self, f: &EncodedFrame) -> Result<bool> {
+    /// Errors are fatal for this peer (failed ICE/DTLS, no track). A single
+    /// late or rejected write is reported as `Dropped` instead: on Wi-Fi a
+    /// brief stall or full send buffer is routine and must not cost a full
+    /// TLS/WebRTC reconnect. The caller resumes at the next keyframe.
+    pub async fn send(&self, f: &EncodedFrame) -> Result<Delivery> {
         if self.failed() {
             bail!("The WebRTC connection failed. Check the selected LAN's UDP firewall path.");
         }
         if !self.connected.load(Ordering::Acquire) {
-            return Ok(false);
+            return Ok(Delivery::NotReady);
         }
         if !self.enabled.lock().is_ok_and(|v| *v) || f.generation != self.format.generation {
-            return Ok(false);
+            return Ok(Delivery::NotReady);
         }
         let track = self
             .track
             .as_ref()
             .context("This peer cannot send media.")?;
-        tokio::time::timeout(
-            Duration::from_millis(250),
+        let written = tokio::time::timeout(
+            SEND_DEADLINE,
             track.write_sample(&webrtc::media::Sample {
                 data: Bytes::copy_from_slice(&f.data),
                 duration: Duration::from_nanos(1_000_000_000 / u64::from(f.fps)),
                 ..Default::default()
             }),
         )
-        .await??;
-        Ok(true)
+        .await;
+        Ok(match written {
+            Ok(Ok(())) => Delivery::Sent,
+            Ok(Err(_)) | Err(_) => Delivery::Dropped,
+        })
     }
 }
 impl Drop for Peer {
@@ -548,6 +570,7 @@ struct Assembly {
     await_key: bool,
     frame_seq: u64,
     current_seq: u64,
+    last_seq: Option<u16>,
 }
 impl Assembly {
     fn new(format: Format) -> Self {
@@ -559,9 +582,28 @@ impl Assembly {
             await_key: true,
             frame_seq: 0,
             current_seq: 0,
+            last_seq: None,
         }
     }
     fn push(&mut self, p: webrtc::rtp::packet::Packet) -> Result<Option<EncodedFrame>> {
+        // RTP sequence continuity across frames. The in-frame check below
+        // cannot see a frame lost entirely (often one packet for a small
+        // delta); decoding the next delta against a missing reference
+        // corrupts the picture until a keyframe. Stale or duplicate packets
+        // are ignored rather than treated as a new gap.
+        let seq = p.header.sequence_number;
+        if let Some(last) = self.last_seq {
+            let ahead = seq.wrapping_sub(last);
+            if ahead == 0 || ahead >= 0x8000 {
+                return Ok(None);
+            }
+            if ahead != 1 {
+                self.timestamp = None;
+                self.data.clear();
+                self.await_key = true;
+            }
+        }
+        self.last_seq = Some(seq);
         let mut vp8 = Vp8Packet::default();
         let payload = match vp8.depacketize(&p.payload) {
             Ok(payload) => payload,
@@ -775,6 +817,38 @@ mod tests {
             a.push(packet(8, 6, true, true, &vec![0; MAX_FRAME + 1]))
                 .is_err()
         );
+    }
+    #[test]
+    fn a_wholly_lost_frame_waits_for_a_keyframe_and_stale_packets_are_ignored() {
+        let mut a = Assembly::new(Format {
+            generation: 3,
+            width: 320,
+            height: 240,
+            fps: 12,
+        });
+        let key = [0, 0, 0, 0x9d, 1, 0x2a, 0x40, 1, 0xf0, 0];
+        // VP8 delta frames have bit 0 of the first payload byte set.
+        let delta = [1, 2, 3];
+        assert!(a.push(packet(10, 1, true, true, &key)).unwrap().is_some());
+        assert!(a.push(packet(11, 2, true, true, &delta)).unwrap().is_some());
+        // A late duplicate neither yields a frame nor counts as a gap.
+        assert!(a.push(packet(11, 2, true, true, &delta)).unwrap().is_none());
+        assert!(a.push(packet(12, 3, true, true, &delta)).unwrap().is_some());
+        // Sequence 13 (one complete delta frame) never arrives. The next delta
+        // references it, so it must not reach the decoder.
+        assert!(a.push(packet(14, 5, true, true, &delta)).unwrap().is_none());
+        assert!(a.push(packet(15, 6, true, true, &delta)).unwrap().is_none());
+        let resumed = a.push(packet(16, 7, true, true, &key)).unwrap().unwrap();
+        assert!(resumed.keyframe);
+        assert!(a.push(packet(17, 8, true, true, &delta)).unwrap().is_some());
+        // Sequence numbers wrap without being mistaken for a gap.
+        let mut w = Assembly::new(a.format);
+        assert!(
+            w.push(packet(u16::MAX, 9, true, true, &key))
+                .unwrap()
+                .is_some()
+        );
+        assert!(w.push(packet(0, 10, true, true, &delta)).unwrap().is_some());
     }
 }
 
